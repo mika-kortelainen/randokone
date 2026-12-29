@@ -31,6 +31,10 @@ import httpx
 
 log = logging.getLogger(__name__)
 
+# httpx kirjaa jokaisen pyynnön koko osoitteen INFO-tasolla. Vientityön tulos ladataan
+# allekirjoitetusta osoitteesta, jota ei haluta lokiin, joten httpx:n lokitaso nostetaan.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+
 PERUSOSOITE = "https://api.eduskunta.fi/api/v1"
 KAYTTAJAAGENTTI = "randokone/0.1 (+https://github.com/mika-kortelainen/randokone)"
 GET_VALI = 0.5
