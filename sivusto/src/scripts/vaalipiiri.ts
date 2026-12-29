@@ -67,6 +67,17 @@ const avaa = hae<HTMLButtonElement>("avaa-suodatin");
 const jarjestys = hae<HTMLSelectElement>("jarjestys");
 const arpa = hae("arpa");
 const arvottuKortti = hae<HTMLAnchorElement>("arvottu-kortti");
+const sivupalkki = hae("sivupalkki");
+const paneelinPaikka = hae("paneelin-paikka");
+const ympyra = hae("ympyra");
+const arvottuLeima = hae("arvottu-leima");
+const arvottuRivi = hae("arvottu-rivi");
+const arvottuNimi = hae<HTMLAnchorElement>("arvottu-nimi");
+const arvottuLisa = hae("arvottu-lisa");
+const arvoLevea = hae<HTMLButtonElement>("arvo-levea");
+const arvoLeveaTeksti = arvoLevea.lastChild as Text;
+const arvoTeksti = arvoLeveaTeksti.data;
+const kapea = matchMedia("(max-width: 760px)");
 
 let nakyvat: Rivi[] = [];
 
@@ -137,7 +148,10 @@ function paivita(tallennaOsoite = true): void {
   for (const rivi of rivit) rivi.elementti.hidden = !mukana.has(rivi.tunniste);
 
   const joukko = rivit.filter((r) => s.myosPoistuneet || !r.poistunut).length;
-  maara.textContent = t.piiri.naytetaan(nakyvat.length, joukko);
+  maara.textContent =
+    nakyvat.length === joukko
+      ? t.piiri.jaljella(nakyvat.length, joukko)
+      : t.piiri.karsittu(joukko - nakyvat.length, nakyvat.length);
   const epavarmat = tietoPuuttuu(rivit, s);
   puuttuu.hidden = epavarmat === 0 || s.vainTiedossa;
   puuttuu.textContent = epavarmat > 0 ? t.piiri.tietoPuuttuu(epavarmat) : "";
@@ -147,6 +161,8 @@ function paivita(tallennaOsoite = true): void {
   avaa.textContent = kaytossa > 0 ? t.piiri.suodataKaytossa(kaytossa) : t.piiri.suodata;
 
   if (tallennaOsoite) {
+    // Rajaus muuttui: aiempi arvonnan tulos ei enää koske tätä joukkoa.
+    tyhjennaArpa();
     const kysely = osoitteeksi(s);
     history.replaceState(null, "", kysely ? `?${kysely}` : location.pathname);
   }
@@ -160,32 +176,71 @@ function jarjesta(): void {
   lista.append(...uusi.map((rivi) => rivi.elementti));
 }
 
+function tyhjennaArpa(): void {
+  ympyra.textContent = "?";
+  ympyra.classList.add("tyhja");
+  ympyra.setAttribute("aria-label", t.piiri.ympyra);
+  arvottuLeima.hidden = true;
+  arvottuRivi.hidden = true;
+  arvottuLisa.hidden = true;
+  arvoLeveaTeksti.data = arvoTeksti;
+}
+
+function rivi(teksti: string, luokka?: string): HTMLElement {
+  const p = document.createElement("p");
+  if (luokka) p.className = luokka;
+  p.textContent = teksti;
+  return p;
+}
+
 function naytaArpa(): void {
   const voittaja = arvo(nakyvat, lahde);
   arpa.replaceChildren();
   if (!voittaja) {
-    const viesti = document.createElement("p");
-    viesti.textContent = t.arvonta.tyhja;
-    arpa.append(viesti);
+    tyhjennaArpa();
+    arvottuLisa.textContent = t.arvonta.tyhja;
+    arvottuLisa.hidden = false;
+    arpa.append(rivi(t.arvonta.tyhja));
     arvottuKortti.hidden = true;
   } else {
-    if (voittaja.numero) {
-      const numero = document.createElement("div");
-      numero.className = "numero";
-      numero.textContent = voittaja.numero;
-      arpa.append(numero);
-    }
-    const nimi = document.createElement("div");
-    nimi.className = "nimi";
-    nimi.textContent = voittaja.nimi;
-    const joukosta = document.createElement("p");
-    joukosta.className = "himmea";
-    joukosta.textContent = t.arvonta.joukosta(nakyvat.length);
-    arpa.append(nimi, joukosta);
-    arvottuKortti.href = `/henkilo/${voittaja.tunniste}/`;
+    const osoite = `/henkilo/${voittaja.tunniste}/`;
+    const lisa = [t.arvonta.joukosta(nakyvat.length), voittaja.numero ? "" : t.piiri.numeroMyohemmin]
+      .filter(Boolean)
+      .join(" ");
+
+    // Lipun ympyrä ja tulos sen vieressä (leveä näyttö).
+    ympyra.textContent = voittaja.numero || "–";
+    ympyra.classList.toggle("tyhja", !voittaja.numero);
+    ympyra.setAttribute("aria-label", t.piiri.ympyraArvottu(voittaja.nimi));
+    arvottuLeima.hidden = false;
+    arvottuNimi.textContent = voittaja.nimi;
+    arvottuNimi.href = osoite;
+    arvottuRivi.hidden = false;
+    arvottuLisa.textContent = lisa;
+    arvottuLisa.hidden = false;
+    arvoLeveaTeksti.data = arvoLevea.dataset.uudelleen ?? arvoTeksti;
+
+    // Sama tulos paneelissa (kapea näyttö).
+    const kopio = ympyra.cloneNode(true) as HTMLElement;
+    kopio.removeAttribute("id");
+    const leima = arvottuLeima.cloneNode(true) as HTMLElement;
+    leima.removeAttribute("id");
+    arpa.append(kopio, leima, rivi(voittaja.nimi, "arvottu-nimi"), rivi(lisa, "pieni himmea"));
+    arvottuKortti.href = osoite;
     arvottuKortti.hidden = false;
   }
-  if (!arvonta.open) arvonta.showModal();
+  if (kapea.matches && !arvonta.open) arvonta.showModal();
+}
+
+// Rajauslomake on leveällä näytöllä sivupalkissa ja kapealla alhaalta nousevassa paneelissa.
+function sijoita(): void {
+  if (kapea.matches) {
+    paneelinPaikka.append(lomake);
+  } else {
+    sivupalkki.append(lomake);
+    if (suodatin.open) suodatin.close();
+    if (arvonta.open) arvonta.close();
+  }
 }
 
 // -- käsittelijät ------------------------------------------------------------------------------
@@ -204,6 +259,9 @@ for (const paneeli of [suodatin, arvonta]) {
 }
 jarjestys.addEventListener("change", jarjesta);
 hae("arvo").addEventListener("click", naytaArpa);
+arvoLevea.addEventListener("click", naytaArpa);
+lomake.addEventListener("submit", () => suodatin.close());
+kapea.addEventListener("change", sijoita);
 hae("arvo-uudelleen").addEventListener("click", naytaArpa);
 hae("sulje-arvonta").addEventListener("click", () => arvonta.close());
 
@@ -221,6 +279,9 @@ katisyys.addEventListener("change", () => {
   }
 });
 
+sijoita();
+sivupalkki.hidden = false;
+hae("arvonta-lohko").hidden = false;
 taytaLomake(osoitteesta(location.search));
 jarjesta();
 paivita(false);

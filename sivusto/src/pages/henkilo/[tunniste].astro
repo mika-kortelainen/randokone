@@ -48,23 +48,35 @@ const virheilmoitus = `${REPO}/issues/new?${new URLSearchParams({
   title: `Virhe: ${nimi}`,
   henkilo: `${nimi}, ${new URL(`henkilo/${tunniste}/`, Astro.site)}`,
 })}`;
+const tunnisteet = [
+  y.lista && y.listan_vuosi ? t.kortti.lista(y.lista, y.listan_vuosi) : null,
+  t.kokemus[y.kokemus],
+  !y.istuva && y.ollut_kansanedustaja ? t.kortti.poistunut : null,
+].filter((x): x is string => !!x);
 const historia = `${REPO}/commits/main/data/henkilot/${tunniste}.yaml`;
 ---
 
-<Pohja otsikko={nimi} kuvaus={`${nimi}: julkisista lähteistä tiedossa olevat tiedot.`}>
-  {piiri && (
-    <p class="pieni"><a href={`/vaalipiiri/${piiri.tunnus}/`}>← {piiri.nimi}</a></p>
-  )}
-  <h1>{y.ehdokasnumero !== null && `${y.ehdokasnumero} `}{nimi}</h1>
-  <p>
-    {y.lista && y.listan_vuosi && <span class="merkki">{t.kortti.lista(y.lista, y.listan_vuosi)}</span>}
-    <span class="merkki">{t.kokemus[y.kokemus]}</span>
-    {!y.istuva && y.ollut_kansanedustaja && <span class="merkki">{t.kortti.poistunut}</span>}
-  </p>
+<Pohja
+  otsikko={nimi}
+  kuvaus={`${nimi}: julkisista lähteistä tiedossa olevat tiedot.`}
+  lomake={t.lomake.henkilo}
+  nakyma="henkilo"
+>
+  <div slot="ylaosa" class="henkilo-paa">
+    {y.ehdokasnumero !== null && <span class="numero">{y.ehdokasnumero}</span>}
+    <div class="otsikot">
+      {piiri && (
+        <p class="pieni"><a href={`/vaalipiiri/${piiri.tunnus}/`}>← {piiri.nimi}</a></p>
+      )}
+      <h1>{nimi}</h1>
+      <p class="mono pieni">{tunnisteet.join(" · ")}</p>
+    </div>
+  </div>
 
+  <div class="osat">
   <section aria-labelledby="perustiedot">
     <h2 id="perustiedot">{t.kortti.perustiedot}</h2>
-    <dl class="tiedot">
+    <dl class="ruudukko">
       <div>
         <dt>{t.kortti.syntymavuosi}</dt>
         {ensimmainen("syntymavuosi") && y.syntymavuosi !== null && y.ika_vaalivuonna !== null ? (
@@ -197,7 +209,7 @@ const historia = `${REPO}/commits/main/data/henkilot/${tunniste}.yaml`;
       <p class="himmea">{eiTietoa}</p>
     ) : (
       <>
-        <dl class="tiedot">
+        <dl class="ruudukko">
           <div>
             <dt>{t.kortti.koulutustaso}</dt>
             <dd>
@@ -237,6 +249,9 @@ const historia = `${REPO}/commits/main/data/henkilot/${tunniste}.yaml`;
     )}
   </section>
 
+  </div>
+
+  <aside class="sivu-osa">
   {linja && (
     <section aria-labelledby="aanestykset">
       <h2 id="aanestykset">{t.kortti.aanestykset}</h2>
@@ -258,7 +273,8 @@ const historia = `${REPO}/commits/main/data/henkilot/${tunniste}.yaml`;
         <p class="himmea">{t.kortti.eiVertailtavia}</p>
       ) : (
         <>
-          <p>{t.kortti.poikkeamatYhteenveto(linja.poikkeamia, linja.vertailtavia)}</p>
+          <p class="iso-luku">{linja.poikkeamia} / {linja.vertailtavia}</p>
+          <p class="pieni">{t.kortti.poikkeamatYhteenveto(linja.poikkeamia, linja.vertailtavia)}</p>
           {tiedot.ryhmalinjan_poikkeamat.length > 0 && (
             <details>
               <summary>{t.kortti.poikkeamat} ({tiedot.ryhmalinjan_poikkeamat.length})</summary>
@@ -284,9 +300,10 @@ const historia = `${REPO}/commits/main/data/henkilot/${tunniste}.yaml`;
     </section>
   )}
 
-  <p class="linkit">
+  <div class="linkit">
     <a href={historia} rel="noopener">{t.kortti.historia}</a>
     <a href={virheilmoitus} rel="noopener">{t.kortti.virhe}</a>
     <span class="himmea pieni">{t.kortti.virheSelite}</span>
-  </p>
+  </div>
+  </aside>
 </Pohja>

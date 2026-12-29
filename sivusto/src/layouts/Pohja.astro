@@ -1,14 +1,23 @@
 ---
+import "@fontsource/space-mono/latin-400.css";
+import "@fontsource/space-mono/latin-700.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-600.css";
 import "../styles/perus.css";
+import Noppa from "../components/Noppa.astro";
 import { meta } from "../lib/aineisto";
 import { KESKENERAINEN, REPO, paiva, t } from "../tekstit/fi";
 
 interface Props {
   otsikko?: string;
   kuvaus?: string;
+  /** Lomakkeen tunnus ja nimi ylätunnisteessa. */
+  lomake?: readonly [string, string];
+  /** main-elementin luokka: "luku" (tekstisivu), "piiri" tai "henkilo". */
+  nakyma?: string;
 }
 
-const { otsikko, kuvaus = t.kuvaus } = Astro.props;
+const { otsikko, kuvaus = t.kuvaus, lomake = t.lomake.yleinen, nakyma = "luku" } = Astro.props;
 const koko = otsikko ? `${otsikko} | ${t.nimi}` : `${t.nimi}: ${t.iskulause}`;
 const rakennettu = meta().rakennettu;
 ---
@@ -21,33 +30,39 @@ const rakennettu = meta().rakennettu;
     <title>{koko}</title>
     <meta name="description" content={kuvaus} />
     <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#111111" />
     {KESKENERAINEN && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline src="/katisyys.js"></script>
   </head>
   <body>
     <a class="hyppaa" href="#sisalto">{t.hyppaa}</a>
-    <header class="sivu">
-      <div class="kehys">
-        <a class="logo" href="/">{t.nimi}</a>
-        <nav aria-label="Päävalikko">
-          <a href="/">{t.valikko.etusivu}</a>
-          <a href="/tietoa/">{t.valikko.tietoa}</a>
-        </nav>
-      </div>
-    </header>
-    {KESKENERAINEN && <p class="keskenerainen" role="note"><span class="kehys">{t.keskenerainen}</span></p>}
-    <main id="sisalto" class="kehys">
-      <slot />
-    </main>
-    <footer class="sivu">
-      <div class="kehys">
+    <div class="arkki">
+      <header class="sivu">
+        <a class="logo" href="/"><Noppa />{t.nimi.toUpperCase()}</a>
+        <p class="merkinta">{lomake[0]}<br />{lomake[1]}</p>
+        <span class="leima">{t.eiVirallinen}</span>
+        <div class="ylaoikea">
+          <p class="laskuri"><span>{t.lupauksia}</span><strong>0</strong></p>
+          <nav aria-label="Päävalikko">
+            <a href="/">{t.valikko.etusivu}</a>
+            <a href="/tietoa/">{t.valikko.tietoa}</a>
+          </nav>
+        </div>
+      </header>
+      {KESKENERAINEN && <p class="keskenerainen" role="note">{t.keskenerainen}</p>}
+      <slot name="ylaosa" />
+      <main id="sisalto" class={nakyma}>
+        <slot />
+      </main>
+      <footer class="sivu">
         <p>{t.alatunniste.riippumaton}</p>
         <p>
           <a href={REPO}>{t.alatunniste.lahdekoodi}</a>
           · {t.alatunniste.rakennettu} {paiva(rakennettu)}
         </p>
-      </div>
-    </footer>
+      </footer>
+    </div>
   </body>
 </html>

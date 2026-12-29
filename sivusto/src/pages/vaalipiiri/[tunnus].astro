@@ -1,6 +1,8 @@
 ---
+import Noppa from "../../components/Noppa.astro";
 import Pohja from "../../layouts/Pohja.astro";
 import { meta, vaalipiiri, vaalipiirit } from "../../lib/aineisto";
+import { vaalipiirinumero } from "../../lib/vaalipiirinumerot";
 import { KOULUTUSTASOT } from "../../scripts/suodatus";
 import { t } from "../../tekstit/fi";
 
@@ -12,6 +14,7 @@ const piiri = vaalipiiri(Astro.params.tunnus!);
 const tiedot = meta();
 const ehdokkaat2027 = tiedot.kattavuus.ehdokkaat_2027;
 const ensimmainenVaalivuosi = tiedot.kattavuus.eduskuntavaalit[0];
+const numero = vaalipiirinumero(piiri.tunnus);
 
 const henkilot = piiri.henkilot;
 const poistunut = (h: (typeof henkilot)[number]) => !ehdokkaat2027 && !h.istuva;
@@ -24,79 +27,20 @@ const onPoistuneita = henkilot.some(poistunut);
 
 function rivinTiedot(h: (typeof henkilot)[number]): string {
   return [
-    h.lista,
-    h.ika_vaalivuonna !== null ? `${h.ika_vaalivuonna} v` : null,
     h.kotikunta,
-    t.kokemus[h.kokemus],
+    h.ika_vaalivuonna !== null ? `${h.ika_vaalivuonna} v` : null,
+    t.kokemus[h.kokemus]?.toLowerCase(),
   ]
     .filter(Boolean)
     .join(" · ");
 }
 ---
 
-<Pohja otsikko={piiri.nimi}>
-  <p class="pieni"><a href="/">← {t.piiri.takaisin}</a></p>
-  <h1>{piiri.nimi}</h1>
-
-  <p id="maara" aria-live="polite" data-kaikki={henkilot.length}>
-    {t.piiri.naytetaan(oletuksenaNakyvia, oletuksenaNakyvia)}
-  </p>
-  <p id="tieto-puuttuu" class="pieni himmea" hidden></p>
-  <noscript><p class="huomio">{t.piiri.ilmanJs}</p></noscript>
-
-  <p class="pieni jarjestys">
-    <label>
-      {t.piiri.jarjestys}
-      <select id="jarjestys">
-        <option value="satunnainen">{t.piiri.jarjestykset.satunnainen}</option>
-        <option value="sukunimi">{t.piiri.jarjestykset.sukunimi}</option>
-      </select>
-    </label>
-    <span class="himmea">{t.piiri.jarjestysSelite}</span>
-  </p>
-
-  <ul class="rivit" id="lista">
-    {
-      henkilot.map((h, i) => (
-        <li
-          hidden={poistunut(h)}
-          data-tunniste={h.tunniste}
-          data-jarjestys={i}
-          data-nimi={`${h.etunimi} ${h.sukunimi}`}
-          data-numero={h.ehdokasnumero ?? ""}
-          data-lista={h.lista ?? ""}
-          data-ika={h.ika_vaalivuonna ?? ""}
-          data-kunta={h.kotikunta ?? ""}
-          data-kokemus={h.kokemus}
-          data-poistunut={poistunut(h) ? "1" : ""}
-          data-vaihtanut={h.puoluetta_vaihtanut === null ? "" : h.puoluetta_vaihtanut ? "1" : "0"}
-          data-koulutus={h.koulutustaso ?? ""}
-          data-koulutus-epavarma={h.koulutustaso_epavarma ? "1" : ""}
-          data-poikkeamaosuus={h.ryhmalinja?.poikkeamaosuus ?? ""}
-        >
-          <a class="rivi" href={`/henkilo/${h.tunniste}/`}>
-            <span class="nimi">
-              {h.ehdokasnumero !== null && `${h.ehdokasnumero} `}
-              {h.etunimi} {h.sukunimi}
-            </span>
-            <span class="tiedot">{rivinTiedot(h)}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-  <p id="ei-tuloksia" class="huomio" hidden>{t.piiri.eiTuloksia}</p>
-
-  <div class="toiminnot" id="toiminnot" hidden>
-    <button type="button" id="avaa-suodatin" data-perus={t.piiri.suodata}>{t.piiri.suodata}</button>
-    <button type="button" id="arvo" class="paa">{t.piiri.arvo}</button>
-  </div>
-
-  <dialog id="suodatin" aria-labelledby="suodatin-otsikko">
+<Pohja otsikko={piiri.nimi} lomake={t.lomake.piiri} nakyma="piiri">
+  <aside class="sivupalkki" id="sivupalkki" aria-labelledby="suodatin-otsikko" hidden>
+    <h2 id="suodatin-otsikko">{t.suodatin.otsikko}</h2>
     <form method="dialog" id="suodatinlomake">
-      <div class="sisalto">
-        <h2 id="suodatin-otsikko">{t.suodatin.otsikko}</h2>
-
+      <div class="ryhmat">
         <fieldset>
           <legend>{t.suodatin.lista}</legend>
           <p class="selite">{t.suodatin.listaSelite}</p>
@@ -149,12 +93,14 @@ function rivinTiedot(h: (typeof henkilot)[number]): string {
         <fieldset>
           <legend><label for="koulutus">{t.suodatin.koulutus}</label></legend>
           <p class="selite">{t.suodatin.koulutusSelite}</p>
-          <select name="koulutus" id="koulutus">
-            <option value="">{t.suodatin.kaikki}</option>
-            {KOULUTUSTASOT.slice(1).map((taso) => (
-              <option value={taso}>{t.koulutustaso[taso]}</option>
-            ))}
-          </select>
+          <div class="valinnat">
+            <select name="koulutus" id="koulutus">
+              <option value="">{t.suodatin.kaikki}</option>
+              {KOULUTUSTASOT.slice(1).map((taso) => (
+                <option value={taso}>{t.koulutustaso[taso]}</option>
+              ))}
+            </select>
+          </div>
         </fieldset>
 
         <fieldset>
@@ -176,22 +122,102 @@ function rivinTiedot(h: (typeof henkilot)[number]): string {
               <label><input type="checkbox" name="poistuneet" value="1" /> {t.suodatin.poistuneet}</label>
             </div>
           )}
-          <div class="valinnat">
+          <div class="valinnat vain-kapea">
             <label><input type="checkbox" id="katisyys" /> {t.suodatin.katisyys}</label>
           </div>
         </fieldset>
       </div>
       <div class="alapalkki">
         <button type="button" id="tyhjenna">{t.suodatin.tyhjenna}</button>
-        <button type="submit" class="paa" id="sulje-suodatin">{t.suodatin.sulje}</button>
+        <button type="submit" class="paa vain-kapea">{t.suodatin.sulje}</button>
       </div>
     </form>
+  </aside>
+
+  <div class="sisalto">
+    <div class="paa-lohko">
+      <div class="otsikot">
+        <p class="merkinta">
+          <a href="/">{t.valikko.etusivu}</a>
+          {numero && ` · Vaalipiiri ${numero}`}
+        </p>
+        <h1>{piiri.nimi}</h1>
+        <p id="maara" aria-live="polite">{t.piiri.jaljella(oletuksenaNakyvia, oletuksenaNakyvia)}</p>
+        <p id="tieto-puuttuu" class="pieni himmea" hidden></p>
+      </div>
+      <div class="arvonta" id="arvonta-lohko" hidden>
+        <div class="ympyra tyhja" id="ympyra" role="img" aria-label={t.piiri.ympyra}>?</div>
+        <div class="tulos" aria-live="polite">
+          <span class="leima ohut" id="arvottu-leima" hidden>{t.piiri.arvottu}</span>
+          <p id="arvottu-rivi" hidden><a class="arvottu-nimi" id="arvottu-nimi" href="#"></a></p>
+          <p class="pieni himmea" id="arvottu-lisa" hidden></p>
+          <button type="button" class="paa" id="arvo-levea" data-uudelleen={t.piiri.arvoUudelleen}><Noppa koko={20} kaanteinen />{t.piiri.arvo}</button>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="huomio">{t.piiri.ilmanJs}</p></noscript>
+
+    <p class="jarjestys">
+      <label>
+        {t.piiri.jarjestys}
+        <select id="jarjestys">
+          <option value="satunnainen">{t.piiri.jarjestykset.satunnainen}</option>
+          <option value="sukunimi">{t.piiri.jarjestykset.sukunimi}</option>
+        </select>
+      </label>
+      <span class="himmea">{t.piiri.jarjestysSelite}</span>
+    </p>
+
+    <ul class="rivit" id="lista">
+      {
+        henkilot.map((h, i) => (
+          <li
+            hidden={poistunut(h)}
+            data-tunniste={h.tunniste}
+            data-jarjestys={i}
+            data-nimi={`${h.etunimi} ${h.sukunimi}`}
+            data-numero={h.ehdokasnumero ?? ""}
+            data-lista={h.lista ?? ""}
+            data-ika={h.ika_vaalivuonna ?? ""}
+            data-kunta={h.kotikunta ?? ""}
+            data-kokemus={h.kokemus}
+            data-poistunut={poistunut(h) ? "1" : ""}
+            data-vaihtanut={h.puoluetta_vaihtanut === null ? "" : h.puoluetta_vaihtanut ? "1" : "0"}
+            data-koulutus={h.koulutustaso ?? ""}
+            data-koulutus-epavarma={h.koulutustaso_epavarma ? "1" : ""}
+            data-poikkeamaosuus={h.ryhmalinja?.poikkeamaosuus ?? ""}
+          >
+            <a class="rivi" href={`/henkilo/${h.tunniste}/`}>
+              {h.ehdokasnumero !== null && <span class="numero">{h.ehdokasnumero}</span>}
+              <span class="keski">
+                <span class="nimi">{h.etunimi} {h.sukunimi}</span>
+                <span class="tiedot">{rivinTiedot(h)}</span>
+              </span>
+              {h.lista && <span class="lista">{h.lista}</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p id="ei-tuloksia" class="huomio" hidden>{t.piiri.eiTuloksia}</p>
+    {!ehdokkaat2027 && <p class="pieni himmea">{t.etusivu.ennenEhdokkaita} {t.arvonta.satiiri}</p>}
+  </div>
+
+  <div class="toiminnot" id="toiminnot" hidden>
+    <button type="button" id="avaa-suodatin">{t.piiri.suodata}</button>
+    <button type="button" id="arvo" class="paa"><Noppa koko={20} kaanteinen />{t.piiri.arvo}</button>
+  </div>
+
+  <dialog id="suodatin" aria-labelledby="paneeli-otsikko">
+    <div class="sisus" id="paneelin-paikka">
+      <h2 id="paneeli-otsikko">{t.suodatin.otsikko}</h2>
+    </div>
   </dialog>
 
   <dialog id="arvonta" aria-labelledby="arvonta-otsikko">
-    <div class="sisalto">
+    <div class="sisus">
       <h2 id="arvonta-otsikko">{t.arvonta.otsikko}</h2>
-      <div class="arpa" id="arpa" aria-live="polite"></div>
+      <div class="arpa" id="arpa"></div>
       <p class="pieni himmea">{t.arvonta.satiiri}</p>
     </div>
     <div class="alapalkki">

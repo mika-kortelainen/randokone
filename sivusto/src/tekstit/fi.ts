@@ -14,6 +14,14 @@ export const t = {
   keskenerainen:
     "Keskeneräinen. Sivusto on rakenteilla, eikä sitä ole vielä julkaistu. Tiedoissa voi olla virheitä ja puutteita.",
   hyppaa: "Siirry sisältöön",
+  eiVirallinen: "EI VIRALLINEN",
+  lupauksia: "Vaalilupauksia tällä sivulla",
+  lomake: {
+    yleinen: ["Lomake RK-0", "Vaalikone, joka ei kysy mitään"],
+    piiri: ["Lomake RK-1", "Äänestyspäätöksen ulkoistaminen sattumalle"],
+    henkilo: ["Liite RK-1a", "Mitä henkilöstä tiedetään"],
+    tietoa: ["Liite RK-2", "Periaatteet, lähteet ja laskentasäännöt"],
+  } as Record<string, readonly [string, string]>,
   valikko: { etusivu: "Vaalipiirit", tietoa: "Tietoa ja lähteet" },
 
   etusivu: {
@@ -29,7 +37,19 @@ export const t = {
 
   piiri: {
     takaisin: "Kaikki vaalipiirit",
-    naytetaan: (n: number, kaikki: number) => `Näytetään ${n} / ${kaikki}`,
+    jaljella: (n: number, kaikki: number) =>
+      `Jäljellä ${n} / ${kaikki}. Kun tosiasiat loppuvat, loppu on arpapeliä.`,
+    karsittu: (karsittu: number, n: number) =>
+      n === 0
+        ? `Tosiasiat karsivat kaikki ${karsittu}.`
+        : n === 1
+          ? `Tosiasiat karsivat ${karsittu}. Jäljelle jäi yksi.`
+          : `Tosiasiat karsivat ${karsittu}. Loput ${n} ovat makuasia. Tai arpa.`,
+    ympyra: "Äänestyslipun ympyrä",
+    ympyraArvottu: (nimi: string) => `Äänestyslipun ympyrä, arvottu: ${nimi}`,
+    arvottu: "ARVOTTU",
+    numeroMyohemmin: "Ehdokasnumero vahvistetaan 18.3.2027.",
+    arvoUudelleen: "Arvo uudelleen",
     tietoPuuttuu: (n: number) =>
       n === 1
         ? "1 on mukana, koska rajaukseen tarvittava tieto puuttuu."
@@ -87,7 +107,7 @@ export const t = {
     tyhja: "Rajaukseen ei sovi yksikään, joten arvottavaa ei ole.",
     satiiri:
       "Arvonta on satiiria, ei äänestysohje. Randokone ei suosittele ketään. Jokaisella mukana olevalla oli sama todennäköisyys.",
-    uudelleen: "Arvo uudelleen",
+    uudelleen: "Uudelleen",
     kortti: "Katso tiedot",
     sulje: "Sulje",
   },
