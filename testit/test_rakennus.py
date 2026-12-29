@@ -84,7 +84,9 @@ def _ymparisto(tmp_path, henkilot):
     with vale_api(ValeRajapinta(aanestykset=aanestykset)) as api:
         tuo_vuosi(api, 2023, tmp_path / "aanestykset")
     return {"henkilot_hakemisto": hakemisto, "aanestykset_hakemisto": tmp_path / "aanestykset",
-            "listat": LISTAT, "tutkintotasot": tasot}
+            "listat": LISTAT, "tutkintotasot": tasot,
+            "asiat_tiedosto": tmp_path / "asiat.json",
+            "kuvaukset_tiedosto": tmp_path / "lait.yaml"}
 
 
 def _lue(polku):
@@ -224,7 +226,7 @@ def test_rakennus_on_toistettava(tmp_path):
     rakenna(tmp_path / "a", rakennettu="2027-01-01T00:00:00Z", **ymparisto)
     rakenna(tmp_path / "b", rakennettu="2027-01-01T00:00:00Z", **ymparisto)
     tiedostot = sorted(p.relative_to(tmp_path / "a") for p in (tmp_path / "a").rglob("*.json"))
-    assert len(tiedostot) == 9
+    assert len(tiedostot) == 10
     for suhteellinen in tiedostot:
         assert (tmp_path / "a" / suhteellinen).read_bytes() == \
             (tmp_path / "b" / suhteellinen).read_bytes()

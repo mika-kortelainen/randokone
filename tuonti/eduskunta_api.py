@@ -165,6 +165,20 @@ class EduskuntaApi:
         tiedot = self.hae_json(f"taysistunnot/aanestykset/{tunnus}")
         return tiedot if tiedot and tiedot.get("id") else None
 
+    def valtiopaivaasia(self, eduskuntatunnus: str) -> dict | None:
+        """Yksi asia tunnuksella, esimerkiksi ``HE 103/2024 vp``.
+
+        Tunnuksen kauttaviiva on koodattava (%2F), muuten rajapinta vastaa 404.
+        """
+        osoite = f"{self.perusosoite}/valtiopaivaasiat/{quote(eduskuntatunnus, safe='')}"
+        try:
+            tiedot = self._pyynto("GET", osoite).json()
+        except httpx.HTTPStatusError as virhe:
+            if virhe.response.status_code == 404:
+                return None
+            raise
+        return tiedot if tiedot and tiedot.get("eduskuntatunnus") else None
+
     # -- haku ja vienti ----------------------------------------------------------------------
 
     def laske(self, luokka: str, ehto: dict | None = None) -> int:

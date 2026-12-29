@@ -3,7 +3,7 @@
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-import type { Kortti, Meta, Vaalipiiri, VaalipiiriRivi } from "./tyypit";
+import type { Kortti, Lakiaanestys, Meta, Vaalipiiri, VaalipiiriRivi } from "./tyypit";
 
 export const TUETTU_MUOTOVERSIO = 1;
 
@@ -46,4 +46,16 @@ export function henkilotunnisteet(): string[] {
 
 export function kortti(tunniste: string): Kortti {
   return lue<Kortti>(`henkilot/${tunniste}.json`);
+}
+
+let aanestysmuisti: Map<string, Lakiaanestys> | undefined;
+
+/** Lopulliset äänestykset laeista, uusin ensin. */
+export function lakiaanestykset(): Lakiaanestys[] {
+  return lue<{ aanestykset: Lakiaanestys[] }>("aanestykset.json").aanestykset;
+}
+
+export function lakiaanestys(tunnus: string): Lakiaanestys | undefined {
+  aanestysmuisti ??= new Map(lakiaanestykset().map((a) => [a.tunnus, a]));
+  return aanestysmuisti.get(tunnus);
 }

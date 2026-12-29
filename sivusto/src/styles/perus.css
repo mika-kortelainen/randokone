@@ -196,6 +196,15 @@ tbody th, td.mono { font-family: var(--mono); }
 .jakauma div { padding: 0.6rem 0.75rem; border: 1px solid var(--muste); margin: -1px 0 0 -1px; }
 .jakauma strong { display: block; font: 700 1.5rem/1.1 var(--mono); }
 .jakauma span { font-size: 0.8125rem; }
+.jakauma.nelja { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+details > summary .yhteenveto { display: block; font: 400 0.75rem/1.4 var(--mono); color: var(--himmea); margin-left: 1.1rem; }
+ul.lait > li { display: flex; align-items: flex-start; gap: 0.75rem; }
+.kanta { flex: 0 0 5.4rem; text-align: center; font: 700 0.75rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; border: 2px solid var(--muste); padding: 0.35rem 0; margin-top: 0.1rem; }
+.kanta.vastaan { background: var(--muste); color: var(--paperi); }
+.kanta.tyhjaa, .kanta.poissa { border-style: dashed; color: var(--himmea); }
+.laki { flex: 1 1 auto; min-width: 0; }
+.laki > strong { font-weight: 600; }
+.luonnos { display: inline-block; margin-left: 0.4rem; font: 400 0.6875rem/1.3 var(--mono); color: var(--leima); border: 1px solid var(--leima); padding: 0 0.3rem; vertical-align: 0.1em; }
 .iso-luku { font: 700 1.4rem/1.2 var(--mono); margin: 0; }
 .linkit { display: grid; gap: 0.35rem; margin-top: 1.6rem; padding-top: 0.9rem; border-top: 1px solid var(--muste); font-size: 0.875rem; }
 
@@ -242,6 +251,8 @@ tbody th, td.mono { font-family: var(--mono); }
   #paneelin-paikka { padding-bottom: 0; }
   #paneelin-paikka .alapalkki { margin: 1.1rem -1rem 0; }
   dialog .alapalkki button, dialog .alapalkki .nappi { font-size: 0.875rem; padding: 0 0.8rem; }
+  .jakauma.nelja { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kanta { flex-basis: 4.6rem; font-size: 0.6875rem; }
   .henkilo-paa { padding: 1rem; }
   .henkilo .osat { padding: 1rem; }
   .henkilo .sivu-osa { max-width: none; border-left: 0; border-top: 1px dashed var(--muste); padding: 1rem 1rem 6rem; }

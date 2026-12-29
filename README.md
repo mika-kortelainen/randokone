@@ -29,6 +29,7 @@ What exists so far: the data schema and vocabulary, a validator for person files
 | `docs/07-arkkitehtuuri.md` | Architecture and repository layout |
 | `docs/08-aikataulu.md` | Schedule to election day |
 | `docs/09-rakennettu-aineisto.md` | Format of the built data the site reads |
+| `docs/10-lakien-kuvaukset.md` | Plain-language lines for laws: rules and approval |
 | `docs/PAATOKSET.md` | Decision log: decided, proposed, open |
 
 ## Development
