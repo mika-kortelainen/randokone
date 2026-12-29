@@ -137,3 +137,7 @@ Tiedoston juuressa on lisäksi `aiheet`: aiheluokitus järjestyksessä, `{tunnus
 Vuoden 2027 ehdokkaita ei vielä ole, joten aineistossa ovat nykyiset ja vaalikaudella poistuneet edustajat. Vaalipiiri tulee viimeisimmästä ehdokkuudesta (2023). Sivusto näyttää ennen ehdokasasettelun vahvistamista oletuksena istuvat edustajat (`istuva`), ja `meta.json` kertoo kentällä `kattavuus.ehdokkaat_2027`, kumpi tila on voimassa.
 
 Kun vuoden 2027 ehdokasrekisteri tuodaan, vaalipiiri, lista ja ehdokasnumero tulevat siitä, eikä muotoon tarvita muutoksia.
+
+## tarkistus.json
+
+Tarkistussivun aineisto (docs/10): `kuvaukset` on luettelo, jossa jokaisella lailla on `asia`, `nimeke`, `valiokunta`, `kuvaus`, `aiheet`, `tila`, `hyvaksyja`, `hyvaksytty`, `lahde`, `huomio` ja `tiivistelma` (esityksen oma tiivistelmäjakso tai `null`).

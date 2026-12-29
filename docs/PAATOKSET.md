@@ -90,7 +90,12 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 
 ## Ehdotus
 
-Ei avoimia ehdotuksia.
+| Nro | Ehdotus | Perustelu |
+|---|---|---|
+| E55 | Kuvaukset tarkistetaan sivulla `/tarkistus/`. Sivu on julkinen mutta ei valikossa. Päätökset tallentuvat vain tarkistajan selaimeen (`randokone-tarkistus`) ja viedään tiedostona, jonka työkalu `tyokalut.hyvaksy` vie aineistoon pull requestilla. | Sivustolla ei ole palvelinta eikä kirjautumista, joten hyväksyntä kulkee saman pull request -polun kautta kuin kaikki muukin. Kuka tahansa voi käyttää sivua korjausehdotuksen tekemiseen, mutta vain ylläpitäjä voi yhdistää muutoksen. |
+| E56 | Hallituksen esitysten jakso "Esityksen pääasiallinen sisältö" tallennetaan sanasta sanaan tiedostoon `data/tuotu/tiivistelmat.json` ja näytetään tarkistussivulla kuvauksen vieressä. | Tarkistaja näkee lähteen ja kuvauksen rinnakkain. Teksti on viranomaisen asiakirjaa, ja lähdelinkki on vieressä. |
+| E57 | Kuvauksella voi olla kenttä `huomio`, joka varoittaa tarkistajaa heikosta lähteestä. Se poistuu hyväksynnässä. Nyt huomio on 12 kuvauksella: kahdeksalta puuttuu tiivistelmäjakso ja neljässä voi olla tietoa sen ulkopuolelta. | Päätös 29.12.2026: heikosti lähteistetyt merkitään tarkistusta varten. |
+| E58 | Tarkistaja voi palauttaa kuvauksen kirjoittajalle huomautuksen kanssa. Palautus ei muuta aineistoa, ja kuvaus pysyy luonnoksena, kunnes korjattu versio hyväksytään. | Kaikkea ei kannata korjata tarkistussivulla itse. |
 
 ## Avoin
 

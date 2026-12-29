@@ -3,7 +3,15 @@
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
-import type { Aihe, Kortti, Lakiaanestys, Meta, Vaalipiiri, VaalipiiriRivi } from "./tyypit";
+import type {
+  Aihe,
+  Kortti,
+  Lakiaanestys,
+  Meta,
+  Tarkistusrivi,
+  Vaalipiiri,
+  VaalipiiriRivi,
+} from "./tyypit";
 
 export const TUETTU_MUOTOVERSIO = 1;
 
@@ -53,6 +61,11 @@ let aanestysmuisti: Map<string, Lakiaanestys> | undefined;
 /** Lopulliset äänestykset laeista, uusin ensin. */
 export function lakiaanestykset(): Lakiaanestys[] {
   return lue<{ aanestykset: Lakiaanestys[] }>("aanestykset.json").aanestykset;
+}
+
+/** Lakien kuvaukset tarkistusta varten, esityksen oma tiivistelmä mukana. */
+export function tarkistusrivit(): Tarkistusrivi[] {
+  return lue<{ kuvaukset: Tarkistusrivi[] }>("tarkistus.json").kuvaukset;
 }
 
 /** Selkokielinen aiheluokitus järjestyksessä. */

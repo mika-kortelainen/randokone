@@ -1,0 +1,50 @@
+---
+import Pohja from "../../layouts/Pohja.astro";
+import { aiheet, tarkistusrivit } from "../../lib/aineisto";
+import { REPO, t } from "../../tekstit/fi";
+
+const s = t.tarkistus;
+const rivit = tarkistusrivit();
+const ryhmat = aiheet()
+  .map((aihe) => ({ aihe, lait: rivit.filter((r) => r.aiheet[0] === aihe.tunnus) }))
+  .filter((r) => r.lait.length > 0);
+---
+
+<Pohja otsikko={s.otsikko} lomake={t.lomake.tarkistus} nakyma="luku tarkistus">
+  <h1>{s.otsikko}</h1>
+  {s.johdanto.map((kappale) => <p>{kappale}</p>)}
+  <p><a href={`${REPO}/blob/main/docs/10-lakien-kuvaukset.md`}>{s.saannot}</a></p>
+  <noscript><p class="huomio">{s.eiSkriptia}</p></noscript>
+
+  <h2>{s.aiheet}</h2>
+  <ul class="rivit" id="aiheet">
+    {ryhmat.map(({ aihe, lait }) => (
+      <li
+        data-asiat={lait.map((l) => l.asia).join("|")}
+        data-hyvaksytyt={lait.filter((l) => l.tila === "hyvaksytty").length}
+      >
+        <a href={`/tarkistus/${aihe.tunnus}/`}>{aihe.nimi}</a>
+        <p class="pieni himmea">
+          {s.aiherivi(lait.length)} ·{" "}
+          <span class="edistyminen">
+            {s.edistyminen(lait.filter((l) => l.tila === "hyvaksytty").length, lait.length)}
+          </span>
+        </p>
+      </li>
+    ))}
+  </ul>
+
+  <section id="vienti" hidden>
+    <h2>{s.vienti.otsikko}</h2>
+    <p>{s.vienti.selite}</p>
+    <p id="vientitila" aria-live="polite"></p>
+    <textarea id="vientiteksti" class="vientiteksti" readonly rows="8" aria-label={s.vienti.otsikko}></textarea>
+    <p class="napit oikea">
+      <button type="button" class="linkkinappi" id="tyhjenna">{s.vienti.tyhjenna}</button>
+      <button type="button" id="kopioi">{s.vienti.kopioi}</button>
+      <button type="button" class="paa" id="lataa">{s.vienti.lataa}</button>
+    </p>
+  </section>
+</Pohja>
+
+<script src="../../scripts/tarkistus.ts"></script>

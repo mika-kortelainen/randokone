@@ -1,0 +1,100 @@
+---
+import Pohja from "../../layouts/Pohja.astro";
+import { aiheet, tarkistusrivit } from "../../lib/aineisto";
+import { ENIMMAISPITUUS } from "../../scripts/tarkistuslogiikka";
+import { paiva, t } from "../../tekstit/fi";
+
+export function getStaticPaths() {
+  const rivit = tarkistusrivit();
+  return aiheet()
+    .map((aihe) => ({ aihe, lait: rivit.filter((r) => r.aiheet[0] === aihe.tunnus) }))
+    .filter((r) => r.lait.length > 0)
+    .map(({ aihe, lait }) => ({ params: { aihe: aihe.tunnus }, props: { aihe, lait } }));
+}
+
+const { aihe, lait } = Astro.props;
+const s = t.tarkistus;
+const k = s.kortti;
+const kaikkiAiheet = aiheet();
+const hyvaksytyt = lait.filter((l) => l.tila === "hyvaksytty").length;
+---
+
+<Pohja otsikko={`${s.otsikko}: ${aihe.nimi}`} lomake={t.lomake.tarkistus} nakyma="tarkistus">
+  <p class="pieni"><a href="/tarkistus/">← {s.takaisin}</a></p>
+  <h1>{aihe.nimi}</h1>
+  <p class="johdanto">{aihe.selite}</p>
+  <noscript><p class="huomio">{s.eiSkriptia}</p></noscript>
+
+  <ol class="tarkistettavat" id="kortit">
+    {lait.map((laki, i) => (
+      <li
+        class="tkortti"
+        id={`k${i + 1}`}
+        data-asia={laki.asia}
+        data-kuvaus={laki.kuvaus}
+        data-aiheet={laki.aiheet.join(" ")}
+        data-tila={laki.tila}
+      >
+        <p class="mono pieni tkortti-paa">
+          <span>{laki.asia}{laki.valiokunta && ` · ${laki.valiokunta}`}</span>
+          <span class={laki.tila === "hyvaksytty" ? "merkki valmis" : "merkki"} data-merkki>
+            {laki.tila === "hyvaksytty"
+              ? s.tila.hyvaksytty(laki.hyvaksyja ?? "", laki.hyvaksytty ? paiva(laki.hyvaksytty) : "")
+              : s.tila.luonnos}
+          </span>
+        </p>
+        {laki.huomio && <p class="huomio pieni">{laki.huomio}</p>}
+        <div class="tkortti-runko">
+          <div class="tlahde">
+            <h2>{k.tiivistelma}</h2>
+            {laki.tiivistelma
+              ? laki.tiivistelma.split("\n").map((kappale) => <p>{kappale}</p>)
+              : <p class="himmea">{k.eiTiivistelmaa}</p>}
+            <p class="pieni">
+              <a href={laki.lahde} rel="noopener noreferrer" target="_blank">{k.lahde}</a>
+            </p>
+          </div>
+          <div class="tkuvaus">
+            <h2>{k.virallinen}</h2>
+            <p class="pieni">{laki.nimeke ?? laki.asia}</p>
+            <h2>{k.kuvaus}</h2>
+            <p class="luettava" data-luettava>{laki.kuvaus}</p>
+            <div data-muokkain hidden>
+              <textarea rows="4" maxlength="400" aria-label={k.kuvaus} data-kentta>{laki.kuvaus}</textarea>
+              <p class="pieni himmea mono" data-merkkeja>{k.merkkeja(laki.kuvaus.length, ENIMMAISPITUUS)}</p>
+              <fieldset>
+                <legend>{k.aiheet}</legend>
+                <div class="valinnat">
+                  {kaikkiAiheet.map((a) => (
+                    <label title={a.selite}>
+                      <input type="checkbox" value={a.tunnus} checked={laki.aiheet.includes(a.tunnus)} data-aihe />
+                      {a.nimi}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <label class="thuomautus">
+                <span class="pieni">{k.huomautus}</span>
+                <input type="text" maxlength="300" data-huomautus />
+              </label>
+              <p class="virhe pieni" role="alert" data-virhe hidden></p>
+              <p class="napit oikea">
+                <button type="button" class="linkkinappi" data-peru hidden>{k.peru}</button>
+                <button type="button" data-palauta>{k.palauta}</button>
+                <button type="button" class="paa" data-hyvaksy>{k.hyvaksy}</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <p class="tpalkki" id="palkki" data-kaikki={lait.length} data-hyvaksytyt={hyvaksytyt} hidden>
+    <span class="mono" id="palkkiluku">{s.palkki(hyvaksytyt, lait.length)}</span>
+    <span class="pieni">{s.kasitelty}</span>
+    <a class="nappi paa" href="/tarkistus/#vienti">{s.vie}</a>
+  </p>
+</Pohja>
+
+<script src="../../scripts/tarkistus.ts"></script>

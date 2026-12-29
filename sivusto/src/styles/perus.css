@@ -306,3 +306,39 @@ form.rajaus p { margin: 0; }
   dialog[open] { animation: nousu 160ms ease-out; }
   @keyframes nousu { from { transform: translateY(1.5rem); opacity: 0; } }
 }
+
+/* Tarkistussivut (lakien kuvausten hyväksyntä) */
+main.tarkistus > h1, main.tarkistus > .johdanto { max-width: var(--lukuleveys); }
+.napit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin: 0.8rem 0 0; }
+.napit.oikea { justify-content: flex-end; }
+.vientiteksti, .tkortti textarea, .thuomautus input {
+  display: block; width: 100%; padding: 0.5rem 0.6rem; border: 2px solid var(--muste); border-radius: 0;
+  background: var(--paperi); color: var(--muste);
+}
+.vientiteksti { font: 400 0.75rem/1.4 var(--mono); }
+ol.tarkistettavat { list-style: none; margin: 1.2rem 0 4.5rem; padding: 0; }
+.tkortti { border: 2px solid var(--muste); margin: 0 0 1.2rem; padding: 0.8rem 1rem 1rem; }
+.tkortti.paatetty { border-style: dashed; }
+.tkortti-paa { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; margin: 0 0 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--muste); }
+.merkki { color: var(--leima); }
+.merkki.valmis { color: var(--muste); font-weight: 700; }
+.merkki.palautettu { font-weight: 700; }
+.tkortti-runko { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1.75rem; }
+.tkortti h2 { margin: 0.6rem 0 0.25rem; font: 700 0.6875rem/1.3 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.tkortti p { margin: 0 0 0.5rem; }
+.tlahde p { font-size: 0.875rem; }
+.tkortti textarea { font: 400 1rem/1.4 var(--leipa); resize: vertical; }
+.tkortti .luettava { font-weight: 600; }
+.tkortti fieldset { margin-top: 0.6rem; }
+.thuomautus { display: grid; gap: 0.2rem; margin-top: 0.7rem; }
+.thuomautus input { font: 400 0.875rem/1.2 var(--leipa); min-height: 2.4rem; }
+.virhe, .yli { color: var(--leima); }
+.virhe { margin-top: 0.5rem; font-weight: 600; }
+.tpalkki {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 5; display: flex; align-items: center; gap: 0.6rem; margin: 0;
+  padding: 0.4rem 0.4rem 0.4rem 0.8rem; border: 2px solid var(--muste); background: var(--paperi);
+}
+@media (max-width: 760px) {
+  .tkortti-runko { grid-template-columns: minmax(0, 1fr); }
+  .tkortti { padding: 0.7rem 0.75rem 0.85rem; }
+}

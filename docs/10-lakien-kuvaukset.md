@@ -43,10 +43,19 @@ Hyväksytty kuvaus tarvitsee kentät `hyvaksyja` (GitHub-käyttäjätunnus) ja `
 
 ## Hyväksyminen
 
-1. Avaa kuvauksen `lahde` ja lue jakso "Esityksen pääasiallinen sisältö".
-2. Vertaa kuvausta siihen. Korjaa, jos kuvaus väittää jotain, mitä lähteessä ei ole, jättää olennaisen pois tai arvottaa.
-3. Vaihda `tila: hyvaksytty` ja lisää `hyvaksyja` ja `hyvaksytty`.
-4. Tee muutos pull requestina. Samassa pull requestissa voi hyväksyä monta kuvausta.
+Tarkistus tehdään sivulla `/tarkistus/` aihe kerrallaan. Sivu näyttää jokaisesta laista vierekkäin esityksen oman tiivistelmän (jakso "Esityksen pääasiallinen sisältö" sanasta sanaan), virallisen nimen, kuvauksen ja aiheet.
+
+1. Lue tiivistelmä ja vertaa kuvausta siihen. Avaa lähde, jos kortissa on huomio tai tiivistelmä puuttuu.
+2. Korjaa kuvausta tai aiheita suoraan kortissa, jos kuvaus väittää jotain, mitä lähteessä ei ole, jättää olennaisen pois tai arvottaa.
+3. Paina **Hyväksy**. Jos kuvaus pitää kirjoittaa uudelleen, kirjoita huomautus ja paina **Palauta**.
+4. Päätökset tallentuvat vain omaan selaimeesi. Vie ne sivun `/tarkistus/` kohdasta "Vie päätökset" tiedostona.
+5. Päätökset viedään aineistoon komennolla `python -m tyokalut.hyvaksy randokone-tarkistus.json --hyvaksyja <GitHub-tunnus>` ja muutos tehdään pull requestina.
+
+Työkalu merkitsee hyväksytyt tilaan `hyvaksytty`, lisää kentät `hyvaksyja` ja `hyvaksytty` ja tulostaa palautetut huomautuksineen. Se ohittaa päätöksen, jos kuvaus tai aiheet ovat muuttuneet sen jälkeen, kun tarkistaja näki ne, eikä kirjoita mitään, jos tulos ei läpäise rakennuksen tarkistusta.
+
+Kenttä `huomio` varoittaa tarkistajaa heikosta lähteestä: asiakirjassa ei ole tiivistelmäjaksoa tai kuvauksessa voi olla tietoa sen ulkopuolelta. Huomio poistuu hyväksynnässä, eikä hyväksytyllä kuvauksella saa olla sitä.
+
+Tiivistelmät haetaan komennolla `python -m tuonti.eduskunta_tiivistelmat` tiedostoon `data/tuotu/tiivistelmat.json`.
 
 Kuvauksen kirjoittaja ei hyväksy omaa kuvaustaan, kun ylläpitäjiä on enemmän kuin yksi.
 

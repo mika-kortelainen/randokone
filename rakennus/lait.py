@@ -23,6 +23,7 @@ JUURI = Path(__file__).resolve().parent.parent
 ASIAT = JUURI / "data" / "tuotu" / "asiat.json"
 KUVAUKSET = JUURI / "data" / "kuvaukset" / "lait.yaml"
 AIHEET = JUURI / "data" / "kuvaukset" / "aiheet.yaml"
+TIIVISTELMAT = JUURI / "data" / "tuotu" / "tiivistelmat.json"
 AIHEITA_ENINTAAN = 3
 
 TILAT = ("luonnos", "hyvaksytty")
@@ -88,7 +89,12 @@ def tarkista_kuvaukset(
                 virheet.append(f"{paikka}: aiheita on oltava 1 - {AIHEITA_ENINTAAN}")
             elif len(set(omat)) != len(omat) or not set(omat) <= aiheet:
                 virheet.append(f"{paikka}: tuntematon tai toistuva aihe")
+        huomio = rivi.get("huomio")
+        if huomio is not None and (not isinstance(huomio, str) or not huomio.strip()):
+            virheet.append(f"{paikka}: huomio on tyhjä")
         if rivi.get("tila") == "hyvaksytty":
+            if huomio:
+                virheet.append(f"{paikka}: hyväksytyllä kuvauksella on huomio")
             if not rivi.get("hyvaksyja"):
                 virheet.append(f"{paikka}: hyväksytyltä kuvaukselta puuttuu hyvaksyja")
             try:
@@ -196,3 +202,28 @@ def lopulliset_aanestykset(
     for rivit in omat.values():
         rivit.sort(key=lambda r: jarjestys[r["tunnus"]])
     return luettelo, omat
+
+
+def tarkistusaineisto(
+    kuvaukset: dict[str, dict], asiat: dict[str, dict], tiivistelmat: dict[str, dict]
+) -> list[dict]:
+    """Tarkistussivun rivit: kuvaus, aiheet ja esityksen oma tiivistelmä vierekkäin."""
+    rivit = []
+    for asia, rivi in kuvaukset.items():
+        tiedot = asiat.get(asia) or {}
+        rivit.append(
+            {
+                "asia": asia,
+                "nimeke": tiedot.get("nimeke"),
+                "valiokunta": tiedot.get("valiokunta"),
+                "kuvaus": rivi["kuvaus"],
+                "aiheet": list(rivi.get("aiheet") or []),
+                "tila": rivi["tila"],
+                "hyvaksyja": rivi.get("hyvaksyja"),
+                "hyvaksytty": str(rivi["hyvaksytty"]) if rivi.get("hyvaksytty") else None,
+                "lahde": rivi["lahde"],
+                "huomio": rivi.get("huomio"),
+                "tiivistelma": (tiivistelmat.get(asia) or {}).get("teksti"),
+            }
+        )
+    return rivit
