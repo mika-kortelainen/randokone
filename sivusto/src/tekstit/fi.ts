@@ -81,6 +81,7 @@ export const t = {
       pitka: "Kuvaus on yli 200 merkkiä.",
       piste: "Kuvaus ei pääty pisteeseen.",
       merkki: "Kuvauksessa on rivinvaihto tai ajatusviiva.",
+      tavoite: "Kuvaus kertoo tavoitteen. Kerro, mikä muuttuu.",
       aiheet: "Valitse yhdestä kolmeen aihetta.",
       huomautus: "Kirjoita huomautus, jotta kirjoittaja tietää, mitä korjata.",
     } as Record<string, string>,
