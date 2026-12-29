@@ -1,7 +1,7 @@
 ---
 import "../styles/perus.css";
 import { meta } from "../lib/aineisto";
-import { REPO, paiva, t } from "../tekstit/fi";
+import { KESKENERAINEN, REPO, paiva, t } from "../tekstit/fi";
 
 interface Props {
   otsikko?: string;
@@ -21,6 +21,7 @@ const rakennettu = meta().rakennettu;
     <title>{koko}</title>
     <meta name="description" content={kuvaus} />
     <meta name="referrer" content="no-referrer" />
+    {KESKENERAINEN && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline src="/katisyys.js"></script>
   </head>
@@ -35,6 +36,7 @@ const rakennettu = meta().rakennettu;
         </nav>
       </div>
     </header>
+    {KESKENERAINEN && <p class="keskenerainen" role="note"><span class="kehys">{t.keskenerainen}</span></p>}
     <main id="sisalto" class="kehys">
       <slot />
     </main>

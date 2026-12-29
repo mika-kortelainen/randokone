@@ -47,3 +47,12 @@ Aineiston sijainnin voi vaihtaa ympäristömuuttujalla `RANDOKONE_AINEISTO`.
 - luettelo ja henkilöiden sivut toimivat ilman JavaScriptiä, rajaus ja arvonta tarvitsevat sen
 - toimintopainikkeet oikeassa alakulmassa, peilattavissa vasemmalle (P11)
 - puuttuva tieto pitää henkilön mukana rajauksessa, ellei käyttäjä valitse toisin (P16)
+
+## Keskeneräinen-tila
+
+Sivusto on toistaiseksi merkitty keskeneräiseksi: jokaisella sivulla on huomautus ja hakukoneita pyydetään olemaan indeksoimatta sitä (`meta robots` ja `X-Robots-Tag`). Sivu on silti julkinen kaikille, joilla on osoite.
+
+Julkaisussa tehdään kaksi muutosta:
+
+1. `src/tekstit/fi.ts`: `KESKENERAINEN = false`
+2. `vercel.json`: poista otsake `X-Robots-Tag`
