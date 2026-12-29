@@ -1,0 +1,210 @@
+tunniste: koskela-minja-1987
+nimi:
+  etunimi: Minja
+  sukunimi: Koskela
+ulkoiset_tunnisteet:
+  eduskunta: '1485'
+vaitteet:
+- ominaisuus: syntymavuosi
+  arvo: 1987
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: kotikunta
+  arvo: Helsinki
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: ammattinimike
+  arvo: yhteiskuntatieteiden maisteri, musiikin tohtori
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: eduskuntaryhma
+  arvo: Vasemmistoliiton eduskuntaryhmä
+  alkaen: '2023-04-05'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: edustajakausi
+  arvo:
+    toimielin: eduskunta
+  alkaen: '2023-04-05'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: tutkinto
+  arvo:
+    nimi: Musiikin tohtori
+    oppilaitos: Taideyliopiston Sibelius-Akatemia
+    vuosi: 2022
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: tutkinto
+  arvo:
+    nimi: Yhteiskuntatieteiden maisteri
+    oppilaitos: Tampereen yliopisto
+    vuosi: 2016
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: tyohistoria
+  arvo:
+    tyopaikka: Musiikin opettaja (Turun normaalikoulu, Lahden lyseo)
+    ajanjakso: 2013-2018
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: tyohistoria
+  arvo:
+    tyopaikka: Väitöskirjatutkija (Taideyliopiston Sibelius-Akatemia)
+    ajanjakso: 2018-2019
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: tyohistoria
+  arvo:
+    tyopaikka: Poliittinen asiantuntija (Vasemmistoliitto)
+    ajanjakso: 2019-2021
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: tyohistoria
+  arvo:
+    tyopaikka: Toiminnanjohtaja (Suomen musiikkioppilaitosten liitto)
+    ajanjakso: 2021-2023
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Työelämä- ja tasa-arvovaliokunta
+    tehtava: Jäsen
+  alkaen: '2025-04-11'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Asunto- ja ympäristöjaosto
+    tehtava: Jäsen
+  alkaen: '2023-09-08'
+  paattyen: '2025-04-10'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Lakivaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-04-19'
+  paattyen: '2024-09-03'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Maatalousjaosto
+    tehtava: Lisäjäsen
+  alkaen: '2023-09-22'
+  paattyen: '2025-04-10'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Sivistys- ja tiedejaosto
+    tehtava: Lisäjäsen
+  alkaen: '2023-09-08'
+  paattyen: '2023-09-21'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Tiedusteluvalvontavaliokunta
+    tehtava: Jäsen
+  alkaen: '2024-10-01'
+  paattyen: '2025-02-06'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Työelämä- ja tasa-arvovaliokunta
+    tehtava: Jäsen
+  alkaen: '2025-04-11'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Valtiovarainvaliokunta
+    tehtava: Varajäsen
+  alkaen: '2023-04-19'
+  paattyen: '2025-04-10'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1485
+    haettu: '2026-12-29'

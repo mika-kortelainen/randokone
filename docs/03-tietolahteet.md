@@ -8,7 +8,7 @@ Tämä dokumentti kertoo, mistä tiedot tulevat ja miten ne tuodaan. Lähteet on
 | --- | --- | --- | --- |
 | Kansanedustajien perustiedot | api.eduskunta.fi | kaikki edustajat vuodesta 1907 | selvitetty |
 | Koulutus, työura, luottamustehtävät | api.eduskunta.fi | vain edustajat | selvitetty, rakenne alla |
-| Täysistuntoäänestykset | api.eduskunta.fi | varmasti 2015 alkaen, mahdollisesti aiemmin | varhaisin vuosi TARKISTETTAVA |
+| Täysistuntoäänestykset | api.eduskunta.fi | vuodesta 2008 alkaen | selvitetty |
 | Ehdokkaat 2027 | tulospalvelu.vaalit.fi, CSV | kaikki ehdokkaat | muoto tunnetaan vuodesta 2023, kentät TARKISTETTAVA |
 | Aiemmat eduskuntavaalit | tulospalvelu.vaalit.fi, CSV | 2011, 2015, 2019, 2023 | tiedostot olemassa |
 | Kunta-, alue- ja europarlamenttivaalit | tulospalvelu.vaalit.fi ja Tilastokeskus | osittain varmistettu | TARKISTETTAVA vuosittain |
@@ -59,14 +59,29 @@ Jokainen äänestys sisältää kentän `aanestystapahtumat`, jossa on jokaisest
 
 Tämä riittää ryhmälinjasta poikkeamisen laskentaan sellaisenaan: ryhmä äänestyshetkellä tulee suoraan äänestystiedosta.
 
-Kattavuus:
+Kattavuus, tarkistettu rajapinnasta 29.12.2026:
 
-- Rajapinnan kuvaus ei kerro, mistä vuodesta äänestykset alkavat.
-- Avoin projekti lapanti/eduskuntapaatokset lataa äänestykset rajapinnasta vuodesta 2015 alkaen ja on täsmäyttänyt ne vanhaan palveluun: 10 273 yhteisestä äänestyksestä 10 271 täsmää edustaja edustajalta.
-- Avoin projekti trotor/vaalikone lataa äänestykset vuodesta 2019 alkaen.
-- Kuluva vaalikausi 2023 alkaen on siis varmasti saatavilla. Tämä riittää ensimmäiseen julkaisuun.
+- Äänestyksiä on istuntovuodesta 2008 alkaen. Vuosilta 2001 - 2007 laskentakysely palauttaa nollan.
+- Äänestyksiä on yhteensä 15 949.
+- Vuosien 2023 - 2026 tuonti: 3 158 äänestystä, jokainen vuosi täsmää laskentakyselyyn, eikä yhdenkään äänestyksen edustajarivien summa poikkea lähteen ilmoittamasta tuloksesta.
+- Ryhmälyhenne on kaikilla näiden vuosien äänestysriveillä.
+- Mitätöityjä äänestyksiä on kahdeksan. Ne jätetään laskennasta pois.
 
-TARKISTETTAVA: varhaisin vuosi, jolta äänestykset ovat rajapinnassa. Selviää yhdellä laskentakyselyllä (`POST /search/count`) vuosittain.
+Vaalikauden rajaus: vuoden 2023 aineistossa on myös edellisen eduskunnan äänestyksiä. Kuluvan vaalikauden laskentaan otetaan äänestykset 5.4.2023 alkaen, jolloin nykyisten edustajien edustajantoimi alkoi. Näitä on 3 150. Päätetty, katso päätösloki P34.
+
+Tallennusmuoto: rajapinnan äänestystietue on noin 75 kilotavua, koska jokainen edustajarivi toistaa nimet ja ryhmät kolmella kielellä. Neljän vuoden raakavienti on noin 240 megatavua. Repositorioon tallennetaan tiivis muoto (tunnus, päivä, otsikot, asia, tulos ja jokaisen edustajan henkilönumero, ryhmälyhenne ja ääni), joka on neljältä vuodelta noin 330 kilotavua pakattuna. Raakaviennin SHA-256-tiiviste tallennetaan tuonnin tietoihin, ja jokaisella äänestyksellä on osoite, josta alkuperäinen tietue on haettavissa. Päätetty, katso päätösloki P33.
+
+Kansanedustajien tietojen kattavuus, 200 nykyistä edustajaa 29.12.2026:
+
+| Tieto | Edustajia, joilla tieto on |
+| --- | --- |
+| syntymävuosi, kotikunta, ammattinimike, eduskuntaryhmä, edustajakausi | 200 |
+| vähintään yksi tutkinto | 162 |
+| vähintään yksi työuramerkintä | 136 |
+
+Koulutus puuttuu siis 38 istuvalta edustajalta ja työura 64:ltä. "Ei tietoa" koskee myös osaa istuvista edustajista, ei vain uusia ehdokkaita.
+
+Ryhmälinjalaskennan tarkistus: vaalikauden aineistolla 199 edustajaa saa luvun (puhemies ei äänestä). Poikkeamaosuuden mediaani on 0,07 prosenttia ja suurin arvo 9,13 prosenttia. Yhden edustajan tulos (ei yhtään poikkeamaa) vastaa toisen palvelun julkaisemaa tietoa samasta edustajasta.
 
 Tunnetut puutteet toisen projektin täsmäytyksen mukaan:
 
@@ -153,7 +168,7 @@ Ennen käyttöä projektien koodi luetaan läpi. Tässä esitetty perustuu niide
 
 1. Jokainen tuonti on skripti repositoriossa. Käsin kopioitua dataa ei ole.
 2. Jokainen tuotu väite saa lähteen osoitteen ja hakupäivän.
-3. Raaka-aineisto tallennetaan sellaisenaan hakemistoon `data/raaka/`, jotta tuonnin voi toistaa ja tarkistaa.
+3. Raaka-aineisto tallennetaan sellaisenaan hakemistoon `data/raaka/`, jotta tuonnin voi toistaa ja tarkistaa. Poikkeus on äänestysaineisto, josta tallennetaan tiivis muoto ja raakaviennin tarkistussumma (P33).
 4. Tuonti ei koskaan ylikirjoita `kuratoitu`- tai `itse-ilmoitettu`-väitteitä.
 5. Jos lähde ja aiempi tuonti eroavat, ero näkyy muutoksena Git-historiassa. Sitä ei peitetä.
 6. Tuonnit ajetaan ajastetusti. Vaalien alla äänestysaineisto päivitetään päivittäin.
