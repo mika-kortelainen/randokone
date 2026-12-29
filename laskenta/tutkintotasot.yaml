@@ -27,7 +27,8 @@
 #   - erikoislääkäri (aiemmin tutkintoon johtava koulutus, vuodesta 2015 ei)
 #   - mba ja muut tutkinnot, jotka eivät kuulu kansalliseen luokitukseen
 #
-# Kaikki merkinnät: tekijä Claude (tekoälyavustaja), 29.12.2026, tarkistettava.
+# Kaikki merkinnät: tekijä Claude (tekoälyavustaja), 29.12.2026,
+# hyväksynyt mika-kortelainen 29.12.2026 (P45).
 
 tasot:
   - tunnus: perusaste

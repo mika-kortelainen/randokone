@@ -108,7 +108,7 @@ Seuraavia ei tallenneta henkilötiedostoon. Ne lasketaan rakennusvaiheessa väit
 | Istuva kansanedustaja | Voimassa oleva `edustajakausi` eduskunnassa. |
 | Puoluetta vaihtanut | Peräkkäisten eduskuntavaalien ehdokkuudet eri listoilla. Saman liikkeen eri nimet ja yhteislistat käsitellään tiedoston `laskenta/listat.yaml` mukaan (P38). Kolme arvoa: kyllä, ei, ei laskettavissa. |
 | Ryhmälinjasta poikkeaminen | Katso tietolähteet, kohta äänestykset. |
-| Tutkinnon taso | Luokitellaan tutkinnon nimestä julkisella taulukolla `laskenta/tutkintotasot.yaml` (P29). Taso on korkein luokiteltu. Jos henkilöllä on luokittelematon tutkinto, joka voisi olla korkeampi, taso merkitään epävarmaksi. Tasoluokat ovat Tilastokeskuksen Kansallisen koulutusluokituksen 2016 mukaiset (P32, tarkennus E30). |
+| Tutkinnon taso | Luokitellaan tutkinnon nimestä julkisella taulukolla `laskenta/tutkintotasot.yaml` (P29). Taso on korkein luokiteltu. Jos henkilöllä on luokittelematon tutkinto, joka voisi olla korkeampi, taso merkitään epävarmaksi. Tasoluokat ovat Tilastokeskuksen Kansallisen koulutusluokituksen 2016 mukaiset (P32, P44). |
 
 ## Äänestysaineisto
 
