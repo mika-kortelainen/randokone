@@ -1,0 +1,207 @@
+---
+import Pohja from "../../layouts/Pohja.astro";
+import { meta, vaalipiiri, vaalipiirit } from "../../lib/aineisto";
+import { KOULUTUSTASOT } from "../../scripts/suodatus";
+import { t } from "../../tekstit/fi";
+
+export function getStaticPaths() {
+  return vaalipiirit().map((piiri) => ({ params: { tunnus: piiri.tunnus } }));
+}
+
+const piiri = vaalipiiri(Astro.params.tunnus!);
+const tiedot = meta();
+const ehdokkaat2027 = tiedot.kattavuus.ehdokkaat_2027;
+const ensimmainenVaalivuosi = tiedot.kattavuus.eduskuntavaalit[0];
+
+const henkilot = piiri.henkilot;
+const poistunut = (h: (typeof henkilot)[number]) => !ehdokkaat2027 && !h.istuva;
+const oletuksenaNakyvia = henkilot.filter((h) => !poistunut(h)).length;
+const fi = (a: string, b: string) => a.localeCompare(b, "fi");
+const listat = [...new Set(henkilot.map((h) => h.lista).filter((l): l is string => !!l))].sort(fi);
+const kunnat = [...new Set(henkilot.map((h) => h.kotikunta).filter((k): k is string => !!k))].sort(fi);
+const kokemukset = Object.keys(t.kokemus).filter((k) => henkilot.some((h) => h.kokemus === k));
+const onPoistuneita = henkilot.some(poistunut);
+
+function rivinTiedot(h: (typeof henkilot)[number]): string {
+  return [
+    h.lista,
+    h.ika_vaalivuonna !== null ? `${h.ika_vaalivuonna} v` : null,
+    h.kotikunta,
+    t.kokemus[h.kokemus],
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+---
+
+<Pohja otsikko={piiri.nimi}>
+  <p class="pieni"><a href="/">← {t.piiri.takaisin}</a></p>
+  <h1>{piiri.nimi}</h1>
+
+  <p id="maara" aria-live="polite" data-kaikki={henkilot.length}>
+    {t.piiri.naytetaan(oletuksenaNakyvia, oletuksenaNakyvia)}
+  </p>
+  <p id="tieto-puuttuu" class="pieni himmea" hidden></p>
+  <noscript><p class="huomio">{t.piiri.ilmanJs}</p></noscript>
+
+  <p class="pieni jarjestys">
+    <label>
+      {t.piiri.jarjestys}
+      <select id="jarjestys">
+        <option value="satunnainen">{t.piiri.jarjestykset.satunnainen}</option>
+        <option value="sukunimi">{t.piiri.jarjestykset.sukunimi}</option>
+      </select>
+    </label>
+    <span class="himmea">{t.piiri.jarjestysSelite}</span>
+  </p>
+
+  <ul class="rivit" id="lista">
+    {
+      henkilot.map((h, i) => (
+        <li
+          hidden={poistunut(h)}
+          data-tunniste={h.tunniste}
+          data-jarjestys={i}
+          data-nimi={`${h.etunimi} ${h.sukunimi}`}
+          data-numero={h.ehdokasnumero ?? ""}
+          data-lista={h.lista ?? ""}
+          data-ika={h.ika_vaalivuonna ?? ""}
+          data-kunta={h.kotikunta ?? ""}
+          data-kokemus={h.kokemus}
+          data-poistunut={poistunut(h) ? "1" : ""}
+          data-vaihtanut={h.puoluetta_vaihtanut === null ? "" : h.puoluetta_vaihtanut ? "1" : "0"}
+          data-koulutus={h.koulutustaso ?? ""}
+          data-koulutus-epavarma={h.koulutustaso_epavarma ? "1" : ""}
+          data-poikkeamaosuus={h.ryhmalinja?.poikkeamaosuus ?? ""}
+        >
+          <a class="rivi" href={`/henkilo/${h.tunniste}/`}>
+            <span class="nimi">
+              {h.ehdokasnumero !== null && `${h.ehdokasnumero} `}
+              {h.etunimi} {h.sukunimi}
+            </span>
+            <span class="tiedot">{rivinTiedot(h)}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p id="ei-tuloksia" class="huomio" hidden>{t.piiri.eiTuloksia}</p>
+
+  <div class="toiminnot" id="toiminnot" hidden>
+    <button type="button" id="avaa-suodatin" data-perus={t.piiri.suodata}>{t.piiri.suodata}</button>
+    <button type="button" id="arvo" class="paa">{t.piiri.arvo}</button>
+  </div>
+
+  <dialog id="suodatin" aria-labelledby="suodatin-otsikko">
+    <form method="dialog" id="suodatinlomake">
+      <div class="sisalto">
+        <h2 id="suodatin-otsikko">{t.suodatin.otsikko}</h2>
+
+        <fieldset>
+          <legend>{t.suodatin.lista}</legend>
+          <p class="selite">{t.suodatin.listaSelite}</p>
+          <div class="valinnat">
+            {listat.map((lista) => (
+              <label><input type="checkbox" name="lista" value={lista} /> {lista}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{t.suodatin.vaihtanut}</legend>
+          <p class="selite">{t.suodatin.vaihtanutSelite(ensimmainenVaalivuosi)}</p>
+          <div class="valinnat">
+            <label><input type="radio" name="vaihtanut" value="" checked /> {t.suodatin.kaikki}</label>
+            <label><input type="radio" name="vaihtanut" value="kylla" /> {t.suodatin.kylla}</label>
+            <label><input type="radio" name="vaihtanut" value="ei" /> {t.suodatin.ei}</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{t.suodatin.ika}</legend>
+          <div class="kentat">
+            <label>{t.suodatin.ikaMin}<input type="number" name="ika-min" min="18" max="120" inputmode="numeric" /></label>
+            <label>{t.suodatin.ikaMax}<input type="number" name="ika-max" min="18" max="120" inputmode="numeric" /></label>
+          </div>
+        </fieldset>
+
+        {kokemukset.length > 1 && (
+          <fieldset>
+            <legend>{t.suodatin.kokemus}</legend>
+            <div class="valinnat">
+              {kokemukset.map((k) => (
+                <label><input type="checkbox" name="kokemus" value={k} /> {t.kokemus[k]}</label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+
+        <fieldset>
+          <legend>{t.suodatin.linja}</legend>
+          <p class="selite">{t.suodatin.linjaSelite}</p>
+          <div class="valinnat">
+            {Object.entries(t.suodatin.linjat).map(([arvo, nimi]) => (
+              <label><input type="checkbox" name="linja" value={arvo} /> {nimi}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><label for="koulutus">{t.suodatin.koulutus}</label></legend>
+          <p class="selite">{t.suodatin.koulutusSelite}</p>
+          <select name="koulutus" id="koulutus">
+            <option value="">{t.suodatin.kaikki}</option>
+            {KOULUTUSTASOT.slice(1).map((taso) => (
+              <option value={taso}>{t.koulutustaso[taso]}</option>
+            ))}
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>{t.suodatin.kunta}</legend>
+          <div class="valinnat">
+            {kunnat.map((kunta) => (
+              <label><input type="checkbox" name="kunta" value={kunta} /> {kunta}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <div class="valinnat">
+            <label><input type="checkbox" name="vain-tiedossa" value="1" /> {t.suodatin.vainTiedossa}</label>
+          </div>
+          <p class="selite">{t.suodatin.vainTiedossaSelite}</p>
+          {onPoistuneita && (
+            <div class="valinnat">
+              <label><input type="checkbox" name="poistuneet" value="1" /> {t.suodatin.poistuneet}</label>
+            </div>
+          )}
+          <div class="valinnat">
+            <label><input type="checkbox" id="katisyys" /> {t.suodatin.katisyys}</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="alapalkki">
+        <button type="button" id="tyhjenna">{t.suodatin.tyhjenna}</button>
+        <button type="submit" class="paa" id="sulje-suodatin">{t.suodatin.sulje}</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="arvonta" aria-labelledby="arvonta-otsikko">
+    <div class="sisalto">
+      <h2 id="arvonta-otsikko">{t.arvonta.otsikko}</h2>
+      <div class="arpa" id="arpa" aria-live="polite"></div>
+      <p class="pieni himmea">{t.arvonta.satiiri}</p>
+    </div>
+    <div class="alapalkki">
+      <button type="button" id="sulje-arvonta">{t.arvonta.sulje}</button>
+      <button type="button" id="arvo-uudelleen">{t.arvonta.uudelleen}</button>
+      <a class="nappi paa" id="arvottu-kortti" href="#" hidden>{t.arvonta.kortti}</a>
+    </div>
+  </dialog>
+
+  <script>
+    import "../../scripts/vaalipiiri";
+  </script>
+</Pohja>

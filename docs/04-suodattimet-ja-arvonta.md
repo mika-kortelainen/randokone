@@ -20,7 +20,7 @@ Vaiheen 3 voi ohittaa. Silloin Randokone toimii alkuperäisen vitsin mukaan ja a
 | Kokemus eduskuntavaaleista | ensikertalainen, aiemmin ehdolla, aiemmin valittu, istuva kansanedustaja | kaikki |
 | Muut luottamustehtävät | kunnanvaltuutettu, aluevaltuutettu, europarlamentaarikko, ei mitään | kaikki, vaalitulosten perusteella |
 | Kotikunta | monivalinta vaalipiirin kunnista | kaikki |
-| Koulutus | tutkinnon taso Tilastokeskuksen koulutusasteluokituksen mukaan (P29, P32). Epävarma taso näytetään muodossa "vähintään" (ehdotus E31). | vain edustajat ensimmäisessä julkaisussa |
+| Koulutus | tutkinnon taso Tilastokeskuksen koulutusasteluokituksen mukaan (P29, P32). Epävarma taso näytetään muodossa "vähintään" (P45). | vain edustajat ensimmäisessä julkaisussa |
 | Ryhmälinjasta poikkeaminen | ei koskaan, joskus, usein, rajat näkyvissä | vain edustajat |
 
 Ammattinimike näytetään kortissa, mutta sillä ei suodateta. Nimike on ehdokkaan itse valitsema vapaa teksti, joten suodatus sillä antaisi harhaanjohtavan täsmällisen kuvan.

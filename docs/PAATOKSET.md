@@ -53,13 +53,22 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P41 | 29.12.2026 | Edustajantoimen keskeytykset vähennetään edustajakausista tuonnissa, jotta avoin edustajakausi tarkoittaa aina istuvaa edustajaa. (ent. E27) |
 | P42 | 29.12.2026 | Rakennetun aineiston muoto dokumentin 09 mukaan. Kokemusluokat perustuvat vaalituloksiin, ja edustajuus on erillinen kenttä. Ennen 18.3.2027 aineistossa ovat myös vaalikaudella poistuneet edustajat merkinnällä `istuva: false`. (ent. E28) |
 | P43 | 29.12.2026 | Edustajantoimen keskeytys tuodaan omana väitteenään (`edustajantoimen_keskeytys`) syineen ja päivineen sellaisena kuin eduskunnan rajapinta sen ilmoittaa. Tilalle tulleen henkilön nimeä ei tuoda. (ent. E29) |
+| P44 | 29.12.2026 | Korjaus päätökseen P32: tasoluetteloon lisätään erikoisammattikoulutusaste Tilastokeskuksen Kansallisen koulutusluokituksen 2016 mukaisesti. Tasoja on seitsemän. (ent. E30) |
+| P45 | 29.12.2026 | Tutkintotaulukon sisältö ja rakenne hyväksytty: vastaavuudet, ylärajat, ei-tutkinnot ja kenttä `koulutustaso_epavarma`. Suodattimessa epävarma taso näytetään muodossa "vähintään". (ent. E31) |
+| P46 | 29.12.2026 | Sivusto rakennetaan Astrolla staattisena. Suodatus ja arvonta kirjoitetaan TypeScriptillä ilman käyttöliittymäkehystä. Sivusto lukee vain hakemistoa `rakennettu/`. (ratkaisee avoimen kysymyksen A5) |
 
 ## Ehdotus
 
-| Nro | Ehdotus | Dokumentti |
-| --- | --- | --- |
-| E30 | Korjaus päätökseen P32: Tilastokeskuksen Kansallisessa koulutusluokituksessa 2016 on toisen asteen ja alimman korkea-asteen välissä erikoisammattikoulutusaste. Tasoluetteloon lisätään se, jolloin tasoja on seitsemän. | 02, 09 |
-| E31 | Tutkintotaulukon sisältö (`laskenta/tutkintotasot.yaml`): 110 nimeä luokiteltu, 41 merkintää kirjattu ei-tutkinnoiksi (kurssit, arvonimet, keskeneräiset opinnot) ja 20 nimelle annettu yläraja, koska aste riippuu suoritusajasta. Henkilön taso on korkein luokiteltu, ja kenttä `koulutustaso_epavarma` kertoo, voiko todellinen taso olla korkeampi. Suodattimessa epävarma taso näytetään muodossa "vähintään". | 04, 09 |
+Sivuston ensimmäinen versio sisältää nämä valinnat. Ne ovat ehdotuksia, kunnes Mika hyväksyy ne.
+
+| Nro | Ehdotus | Perustelu |
+|---|---|---|
+| E32 | Ryhmälinjan suodattimessa on kolme luokkaa: ei kertaakaan, alle 1 % äänestyksistä, vähintään 1 % äänestyksistä. Raja on koodissa vakiona `USEIN_RAJA`. | Luokat ovat laskettavissa eivätkä arvota. Mediaani on 0,07 % ja suurin arvo 9,13 %, joten 1 % erottaa selvästi poikkeavat. Raja on silti valinta. |
+| E33 | Ennen vuoden 2027 ehdokaslistoja vaalikaudella eduskunnasta poistuneet ovat oletuksena piilossa. Suodattimessa on valinta "Näytä myös vaalikaudella eduskunnasta poistuneet". Kun ehdokaslistat on tuotu, luettelo on ehdokaslista eikä valintaa tarvita. | Oletusnäkymä vastaa kysymykseen "ketkä istuvat nyt". Poistuneiden tiedot ovat silti saatavilla. |
+| E34 | Painikkeiden puoli (oikea tai vasen) tallennetaan selaimen localStorageen avaimella `randokone-katisyys`. | Ei ole eväste eikä lähde laitteelta, joten P24 pätee. Ilman tallennusta valinta pitäisi tehdä joka sivulla uudelleen. |
+| E35 | Vercel rakentaa aineiston itse: asentaa Python-paketin, ajaa `python -m rakennus.rakenna` ja sen jälkeen `astro build`. Asetukset ovat tiedostossa `sivusto/vercel.json`, projektin juurihakemisto on `sivusto`. | Julkaistu sivu vastaa aina samaa commitia kuin aineisto, eikä rakennettua aineistoa tarvitse tallentaa repoon. Ei vielä kokeiltu Vercelissä. |
+| E36 | Sivusto lähettää tiukat suojausotsakkeet (`sivusto/vercel.json`): Content-Security-Policy sallii vain sivuston omat tiedostot, ei rivinsisäistä koodia, ei kehyksiä, ei lomakkeiden lähetystä. | Sivu ei tarvitse mitään ulkopuolista, joten kaiken muun voi kieltää. Peilipalvelimelle tarvitaan samat otsakkeet erikseen. |
+| E37 | Järjestyksen voi vaihtaa: satunnainen (oletus, P17) tai sukunimen mukaan. | Tietyn henkilön löytäminen satunnaisesta listasta on hankalaa. Oletus ei muutu. |
 
 ## Avoin
 
@@ -69,7 +78,6 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | A2 | SELVITETTY 29.12.2026. Ehdokastiedostossa on ikä vaalipäivänä (ei syntymävuotta) ja merkinnät istuvista luottamustehtävistä. Tuonti on rakennettu ja ajettu vuosien 2011 - 2023 tiedostoilla. Jäljellä: tarkistaa 18.3.2027, ettei muoto ole muuttunut. | 18.3.2027 |
 | A3 | SELVITETTY 29.12.2026 pääosin. Eduskuntavaalit 2011 - 2023 on tuotu. Kuntavaalien 2017 - 2025, aluevaalien 2022 - 2025 ja europarlamenttivaalien 2019 - 2024 tiedostot ovat tulospalvelussa. Jäljellä: niiden tuonti sekä kuntavaalit 2012 ja europarlamenttivaalit 2014. | helmikuu |
 | A4 | SELVITETTY 29.12.2026. trotor/vaalikone on MIT-lisensoitu ja Python-pohjainen. Paremmin sopiva lapanti/eduskuntapaatokset on AGPL-3.0. Molempia voi käyttää. Katso E17. | valmis |
-| A5 | Sivuston tarkka toteutustyökalu. | tammikuun viikko 4 |
 | A6 | Juristin arvio: henkilötietojen käsittelyn peruste, julkaisijan velvoitteet, ylläpitäjän vastuu. | ennen avausta 18.3. |
 | A7 | Hankkeen julkinen yhteysosoite ja vastuuhenkilön esittely sivustolla. | ennen hiljaista julkaisua |
 | A8 | Näytetäänkö edustajien läsnäolo äänestyksissä omana tietonaan tai suodattimena? | helmikuu |

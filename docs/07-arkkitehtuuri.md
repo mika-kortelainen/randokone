@@ -1,6 +1,6 @@
 # 7. Arkkitehtuuri
 
-Rakenne, periaatteet, isännöinti sekä tuontien ja laskennan kieli on päätetty (päätösloki P26 - P28). Avoinna on sivuston tarkka toteutustyökalu (A5).
+Rakenne, periaatteet, isännöinti sekä tuontien ja laskennan kieli on päätetty (päätösloki P26 - P28). Sivusto rakennetaan Astrolla (P46).
 
 ## Periaatteet
 
@@ -90,7 +90,7 @@ Ehdokaskortin yksityiskohdat (lähteet, äänestysluettelot) ladataan erikseen v
 | --- | --- | --- |
 | Tuonti ja laskenta | Python (päätetty, P28) | Yleisin kieli avoimen datan käsittelyyn, matala kynnys osallistujille. |
 | Aineiston muoto | YAML henkilöille, JSON skeemalle | Ihmisen luettava ja muutokset näkyvät selkeästi tarkistuksessa. |
-| Sivusto | Staattinen sivustogeneraattori ja kevyt selainkoodi | Ei palvelinta. Tarkka työkalu päätetään erikseen. |
+| Sivusto | Astro, staattinen tuloste. Suodatus ja arvonta TypeScriptillä ilman käyttöliittymäkehystä (päätetty, P46) | Sivut ovat valmista HTML:ää, joten lista on luettavissa ilman JavaScriptiä. Tulosteen voi siirtää mille tahansa isännöitsijälle. |
 | Isännöinti | Vercel (päätetty, P27) | Hyökkäystorjunta mukana, ylläpitäjälle tuttu. |
 | Ajastus ja tarkistukset | GitHub Actions (päätetty, P28) | Sama paikka kuin aineisto ja koodi. |
 

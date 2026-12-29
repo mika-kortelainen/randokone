@@ -1,0 +1,110 @@
+---
+import Pohja from "../layouts/Pohja.astro";
+import { meta } from "../lib/aineisto";
+import { REPO, paiva, t } from "../tekstit/fi";
+
+const tiedot = meta();
+const k = tiedot.kattavuus;
+const vaalit = k.eduskuntavaalit.join(", ");
+---
+
+<Pohja otsikko={t.tietoa.otsikko}>
+  <h1>{t.tietoa.otsikko}</h1>
+
+  <p>
+    Randokone on vaalikone, joka ei kysy ehdokkailta mitään. Se kokoaa julkisista lähteistä sen, mitä
+    kevään 2027 eduskuntavaalien ehdokkaista tiedetään, ja antaa rajata heitä näillä tiedoilla.
+    Lopuksi se arpoo jäljelle jääneistä yhden.
+  </p>
+  <p>
+    Nimi tulee alkuperäisestä vitsistä: vaalikone, joka vain arpoo numeron. Arvonta on satiiria,
+    ei äänestysohje. Randokone ei suosittele ketään.
+  </p>
+
+  <h2>Periaatteet</h2>
+  <ul>
+    <li>Vain tietoja, jotka voi tarkistaa julkisesta lähteestä. Ei mielipiteitä eikä lupauksia.</li>
+    <li>Jokaisella tiedolla on lähde, ja se näkyy tiedon vieressä.</li>
+    <li>Ei pisteitä, järjestyksiä eikä suosituksia.</li>
+    <li>Samat säännöt kaikille ehdokkaille ja puolueille.</li>
+    <li>Puuttuva tieto sanotaan suoraan. Se ei ole ehdokkaan vika.</li>
+    <li>Aineisto, lähdekoodi, laskentasäännöt ja muutoshistoria ovat julkisia.</li>
+  </ul>
+
+  <h2>Mitä aineisto kattaa nyt</h2>
+  <ul>
+    <li>
+      {tiedot.henkiloita} henkilöä, joista {tiedot.istuvia} istuu tällä hetkellä eduskunnassa.
+      {!k.ehdokkaat_2027 && " Vuoden 2027 ehdokkaat lisätään, kun ehdokaslistat vahvistetaan 18.3.2027."}
+    </li>
+    <li>
+      Ehdokkuudet eduskuntavaaleissa {vaalit}. "Ensikertalainen" tarkoittaa, ettei henkilö ole ollut
+      ehdolla eduskuntavaaleissa vuodesta {k.eduskuntavaalit[0]} alkaen.
+    </li>
+    <li>
+      {k.aanestykset.maara} täysistuntoäänestystä kuluvalta vaalikaudelta
+      {k.aanestykset.alkaen && k.aanestykset.asti && ` (${paiva(k.aanestykset.alkaen)} - ${paiva(k.aanestykset.asti)})`}.
+    </li>
+    <li>
+      Koulutus ja työura ovat toistaiseksi vain kansanedustajista, eikä kaikista heistäkään.
+      Uusille ehdokkaille ei ole virallista lähdettä.
+    </li>
+  </ul>
+
+  <h2>Lähteet</h2>
+  <ul>
+    <li>
+      <a href="https://www.eduskunta.fi/avoin-data" rel="noopener">Eduskunnan avoin data</a>:
+      kansanedustajien tiedot ja täysistuntoäänestykset.
+    </li>
+    <li>
+      <a href="https://tulospalvelu.vaalit.fi/" rel="noopener">Oikeusministeriön vaalien tieto- ja tulospalvelu</a>:
+      ehdokasasettelu ja vaalitulokset.
+    </li>
+    <li>
+      <a href="https://stat.fi/fi/luokitukset/koulutus/koulutus_1_20160101" rel="noopener">Tilastokeskus, Kansallinen koulutusluokitus 2016</a>:
+      koulutusasteet.
+    </li>
+  </ul>
+
+  <h2>Miten tiedot lasketaan</h2>
+  <h3>Oman ryhmän linjasta poikkeaminen</h3>
+  <p>
+    Jokaisessa äänestyksessä lasketaan edustajan eduskuntaryhmän enemmistö Jaa- ja Ei-äänistä.
+    Edustaja on poikennut linjasta, jos hän äänesti Jaa tai Ei vastoin tätä enemmistöä. Tyhjää ja
+    poissa eivät ole poikkeamia. Tasatilanne jää laskennasta pois, eikä yhden hengen ryhmälle lasketa
+    mitään. Mitätöidyt äänestykset eivät ole mukana.
+  </p>
+  <h3>Puolueen vaihtuminen</h3>
+  <p>
+    Henkilö on vaihtanut puoluetta, jos hän on ollut peräkkäisissä eduskuntavaaleissa ehdolla eri
+    puolueen listalla. Saman liikkeen nimenmuutosta ei lasketa vaihdoksi. Usean puolueen
+    yhteislistasta ei voi päätellä puoluetta, joten sellainen ehdokkuus jää laskennasta pois.
+    Vaalikauden aikana tapahtunut eduskuntaryhmän vaihto ei näy tässä ennen seuraavia vaaleja,
+    mutta ryhmät näkyvät henkilön tiedoissa päivämäärineen.
+  </p>
+  <h3>Koulutustaso</h3>
+  <p>
+    Lähde antaa tutkinnon nimen vapaana tekstinä. Nimi luokitellaan koulutusasteelle julkisella
+    taulukolla. Jos henkilöllä on tutkinto, jonka tasoa ei voi nimen perusteella päätellä, taso
+    näytetään muodossa "vähintään". Kurssit ja arvonimet eivät vaikuta tasoon.
+  </p>
+
+  <h2>Virheen ilmoittaminen</h2>
+  <p>
+    Jokaisen henkilön sivulla on linkki virheilmoitukseen. Ilmoitus on julkinen ja vaatii lähteen.
+    Lähteestä tuotua tietoa ei korjata käsin: jos virhe on lähteessä, siitä ilmoitetaan lähteen
+    ylläpitäjälle.
+  </p>
+
+  <h2>Tekijä ja avoimuus</h2>
+  <p>
+    Randokone on Mika Kortelaisen yksityinen hanke. Se ei ota rahaa puolueilta, ehdokkailta tai
+    kampanjoilta, eikä siinä ole mainoksia. Sivusto ei käytä evästeitä eikä seuraa käyttäjiä.
+    Rajaukset ja arvonta tapahtuvat omalla laitteellasi, eikä valintojasi lähetetä minnekään.
+  </p>
+  <p>
+    <a href={REPO} rel="noopener">Lähdekoodi, aineisto ja dokumentaatio GitHubissa</a>. Koodin lisenssi
+    on AGPL-3.0 ja aineiston CC BY 4.0.
+  </p>
+</Pohja>

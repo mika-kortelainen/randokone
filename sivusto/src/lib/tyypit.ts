@@ -1,0 +1,111 @@
+// Rakennetun aineiston muoto. Sopimus on dokumentissa docs/09-rakennettu-aineisto.md.
+// Tuntematon tieto on aina null, kenttä ei koskaan puutu.
+
+export type Kokemus =
+  | "istuva-kansanedustaja"
+  | "aiemmin-valittu"
+  | "aiemmin-ehdolla"
+  | "ensikertalainen";
+
+export interface Ryhmalinja {
+  aanestyksia: number;
+  jaa: number;
+  ei: number;
+  tyhjaa: number;
+  poissa: number;
+  vertailtavia: number;
+  poikkeamia: number | null;
+  poikkeamaosuus: number | null;
+}
+
+export interface Yhteenveto {
+  tunniste: string;
+  etunimi: string;
+  sukunimi: string;
+  syntymavuosi: number | null;
+  ika_vaalivuonna: number | null;
+  kotikunta: string | null;
+  ammattinimike: string | null;
+  lista: string | null;
+  listan_vuosi: number | null;
+  ehdokasnumero: number | null;
+  eduskuntaryhma: string | null;
+  istuva: boolean;
+  ollut_kansanedustaja: boolean;
+  kokemus: Kokemus;
+  ehdokkuuksia: number;
+  valittu_kertaa: number;
+  puoluetta_vaihtanut: boolean | null;
+  koulutustaso: string | null;
+  koulutustaso_epavarma: boolean;
+  ryhmalinja: Ryhmalinja | null;
+}
+
+export interface Lahde {
+  tyyppi: string;
+  nimi: string;
+  url: string;
+  haettu: string;
+  arkistoitu_url?: string;
+}
+
+export interface Vaite {
+  ominaisuus: string;
+  arvo: string | number | Record<string, string | number>;
+  alkaen?: string | null;
+  paattyen?: string | null;
+  alkupera: "tuotu" | "kuratoitu" | "itse-ilmoitettu";
+  lahde: Lahde;
+}
+
+export interface Poikkeama {
+  tunnus: string;
+  pvm: string | null;
+  asia: string | null;
+  asian_otsikko: string | null;
+  aanestysotsikko: string | null;
+  kasittely: string | null;
+  oma_aani: string;
+  ryhma: string | null;
+  ryhman_enemmisto: string | null;
+  lahde: string;
+}
+
+export interface Kortti {
+  muotoversio: number;
+  yhteenveto: Yhteenveto;
+  puolueen_vaihdot: { vuodesta: number; listalta: string; vuoteen: number; listalle: string }[];
+  ryhmalinjan_poikkeamat: Poikkeama[];
+  ulkoiset_tunnisteet: Record<string, string>;
+  vaitteet: Vaite[];
+}
+
+export interface Vaalipiiri {
+  muotoversio: number;
+  tunnus: string;
+  nimi: string;
+  henkilot: Yhteenveto[];
+}
+
+export interface VaalipiiriRivi {
+  tunnus: string;
+  nimi: string;
+  henkiloita: number;
+  istuvia: number;
+}
+
+export interface Meta {
+  muotoversio: number;
+  rakennettu: string;
+  vaali: { laji: string; vuosi: number };
+  henkiloita: number;
+  istuvia: number;
+  vaalipiireja: number;
+  ilman_vaalipiiria: string[];
+  kattavuus: {
+    aanestykset: { maara: number; alkaen: string | null; asti: string | null };
+    eduskuntavaalit: number[];
+    ehdokkaat_2027: boolean;
+    tutkintotasoja_luokiteltu: number;
+  };
+}
