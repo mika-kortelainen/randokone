@@ -47,6 +47,7 @@ Päätepisteet: `GET /kansanedustajat/{id}` ja `GET /reference-data/kansanedusta
 
 Huomiot:
 
+- Edustajantoimen keskeytykset ovat rajapinnassa omassa kentässään (`edustajatoimiKeskeytynyt`), ja keskeytyneen edustajan kausi näkyy silti avoimena. Kymmenen edustajan toimi on keskeytynyt Euroopan parlamentin jäsenyyden vuoksi 16.7.2024 alkaen. Tuonti vähentää keskeytykset kausista (ehdotus E27).
 - Koulutus on rakenteista, mutta tutkinnon tasoa ei ole omana kenttänään. Tutkinnon nimi luokitellaan tasolle julkisella vastaavuustaulukolla (päätösloki P29).
 - Työuran ajanjakso on vapaamuotoinen merkkijono. Se näytetään sellaisenaan eikä sitä jäsennetä alku- ja loppuvuodeksi.
 - Päivämäärät ja vuodet ovat rajapinnassa merkkijonoja, joten tuonti tarkistaa niiden muodon.

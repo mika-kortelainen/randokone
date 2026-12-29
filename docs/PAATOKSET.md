@@ -54,6 +54,8 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 
 | Nro | Ehdotus | Dokumentti |
 | --- | --- | --- |
+| E27 | Edustajantoimen keskeytykset (kymmenen edustajaa on Euroopan parlamentissa) vähennetään edustajakausista tuonnissa, jotta avoin edustajakausi tarkoittaa aina istuvaa edustajaa. Keskeytyksen syytä ei tuoda omana väitteenään. | 03, 09 |
+| E28 | Rakennetun aineiston muoto dokumentin 09 mukaan. Kokemusluokat perustuvat vaalituloksiin, ja edustajuus on erillinen kenttä. Ennen 18.3.2027 aineistossa ovat myös vaalikaudella poistuneet edustajat merkinnällä `istuva: false`. | 09 |
 | E26 | Ahvenanmaan vaalipiirin listat (ÅS 2015, FÅ 2019 ja 2023) ovat puolueiden yhteislistoja, eivät puolueita, ja niiden kokoonpano on vaihdellut. Niitä ei kirjata samaksi liikkeeksi. Yhteislistan ehdokkuus jätetään vaihtolaskennasta pois, ja tulos on "ei laskettavissa". Tarkentaa päätöstä P38. | 03 |
 
 ## Avoin

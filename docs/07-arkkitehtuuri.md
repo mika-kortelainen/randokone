@@ -58,6 +58,9 @@ randokone/
     tutkintotasot.yaml     tutkinnon nimen luokittelu koulutusasteelle
     puolueet.py            puolueen vaihtumisen laskenta ehdokkuuksista
     listat.yaml            saman liikkeen eri nimet ja yhteislistat
+  rakennus/
+    rakenna.py             sivuston aineiston rakennus (docs/09)
+  rakennettu/              rakennettu aineisto, ei repositoriossa
   tyokalut/
     validoi.py             henkilötiedostojen validointi
   sivusto/                 käyttöliittymän lähdekoodi
@@ -68,6 +71,8 @@ randokone/
 ```
 
 ## Rakennus
+
+Rakennusvaiheen tulosteen muoto on kuvattu dokumentissa `docs/09-rakennettu-aineisto.md`.
 
 Rakennusvaihe tuottaa jokaiselle vaalipiirille yhden JSON-tiedoston, jossa on kyseisen piirin ehdokkaat suodattamiseen tarvittavine tietoineen. Suurimmassa vaalipiirissä ehdokkaita on joitakin satoja, joten tiedosto on pieni ja suodatus selaimessa on välitön.
 

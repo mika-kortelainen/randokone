@@ -22,7 +22,7 @@ dev = [
 ]
 
 [tool.setuptools]
-packages = ["tuonti", "laskenta", "tyokalut"]
+packages = ["tuonti", "laskenta", "rakennus", "tyokalut"]
 
 [tool.pytest.ini_options]
 testpaths = ["testit"]
