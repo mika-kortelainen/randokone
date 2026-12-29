@@ -47,6 +47,7 @@ Päätepisteet: `GET /kansanedustajat/{id}` ja `GET /reference-data/kansanedusta
 
 Huomiot:
 
+- Edustajantoimen keskeytykset ovat rajapinnassa omassa kentässään (`edustajatoimiKeskeytynyt`), ja keskeytyneen edustajan kausi näkyy silti avoimena. Kymmenen edustajan toimi on keskeytynyt Euroopan parlamentin jäsenyyden vuoksi 16.7.2024 alkaen. Tuonti vähentää keskeytykset kausista (P41). Keskeytyksen syy on rajapinnassa vakiomuotoisena tekstinä. Sen tuominen omana väitteenään on ehdotus E29.
 - Koulutus on rakenteista, mutta tutkinnon tasoa ei ole omana kenttänään. Tutkinnon nimi luokitellaan tasolle julkisella vastaavuustaulukolla (päätösloki P29).
 - Työuran ajanjakso on vapaamuotoinen merkkijono. Se näytetään sellaisenaan eikä sitä jäsennetä alku- ja loppuvuodeksi.
 - Päivämäärät ja vuodet ovat rajapinnassa merkkijonoja, joten tuonti tarkistaa niiden muodon.
@@ -198,7 +199,7 @@ Tulos 219 henkilötiedostolla:
 Havaintoja:
 
 - Liike Nyt oli vuonna 2019 valitsijayhdistysten lista (lyhenne Nyt) ja vuonna 2023 rekisteröity puolue (LIIK). Pysyvä puoluetunniste on eri, joten vastaavuus on kirjattu taulukkoon lähteineen.
-- Ahvenanmaan vaalipiirin listat ÅS (2015) ja FÅ (2019, 2023) ovat puolueiden yhteislistoja, joiden kokoonpano on vaihdellut. Ne eivät ole sama liike eivätkä puolueita, joten niistä ei voi päätellä vaihtoa. Yhteislistan ehdokkuus jätetään laskennasta pois, ja Ahvenanmaan edustajan tulos on "ei laskettavissa". Ehdotus, katso päätösloki E26. Liittyy avoimeen kysymykseen A9.
+- Ahvenanmaan vaalipiirin listat ÅS (2015) ja FÅ (2019, 2023) ovat puolueiden yhteislistoja, joiden kokoonpano on vaihdellut. Ne eivät ole sama liike eivätkä puolueita, joten niistä ei voi päätellä vaihtoa. Yhteislistan ehdokkuus jätetään laskennasta pois, ja Ahvenanmaan edustajan tulos on "ei laskettavissa". Päätetty, katso päätösloki P40. Liittyy avoimeen kysymykseen A9.
 
 Rajoitus: laskenta näkee vain sen, millä listalla henkilö oli ehdolla. Vaalikauden aikana tapahtunut eduskuntaryhmän vaihto ei näy ehdokkuuksista ennen seuraavia vaaleja. Eduskuntaryhmät näkyvät kortissa erikseen `eduskuntaryhma`-väitteinä päivämäärineen.
 

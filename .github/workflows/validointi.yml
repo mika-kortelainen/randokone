@@ -30,3 +30,6 @@ jobs:
 
       - name: Aineiston validointi
         run: python -m tyokalut.validoi
+
+      - name: Aineiston rakennus
+        run: python -m rakennus.rakenna

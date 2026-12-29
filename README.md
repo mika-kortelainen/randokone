@@ -16,7 +16,7 @@ Ordinary voting advice applications ("vaalikone") match voters to candidates by 
 
 Early build. The documentation in `docs/` is the specification. It is written in Finnish, because the contributors, the candidates and the voters are Finnish.
 
-What exists so far: the data schema and vocabulary, a validator for person files, the party-line calculation, importers for Parliament's open data (MPs and plenary votes) and for the official candidate register and results (parliamentary elections 2011 to 2023), and the CI workflow. The site is not built yet.
+What exists so far: the data schema and vocabulary, a validator for person files, the party-line calculation, importers for Parliament's open data (MPs and plenary votes) and for the official candidate register and results (parliamentary elections 2011 to 2023), the build step that produces the site's data, and the CI workflow. The site itself is not built yet.
 
 | Document | Contents |
 | --- | --- |
@@ -28,6 +28,7 @@ What exists so far: the data schema and vocabulary, a validator for person files
 | `docs/06-osallistuminen.md` | Contributing, corrections, review |
 | `docs/07-arkkitehtuuri.md` | Architecture and repository layout |
 | `docs/08-aikataulu.md` | Schedule to election day |
+| `docs/09-rakennettu-aineisto.md` | Format of the built data the site reads |
 | `docs/PAATOKSET.md` | Decision log: decided, proposed, open |
 
 ## Development
@@ -42,6 +43,7 @@ pip install -e ".[dev]"
 ruff check .
 pytest
 python -m tyokalut.validoi
+python -m rakennus.rakenna
 ```
 
 | Directory | Contents |
@@ -50,6 +52,7 @@ python -m tyokalut.validoi
 | `data/` | Person files, raw source data, imported datasets |
 | `tuonti/` | Importers, one per source |
 | `laskenta/` | Derived facts: party-line deviation, education levels |
+| `rakennus/` | Build step: person files and calculations into JSON for the site |
 | `tyokalut/` | Validator and other tooling |
 | `sivusto/` | The site |
 | `testit/` | Tests and fictional fixtures |

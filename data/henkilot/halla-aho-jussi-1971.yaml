@@ -63,7 +63,7 @@ vaitteet:
   arvo:
     toimielin: eduskunta
   alkaen: '2011-04-20'
-  paattyen: '2015-04-21'
+  paattyen: '2014-07-01'
   alkupera: tuotu
   lahde:
     tyyppi: eduskunta
@@ -74,6 +74,17 @@ vaitteet:
   arvo:
     toimielin: eduskunta
   alkaen: '2019-04-17'
+  paattyen: '2019-04-23'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1109
+    haettu: '2026-12-29'
+- ominaisuus: edustajakausi
+  arvo:
+    toimielin: eduskunta
+  alkaen: '2019-07-02'
   paattyen: null
   alkupera: tuotu
   lahde:

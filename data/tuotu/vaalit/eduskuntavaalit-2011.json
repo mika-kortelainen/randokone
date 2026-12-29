@@ -2,7 +2,7 @@
   "vaali": "eduskuntavaalit-2011",
   "nimi": "Eduskuntavaalit 2011, ehdokasasettelu ja tulokset (oikeusministeriö)",
   "vaalipaiva": "2011-04-17",
-  "haettu": "2026-12-29T09:02:34Z",
+  "haettu": "2026-12-29T09:13:42Z",
   "ehdokkaat_url": "https://tulospalvelu.vaalit.fi/EKV-2011/fi/ehd_maa.csv",
   "ehdokkaat_sha256": "88f553c1175119a90b061b8bc2e494e147832d3f298c6f211d04977a651f8fd4",
   "tulokset_url": "https://tulospalvelu.vaalit.fi/EKV-2011/e-2011_ehd_maa.csv.zip",

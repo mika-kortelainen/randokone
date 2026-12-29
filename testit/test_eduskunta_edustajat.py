@@ -1,5 +1,5 @@
 from testit.apu import ValeRajapinta, edustajatietue, vale_api
-from tuonti.eduskunta_edustajat import nykyiset, slug, tunniste, tuo, vaitteet
+from tuonti.eduskunta_edustajat import istumajaksot, nykyiset, slug, tunniste, tuo, vaitteet
 from tyokalut.validoi import lataa_yaml, validoi_hakemisto
 
 
@@ -100,3 +100,38 @@ def test_nykyiset_poimii_vain_aktiiviset():
     entinen = edustajatietue("77777", edustajantoimenTila="Entinen")
     with vale_api(ValeRajapinta(edustajat=[edustajatietue(), entinen])) as api:
         assert nykyiset(api) == ["99999"]
+
+
+def _toimi(alku, loppu=None):
+    return {"alkupvm": alku, "loppupvm": loppu}
+
+
+def test_keskeytykseton_kausi_sailyy():
+    assert istumajaksot([_toimi("2019-04-17")], []) == [("2019-04-17", None)]
+
+
+def test_jatkuva_keskeytys_paattaa_avoimen_kauden():
+    jaksot = istumajaksot([_toimi("2015-04-22")], [_toimi("2024-07-16")])
+    assert jaksot == [("2015-04-22", "2024-07-16")]
+
+
+def test_paattynyt_keskeytys_jakaa_kauden_kahtia():
+    jaksot = istumajaksot([_toimi("2019-04-17")], [_toimi("2019-04-23", "2019-07-02")])
+    assert jaksot == [("2019-04-17", "2019-04-23"), ("2019-07-02", None)]
+
+
+def test_useat_kaudet_ja_keskeytykset():
+    toimet = [_toimi("2007-03-21", "2015-04-21"), _toimi("2019-04-17")]
+    keskeytykset = [_toimi("2014-07-01", "2015-04-21"), _toimi("2019-04-23", "2019-07-02"),
+                    _toimi("2024-07-16")]
+    assert istumajaksot(toimet, keskeytykset) == [
+        ("2007-03-21", "2014-07-01"),
+        ("2019-04-17", "2019-04-23"),
+        ("2019-07-02", "2024-07-16"),
+    ]
+
+
+def test_keskeytynyt_edustaja_ei_saa_avointa_kautta():
+    keskeytynyt = edustajatietue(edustajatoimiKeskeytynyt=[_toimi("2024-07-16")])
+    kaudet = _ominaisuudet(vaitteet(keskeytynyt, "2027-01-15"), "edustajakausi")
+    assert [(k["alkaen"], k["paattyen"]) for k in kaudet] == [("2019-04-17", "2024-07-16")]

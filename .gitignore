@@ -8,7 +8,8 @@ __pycache__/
 build/
 dist/
 
-# Sivuston rakennustulos
+# Rakennettu aineisto ja sivuston rakennustulos
+rakennettu/
 sivusto/dist/
 sivusto/node_modules/
 .vercel/

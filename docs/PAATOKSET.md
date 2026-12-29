@@ -49,12 +49,15 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P37 | 29.12.2026 | Neljä käsin tehtyä yhdistämistä hyväksytty: Kaarisalo (aiemmin Mäkinen), Räsänen (aiemmin Huttunen), Laine-Nousimaa (aiemmin Laine) ja Janne Heikkinen (Oulun vaalipiirin ehdokas 161 vuonna 2023). (ent. E23) |
 | P38 | 29.12.2026 | Puolueen vaihtuminen lasketaan peräkkäisten eduskuntavaalien ehdokkuuksien listoista. Saman liikkeen eri nimet kirjataan julkiseen taulukkoon `laskenta/listat.yaml`, eikä niitä lasketa vaihdoiksi. `ehdokkuus`-arvoon tallennetaan rekisterin pysyvä puoluetunniste. (ent. E24) |
 | P39 | 29.12.2026 | Vuoden 2027 ehdokasrekisterin merkinnät istuvista luottamustehtävistä tuodaan `luottamustehtava`-väitteiksi. Aiempien vaalien merkintöjä ei tuoda. (ent. E25) |
+| P40 | 29.12.2026 | Ahvenanmaan vaalipiirin yhteislistoja (ÅS, FÅ) ei kirjata samaksi liikkeeksi. Yhteislistan ehdokkuus jätetään vaihtolaskennasta pois, ja tulos on "ei laskettavissa". Tarkentaa päätöstä P38. (ent. E26) |
+| P41 | 29.12.2026 | Edustajantoimen keskeytykset vähennetään edustajakausista tuonnissa, jotta avoin edustajakausi tarkoittaa aina istuvaa edustajaa. (ent. E27) |
+| P42 | 29.12.2026 | Rakennetun aineiston muoto dokumentin 09 mukaan. Kokemusluokat perustuvat vaalituloksiin, ja edustajuus on erillinen kenttä. Ennen 18.3.2027 aineistossa ovat myös vaalikaudella poistuneet edustajat merkinnällä `istuva: false`. (ent. E28) |
 
 ## Ehdotus
 
 | Nro | Ehdotus | Dokumentti |
 | --- | --- | --- |
-| E26 | Ahvenanmaan vaalipiirin listat (ÅS 2015, FÅ 2019 ja 2023) ovat puolueiden yhteislistoja, eivät puolueita, ja niiden kokoonpano on vaihdellut. Niitä ei kirjata samaksi liikkeeksi. Yhteislistan ehdokkuus jätetään vaihtolaskennasta pois, ja tulos on "ei laskettavissa". Tarkentaa päätöstä P38. | 03 |
+| E29 | Edustajantoimen keskeytys tuodaan omana väitteenään syineen ja päivineen (uusi ominaisuus sanastoon). Rajapinta antaa syyn vakiomuotoisena tekstinä. 219 henkilön aineistossa on 17 keskeytystä, kaikki syyllä "Europarlamentin jäsenyys". Pysyvän poistumisen syytä rajapinta ei anna. | 02, 03 |
 
 ## Avoin
 

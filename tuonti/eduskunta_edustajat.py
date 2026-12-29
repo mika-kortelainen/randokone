@@ -7,6 +7,11 @@ Jokaisesta edustajasta haetaan ``GET /kansanedustajat/{henkilonro}`` ja kirjoite
 Mitä tuodaan: syntymävuosi, kotikunta, ammattinimike, eduskuntaryhmät, edustajakaudet,
 tutkinnot, työura, valiokuntien ja muiden toimielinten jäsenyydet.
 
+Edustajantoimen keskeytykset (esimerkiksi Euroopan parlamentin jäsenyyden ajaksi)
+vähennetään edustajakausista: kausi päättyy keskeytyksen alkupäivään ja uusi kausi alkaa
+keskeytyksen loppupäivästä. Näin avoin edustajakausi tarkoittaa aina, että henkilö
+istuu eduskunnassa. Keskeytyksen syytä ei tuoda omana väitteenään.
+
 Mitä ei tuoda: sähköposti, puhelinnumero, syntymäpaikka, sukupuoli ja sidonnaisuudet.
 Yhteystietoja ei julkaista koskaan (docs/05-toimituksellinen-linja.md), ja muut eivät
 kuulu sanastoon.
@@ -80,6 +85,33 @@ def _paiva(arvo) -> str | None:
     return arvo if isinstance(arvo, str) and PAIVA.match(arvo) else None
 
 
+Jakso = tuple[str | None, str | None]
+
+
+def istumajaksot(toimet: list[dict], keskeytykset: list[dict]) -> list[Jakso]:
+    """Edustajakaudet, joista keskeytykset on vähennetty. Palauttaa (alkaen, päättyen) -parit."""
+    jaksot: list[Jakso] = []
+    for toimi in toimet:
+        alku, loppu = _paiva(toimi.get("alkupvm")), _paiva(toimi.get("loppupvm"))
+        sisalla = sorted(
+            (k for k in keskeytykset
+             if _paiva(k.get("alkupvm"))
+             and (alku is None or k["alkupvm"] >= alku)
+             and (loppu is None or k["alkupvm"] <= loppu)),
+            key=lambda k: k["alkupvm"],
+        )
+        for keskeytys in sisalla:
+            if alku is None or keskeytys["alkupvm"] > alku:
+                jaksot.append((alku, keskeytys["alkupvm"]))
+            alku = _paiva(keskeytys.get("loppupvm"))
+            if alku is None:  # keskeytys jatkuu edelleen
+                break
+        else:
+            if alku is None or loppu is None or alku < loppu:
+                jaksot.append((alku, loppu))
+    return jaksot
+
+
 def vaitteet(edustaja: dict, haettu: str) -> list[dict]:
     """Muuntaa rajapinnan edustajatietueen väitteiksi."""
     lahde = {
@@ -111,9 +143,11 @@ def vaitteet(edustaja: dict, haettu: str) -> list[dict]:
             lisaa("eduskuntaryhma", fi(ryhma["nimi"]), ryhma.get("alkupvm"), ryhma.get("loppupvm"),
                   ajallinen=True)
 
-    for toimi in edustaja.get("edustajatoimet") or []:
-        lisaa("edustajakausi", {"toimielin": "eduskunta"}, toimi.get("alkupvm"),
-              toimi.get("loppupvm"), ajallinen=True)
+    jaksot = istumajaksot(
+        edustaja.get("edustajatoimet") or [], edustaja.get("edustajatoimiKeskeytynyt") or []
+    )
+    for alkaen, paattyen in jaksot:
+        lisaa("edustajakausi", {"toimielin": "eduskunta"}, alkaen, paattyen, ajallinen=True)
 
     for koulutus in edustaja.get("koulutukset") or []:
         if not fi(koulutus.get("nimi")):
