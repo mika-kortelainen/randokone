@@ -55,7 +55,7 @@ vaitteet:
   arvo:
     toimielin: eduskunta
   alkaen: '2003-03-19'
-  paattyen: '2015-04-21'
+  paattyen: '2014-07-01'
   alkupera: tuotu
   lahde:
     tyyppi: eduskunta
@@ -65,7 +65,7 @@ vaitteet:
 - ominaisuus: edustajakausi
   arvo:
     toimielin: eduskunta
-  alkaen: '2023-04-05'
+  alkaen: '2024-07-16'
   paattyen: '2026-09-30'
   alkupera: tuotu
   lahde:
