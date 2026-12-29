@@ -63,3 +63,7 @@ Julkaisussa tehdään kaksi muutosta:
 
 1. `src/tekstit/fi.ts`: `KESKENERAINEN = false`
 2. `vercel.json`: poista otsake `X-Robots-Tag`
+
+## Tarkistussivu
+
+`/tarkistus/` on ylläpitäjän työkalu lakien kuvausten hyväksymiseen (docs/10-lakien-kuvaukset.md). Se ei ole valikossa. Päätökset tallentuvat selaimen `localStorage`-avaimeen `randokone-tarkistus` ja viedään tiedostona. Säännöt ovat tiedostossa `src/scripts/tarkistuslogiikka.ts`.

@@ -87,7 +87,8 @@ def _ymparisto(tmp_path, henkilot):
             "listat": LISTAT, "tutkintotasot": tasot,
             "asiat_tiedosto": tmp_path / "asiat.json",
             "kuvaukset_tiedosto": tmp_path / "lait.yaml",
-            "aiheet_tiedosto": tmp_path / "aiheet.yaml"}
+            "aiheet_tiedosto": tmp_path / "aiheet.yaml",
+            "tiivistelmat_tiedosto": tmp_path / "tiivistelmat.json"}
 
 
 def _lue(polku):
@@ -227,7 +228,7 @@ def test_rakennus_on_toistettava(tmp_path):
     rakenna(tmp_path / "a", rakennettu="2027-01-01T00:00:00Z", **ymparisto)
     rakenna(tmp_path / "b", rakennettu="2027-01-01T00:00:00Z", **ymparisto)
     tiedostot = sorted(p.relative_to(tmp_path / "a") for p in (tmp_path / "a").rglob("*.json"))
-    assert len(tiedostot) == 10
+    assert len(tiedostot) == 11
     for suhteellinen in tiedostot:
         assert (tmp_path / "a" / suhteellinen).read_bytes() == \
             (tmp_path / "b" / suhteellinen).read_bytes()

@@ -99,6 +99,21 @@ export interface Lakiaanestys {
   lahde: string;
 }
 
+/** Yksi kuvaus tarkistussivulla (rakennettu/tarkistus.json). */
+export interface Tarkistusrivi {
+  asia: string;
+  nimeke: string | null;
+  valiokunta: string | null;
+  kuvaus: string;
+  aiheet: string[];
+  tila: "luonnos" | "hyvaksytty";
+  hyvaksyja: string | null;
+  hyvaksytty: string | null;
+  lahde: string;
+  huomio: string | null;
+  tiivistelma: string | null;
+}
+
 /** Selkokielinen aihe (data/kuvaukset/aiheet.yaml). */
 export interface Aihe {
   tunnus: string;

@@ -49,10 +49,12 @@ from .lait import (
     AIHEET,
     ASIAT,
     KUVAUKSET,
+    TIIVISTELMAT,
     lataa_aiheet,
     lataa_asiat,
     lataa_kuvaukset,
     lopulliset_aanestykset,
+    tarkistusaineisto,
 )
 
 JUURI = Path(__file__).resolve().parent.parent
@@ -319,6 +321,7 @@ def rakenna(
     asiat_tiedosto: Path = ASIAT,
     kuvaukset_tiedosto: Path = KUVAUKSET,
     aiheet_tiedosto: Path = AIHEET,
+    tiivistelmat_tiedosto: Path = TIIVISTELMAT,
 ) -> dict:
     """Rakentaa koko aineiston. Palauttaa meta.json-tiedoston sisällön."""
     listat = listat or lataa_listat()
@@ -378,6 +381,14 @@ def rakenna(
     _kirjoita(
         kohde / "aanestykset.json",
         {"muotoversio": MUOTOVERSIO, "aiheet": aiheet, "aanestykset": lopulliset},
+    )
+    tiivistelmat = lataa_asiat(tiivistelmat_tiedosto)
+    _kirjoita(
+        kohde / "tarkistus.json",
+        {
+            "muotoversio": MUOTOVERSIO,
+            "kuvaukset": tarkistusaineisto(kuvaukset, asiat, tiivistelmat),
+        },
     )
 
     paivat = sorted(t["pvm"] for t in tiiviit if t["pvm"])

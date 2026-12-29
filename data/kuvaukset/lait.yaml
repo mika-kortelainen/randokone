@@ -7,6 +7,7 @@
 #                     hyvaksytty (päivämäärä).
 # lahde: asiakirja, josta kuvaus on kirjoitettu (hallituksen esityksen pääasiallinen sisältö).
 # aiheet: yhdestä kolmeen aihetta tiedostosta aiheet.yaml. Hyväksyntä kattaa myös aiheet.
+# huomio: tarkistajalle tarkoitettu varoitus heikosta lähteestä. Poistuu, kun kuvaus hyväksytään.
 
 - asia: HE 9/2023 vp
   kuvaus: "Lykkää uuden vammaispalvelulain ja siihen liittyvien lakien voimaantuloa 1.10.2023:sta 1.1.2025:een."
@@ -115,6 +116,7 @@
   tila: luonnos
   aiheet: [terveys, turvallisuus-ja-oikeus]
   lahde: https://api.eduskunta.fi/api/v1/valtiopaivaasiat/KAA%206%2F2023%20vp
+  huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 2/2024 vp
   kuvaus: "Yhtenäistää hyvinvointialueiden ja valtion välisiä neuvotteluja ja valtakunnallisia tavoitteita koskevat säännökset ja siirtää ne hyvinvointialueesta annettuun lakiin."
@@ -235,6 +237,7 @@
   tila: luonnos
   aiheet: [tyoelama]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-32744/html
+  huomio: "Kuvauksessa voi olla tietoa, jota esityksen tiivistelmässä ei ole. Tarkista jokainen väite lähteestä."
 
 - asia: HE 100/2024 vp
   kuvaus: "Kumoaa leipomotyölain; leipomoalan yötyökorvauksista sovitaan jatkossa työehtosopimuksilla kuten muilla aloilla."
@@ -457,6 +460,7 @@
   tila: luonnos
   aiheet: [maahanmuutto, tyoelama]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-44801/html
+  huomio: "Kuvauksessa voi olla tietoa, jota esityksen tiivistelmässä ei ole. Tarkista jokainen väite lähteestä."
 
 - asia: HE 188/2024 vp
   kuvaus: "Perustaa ympäristöministeriön yhteyteen Valtion tukeman asuntorakentamisen keskuksen hoitamaan lakkautetun Aran tehtäviä."
@@ -523,6 +527,7 @@
   tila: luonnos
   aiheet: [yritykset]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-11692/html
+  huomio: "Kuvauksessa voi olla tietoa, jota esityksen tiivistelmässä ei ole. Tarkista jokainen väite lähteestä."
 
 - asia: HE 18/2025 vp
   kuvaus: "Jatkaa välineellistetyn maahantulon torjumiseksi säädetyn väliaikaisen lain voimassaoloa 31.12.2026 asti."
@@ -571,6 +576,7 @@
   tila: luonnos
   aiheet: [maahanmuutto, terveys]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-23695/html
+  huomio: "Kuvauksessa voi olla tietoa, jota esityksen tiivistelmässä ei ole. Tarkista jokainen väite lähteestä."
 
 - asia: HE 55/2025 vp
   kuvaus: "Korvaa yksityisten päiväkotien lupamenettelyn rekisteröintimenettelyllä."
@@ -607,6 +613,7 @@
   tila: luonnos
   aiheet: [terveys]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-36915/html
+  huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 98/2025 vp
   kuvaus: "Säätää vuoden 2026 tuloveroasteikon: työn verotus kevenee ja ansiotulojen korkeimmat marginaaliveroasteet alenevat."
@@ -619,6 +626,7 @@
   tila: luonnos
   aiheet: [kulttuuri]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37516/html
+  huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 104/2025 vp
   kuvaus: "Lisää metsätalouden kannustejärjestelmään kokeilun tulosperusteisista tuista ja ympäristöllisistä tarjouskilpailuista."
@@ -631,6 +639,7 @@
   tila: luonnos
   aiheet: [liikenne, ymparisto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37629/html
+  huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 108/2025 vp
   kuvaus: "Keventää työnhakijan palveluprosessia ja pidentää alkuhaastattelun järjestämisen määräaikaa."
@@ -673,6 +682,7 @@
   tila: luonnos
   aiheet: [terveys]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37636/html
+  huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 118/2025 vp
   kuvaus: "Poistaa laista neuvolan sekä koulu- ja opiskeluterveydenhuollon terveystarkastusten tarkat ajankohdat; niistä säädetään jatkossa asetuksella."
@@ -799,18 +809,21 @@
   tila: luonnos
   aiheet: [ymparisto]
   lahde: https://api.eduskunta.fi/api/v1/valtiopaivaasiat/KAA%203%2F2025%20vp
+  huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: KAA 4/2025 vp
   kuvaus: "Kansalaisaloite puolustushankintojen sääntelystä."
   tila: luonnos
   aiheet: [turvallisuus-ja-oikeus]
   lahde: https://api.eduskunta.fi/api/v1/valtiopaivaasiat/KAA%204%2F2025%20vp
+  huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 2/2026 vp
   kuvaus: "Muuttaa julkisista hankinnoista ja käyttöoikeussopimuksista annettua lakia."
   tila: luonnos
   aiheet: [yritykset, hallinto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-1949/html
+  huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 3/2026 vp
   kuvaus: "Lisää kemikaaliturvallisuuslakiin maanpuolustukselle tärkeitä tuotantolaitoksia koskevat säännökset."
