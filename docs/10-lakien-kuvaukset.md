@@ -10,6 +10,8 @@ Kuvaukset ovat tiedostossa `data/kuvaukset/lait.yaml`. Tämä on sivuston ainoa 
 - Alkaa verbillä: "Korottaa", "Lakkauttaa", "Rajaa", "Sallii", "Säätää".
 - Kertoo, mikä on toisin lain jälkeen: kuka saa, maksaa tai menettää mitä, mikä sallitaan tai kielletään, mikä virasto perustetaan tai lakkautetaan. Luvut mukaan, kun ne ovat asian ydin ("24 prosentista 25,5 prosenttiin").
 - Jos esityksessä on monta muutosta, kuvaus nimeää niistä kaksi tai kolme suurinta eikä yleisotsikkoa niiden päälle.
+- Kertoo muutoksen suunnan ja määrän, ei sen aihetta. "Muutokset koskevat työssäoloehtoa ja lapsikorotuksia" kertoo vain, mistä puhutaan. "Pidentää työssäoloehdon kuudesta 12 kuukauteen ja poistaa lapsikorotukset" kertoo, mitä tapahtuu. Koe: jos virkkeestä ei voi päätellä, kenen asema paranee tai heikkenee tai mikä on sallittua tai kiellettyä, se on aihe eikä muutos.
+- Sanat "täsmentää", "selkeyttää", "tarkentaa", "uudistaa", "muuttaa" ja "säätää jostakin" käyvät vain, kun samassa virkkeessä sanotaan miten.
 - Perustuu hallituksen esityksen jaksoon "Esityksen pääasiallinen sisältö". Lähteenä on linkki esitykseen.
 - Kuvaa esitystä sellaisena kuin se annettiin. Jos eduskunta muutti lakia olennaisesti, kuvaus korjataan mietinnön perusteella ja lähteeksi vaihdetaan mietintö.
 
