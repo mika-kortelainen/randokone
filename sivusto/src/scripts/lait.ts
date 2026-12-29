@@ -1,10 +1,11 @@
-// Lakien luettelon haku: sana, aihe ja "vain hajonneet". Kaikki tapahtuu selaimessa.
+// Lakien luettelon haku: sana, aihe, valiokunta ja "vain hajonneet". Kaikki tapahtuu selaimessa.
 
 import { t } from "../tekstit/fi";
 
 const lomake = document.getElementById("haku") as HTMLFormElement;
 const sana = document.getElementById("sana") as HTMLInputElement;
-const aihe = document.getElementById("aihe") as HTMLSelectElement;
+const aihe = document.getElementById("aihe") as HTMLSelectElement | null;
+const valiokunta = document.getElementById("valiokunta") as HTMLSelectElement;
 const hajonneet = document.getElementById("hajonneet") as HTMLInputElement;
 const osumia = document.getElementById("osumia") as HTMLElement;
 const eiOsumia = document.getElementById("ei-osumia") as HTMLElement;
@@ -17,7 +18,8 @@ function paivita(): void {
     const d = rivi.dataset;
     const sopii =
       sanat.every((s) => d.haku!.includes(s)) &&
-      (aihe.value === "" || d.aihe === aihe.value) &&
+      (!aihe?.value || d.aiheet!.split(" ").includes(aihe.value)) &&
+      (valiokunta.value === "" || d.valiokunta === valiokunta.value) &&
       (!hajonneet.checked || d.hajosi === "1");
     rivi.hidden = !sopii;
     if (sopii) n += 1;
@@ -27,15 +29,21 @@ function paivita(): void {
 
   const p = new URLSearchParams();
   if (sana.value.trim()) p.set("q", sana.value.trim());
-  if (aihe.value) p.set("aihe", aihe.value);
+  if (aihe?.value) p.set("aihe", aihe.value);
+  if (valiokunta.value) p.set("valiokunta", valiokunta.value);
   if (hajonneet.checked) p.set("hajonneet", "1");
   const kysely = p.toString();
   history.replaceState(null, "", kysely ? `?${kysely}` : location.pathname);
 }
 
+function aseta(valinta: HTMLSelectElement | null, arvo: string | null): void {
+  if (valinta && arvo && [...valinta.options].some((o) => o.value === arvo)) valinta.value = arvo;
+}
+
 const alku = new URLSearchParams(location.search);
 sana.value = alku.get("q") ?? "";
-if ([...aihe.options].some((o) => o.value === alku.get("aihe"))) aihe.value = alku.get("aihe")!;
+aseta(aihe, alku.get("aihe"));
+aseta(valiokunta, alku.get("valiokunta"));
 hajonneet.checked = alku.get("hajonneet") === "1";
 
 lomake.addEventListener("input", paivita);

@@ -2,8 +2,8 @@
 // Yksi laki on yksi valtiopäiväasia. Useimmilla on yksi lopullinen äänestys, muutamilla
 // äänestettiin lakiehdotuksista erikseen.
 
-import { henkilotunnisteet, kortti, lakiaanestykset, vaalipiiri, vaalipiirit } from "./aineisto";
-import type { Kanta, Lakiaanestys } from "./tyypit";
+import { aiheet, henkilotunnisteet, kortti, lakiaanestykset, vaalipiiri, vaalipiirit } from "./aineisto";
+import type { Aihe, Kanta, Lakiaanestys } from "./tyypit";
 import { KESKENERAINEN, t } from "../tekstit/fi";
 
 export const KANNAT: Kanta[] = ["puolesta", "vastaan", "tyhjaa", "poissa"];
@@ -20,6 +20,8 @@ export interface Laki {
   /** Rivin otsikko: kuvaus tai lyhennetty virallinen nimi. */
   otsikko: string;
   valiokunta: string;
+  /** Selkokieliset aiheet, jos ne saa näyttää (sama sääntö kuin kuvauksella, P58). */
+  aiheet: Aihe[];
   antaja: string | null;
   asiasanat: string[];
   paatos: string | null;
@@ -73,9 +75,11 @@ export function lait(): Laki[] {
   for (const a of lakiaanestykset()) {
     asioittain.set(a.asia, [...(asioittain.get(a.asia) ?? []), a]);
   }
+  const aihenimet = new Map(aiheet().map((a) => [a.tunnus, a]));
   lakimuisti = [...asioittain.values()].map((aanestykset) => {
     const eka = aanestykset[0];
     const kuvaus = naytettavaKuvaus(eka);
+    const naytaAiheet = eka.kuvaus_tila === "hyvaksytty" || KESKENERAINEN;
     return {
       tunnus: lakitunnus(eka.asia),
       asia: eka.asia,
@@ -85,6 +89,9 @@ export function lait(): Laki[] {
       kuvausLahde: eka.kuvaus_lahde,
       otsikko: kuvaus ?? t.lait.lyhenne(eka.nimeke),
       valiokunta: eka.valiokunta ?? t.lait.muuValiokunta,
+      aiheet: naytaAiheet
+        ? eka.aiheet.map((tunnus) => aihenimet.get(tunnus)).filter((a): a is Aihe => !!a)
+        : [],
       antaja: eka.antaja,
       asiasanat: eka.asiasanat,
       paatos: eka.paatos,

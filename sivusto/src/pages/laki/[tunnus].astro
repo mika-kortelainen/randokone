@@ -43,11 +43,29 @@ const useita = laki.aanestykset.length > 1;
       <h2 id="laki">{laki.asia}</h2>
       <dl class="ruudukko">
         <div class="koko"><dt>{k.virallinen}</dt><dd class="ohut">{laki.nimeke}</dd></div>
-        <div><dt>{k.aihe}</dt><dd class="ohut">{laki.valiokunta}</dd></div>
+        {laki.aiheet.length > 0 && (
+          <div class="koko">
+            <dt>{k.aiheet}</dt>
+            <dd class="ohut">
+              {laki.aiheet.map((a, i) => (
+                <>{i > 0 && ", "}<a href={`/lait/?aihe=${a.tunnus}`}>{a.nimi}</a></>
+              ))}
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>{k.aihe}</dt>
+          <dd class="ohut"><a href={`/lait/?valiokunta=${encodeURIComponent(laki.valiokunta)}`}>{laki.valiokunta}</a></dd>
+        </div>
         {laki.antaja && <div><dt>{k.antaja}</dt><dd class="ohut">{laki.antaja}</dd></div>}
         {laki.paatos && <div><dt>{k.paatos}</dt><dd class="ohut">{laki.paatos}</dd></div>}
       </dl>
       {laki.tarkistamaton && <p class="pieni himmea ylavali">{t.lait.tarkistamatonSelite}</p>}
+      {(laki.kuvaus || laki.aiheet.length > 0) && (
+        <p class="pieni himmea ylavali">
+          {t.lait.sivu.toimitettu} <a href="/tietoa/#toimitus">{t.lait.sivu.toimitettuLinkki}</a>.
+        </p>
+      )}
       <p class="pieni himmea ylavali">
         {laki.asiakirja && <a href={laki.asiakirja} rel="noopener">{t.lait.esitys} ({laki.asia})</a>}
         {laki.kuvaus && laki.kuvausLahde && laki.kuvausLahde !== laki.asiakirja && (

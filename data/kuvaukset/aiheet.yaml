@@ -1,0 +1,50 @@
+# Selkokielinen aiheluokitus laeille (päätösloki P73). Säännöt: docs/10-lakien-kuvaukset.md
+#
+# Luokitus on Randokoneen ylläpitäjien tekemä, ei eduskunnan. Laki voi kuulua enintään
+# kolmeen aiheeseen. Lakien aiheet ovat tiedostossa lait.yaml kentässä `aiheet`.
+
+- tunnus: sosiaaliturva
+  nimi: Sosiaaliturva ja etuudet
+  selite: Työttömyysturva, asumistuki, toimeentulotuki, eläkkeet ja Kelan etuudet.
+- tunnus: terveys
+  nimi: Terveys ja hoiva
+  selite: Terveydenhuolto, vanhuspalvelut, vammaispalvelut, hyvinvointialueet ja lääkkeet.
+- tunnus: tyoelama
+  nimi: Työelämä
+  selite: Työehdot, irtisanominen, työtaistelut, paikallinen sopiminen ja työvoimapalvelut.
+- tunnus: verot
+  nimi: Verot ja julkinen talous
+  selite: Tulovero, arvonlisävero, yhteisövero, valmisteverot ja valtiontalous.
+- tunnus: maahanmuutto
+  nimi: Maahanmuutto ja kansalaisuus
+  selite: Turvapaikka, oleskeluluvat, kansalaisuus ja kotoutuminen.
+- tunnus: koulutus
+  nimi: Koulutus ja tutkimus
+  selite: Koulut, ammatillinen koulutus, korkeakoulut, opintotuki ja tutkimusrahoitus.
+- tunnus: lapset-ja-perheet
+  nimi: Lapset ja perheet
+  selite: Varhaiskasvatus, lastensuojelu, kotihoidon tuki ja perheiden palvelut.
+- tunnus: asuminen
+  nimi: Asuminen ja rakentaminen
+  selite: Asumisen tuet, asumisoikeusasunnot, rakentaminen ja kaavoitus.
+- tunnus: ymparisto
+  nimi: Ympäristö, ilmasto ja energia
+  selite: Ilmastolaki, päästökauppa, jätteet, vedet, luonto ja ydinenergia.
+- tunnus: maatalous-ja-metsat
+  nimi: Maatalous, metsät, metsästys ja kalastus
+  selite: Maataloustuet, metsätalous, suurpedot, riista ja kalastus.
+- tunnus: liikenne
+  nimi: Liikenne ja autoilu
+  selite: Ajoneuvovero, polttoainevero, romutuspalkkio ja liikenteen päästöt.
+- tunnus: turvallisuus-ja-oikeus
+  nimi: Turvallisuus ja oikeus
+  selite: Poliisi, rikoslaki, rajat, maanpuolustus ja perustuslaki.
+- tunnus: hallinto
+  nimi: Hallinto ja digitalisaatio
+  selite: Valtion virastot, kunnat, hyvinvointialueiden hallinto ja sähköinen asiointi.
+- tunnus: yritykset
+  nimi: Yritykset ja markkinat
+  selite: Alkoholi, rahapelit, apteekit, hankinnat, rahoitusala ja yritysten velvoitteet.
+- tunnus: kulttuuri
+  nimi: Kulttuuri, liikunta ja kirkot
+  selite: Kirkkojen rahoitus, liikunta ja arkistot.

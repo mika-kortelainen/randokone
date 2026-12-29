@@ -94,8 +94,16 @@ export interface Lakiaanestys {
   kuvaus: string | null;
   kuvaus_tila: "luonnos" | "hyvaksytty" | null;
   kuvaus_lahde: string | null;
+  aiheet: string[];
   asiakirja: string | null;
   lahde: string;
+}
+
+/** Selkokielinen aihe (data/kuvaukset/aiheet.yaml). */
+export interface Aihe {
+  tunnus: string;
+  nimi: string;
+  selite: string;
 }
 
 /** Yhden edustajan ääni lopullisessa äänestyksessä. */

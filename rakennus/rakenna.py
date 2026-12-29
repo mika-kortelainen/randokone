@@ -45,7 +45,15 @@ from tuonti.eduskunta_aanestykset import (
 from tuonti.eduskunta_edustajat import slug
 from tyokalut.validoi import lataa_yaml
 
-from .lait import ASIAT, KUVAUKSET, lataa_asiat, lataa_kuvaukset, lopulliset_aanestykset
+from .lait import (
+    AIHEET,
+    ASIAT,
+    KUVAUKSET,
+    lataa_aiheet,
+    lataa_asiat,
+    lataa_kuvaukset,
+    lopulliset_aanestykset,
+)
 
 JUURI = Path(__file__).resolve().parent.parent
 HENKILOT = JUURI / "data" / "henkilot"
@@ -87,8 +95,9 @@ def ehdokkuudet(henkilo: dict) -> list[dict]:
 
 
 def _eduskuntakaudet(henkilo: dict) -> list[dict]:
-    return [v for v in _arvot(henkilo, "edustajakausi")
-            if v["arvo"].get("toimielin") == "eduskunta"]
+    return [
+        v for v in _arvot(henkilo, "edustajakausi") if v["arvo"].get("toimielin") == "eduskunta"
+    ]
 
 
 def istuva(henkilo: dict) -> bool:
@@ -206,18 +215,20 @@ def poikkeamien_tiedot(tiiviit: list[dict], tulokset: dict[str, Tulos]) -> dict[
         for tunnus in laskettu.poikkeamat:
             tiivis = tunnuksittain[tunnus]
             ryhma, aani = omat[tunnus][henkilonro]
-            rivit.append({
-                "tunnus": tunnus,
-                "pvm": tiivis["pvm"],
-                "asia": tiivis["asia"],
-                "asian_otsikko": tiivis["asian_otsikko"],
-                "aanestysotsikko": tiivis["otsikko"],
-                "kasittely": tiivis["kasittely"],
-                "oma_aani": aani,
-                "ryhma": ryhma,
-                "ryhman_enemmisto": enemmistot[tunnus].get(ryhma),
-                "lahde": tiivis["lahde"],
-            })
+            rivit.append(
+                {
+                    "tunnus": tunnus,
+                    "pvm": tiivis["pvm"],
+                    "asia": tiivis["asia"],
+                    "asian_otsikko": tiivis["asian_otsikko"],
+                    "aanestysotsikko": tiivis["otsikko"],
+                    "kasittely": tiivis["kasittely"],
+                    "oma_aani": aani,
+                    "ryhma": ryhma,
+                    "ryhman_enemmisto": enemmistot[tunnus].get(ryhma),
+                    "lahde": tiivis["lahde"],
+                }
+            )
         rivit.sort(key=lambda r: (r["pvm"] or "", r["tunnus"]), reverse=True)
         tulos[henkilonro] = rivit
     return tulos
@@ -246,7 +257,8 @@ def tiivistelma(
         "ammattinimike": _ensimmainen(henkilo, "ammattinimike"),
         "lista": viimeisin["puolue"] if viimeisin else None,
         "listan_vuosi": viimeisin["vuosi"] if viimeisin else None,
-        "ehdokasnumero": viimeisin["numero"] if viimeisin and viimeisin["vuosi"] == VAALIVUOSI
+        "ehdokasnumero": viimeisin["numero"]
+        if viimeisin and viimeisin["vuosi"] == VAALIVUOSI
         else None,
         "eduskuntaryhma": ryhmat[0]["arvo"] if ryhmat and istuva(henkilo) else None,
         "istuva": istuva(henkilo),
@@ -274,8 +286,12 @@ def kortti(
         "muotoversio": MUOTOVERSIO,
         "yhteenveto": yhteenveto,
         "puolueen_vaihdot": [
-            {"vuodesta": v.vuodesta, "listalta": v.listalta, "vuoteen": v.vuoteen,
-             "listalle": v.listalle}
+            {
+                "vuodesta": v.vuodesta,
+                "listalta": v.listalta,
+                "vuoteen": v.vuoteen,
+                "listalle": v.listalle,
+            }
             for v in historia.vaihdot
         ],
         "ryhmalinjan_poikkeamat": poikkeamat,
@@ -302,6 +318,7 @@ def rakenna(
     rakennettu: str | None = None,
     asiat_tiedosto: Path = ASIAT,
     kuvaukset_tiedosto: Path = KUVAUKSET,
+    aiheet_tiedosto: Path = AIHEET,
 ) -> dict:
     """Rakentaa koko aineiston. Palauttaa meta.json-tiedoston sisällön."""
     listat = listat or lataa_listat()
@@ -314,7 +331,8 @@ def rakenna(
     )
     poikkeamat = poikkeamien_tiedot(tiiviit, linjat)
     asiat = lataa_asiat(asiat_tiedosto)
-    kuvaukset = lataa_kuvaukset(kuvaukset_tiedosto, asiat)
+    aiheet = lataa_aiheet(aiheet_tiedosto)
+    kuvaukset = lataa_kuvaukset(kuvaukset_tiedosto, asiat, aiheet)
     lopulliset, omat_lopulliset = lopulliset_aanestykset(tiiviit, asiat, kuvaukset)
 
     if kohde.exists():
@@ -324,9 +342,16 @@ def rakenna(
     for henkilo in henkilot:
         numero = (henkilo.get("ulkoiset_tunnisteet") or {}).get("eduskunta")
         yhteenveto = tiivistelma(henkilo, listat, taulukko, linjat.get(numero))
-        _kirjoita(kohde / "henkilot" / f"{henkilo['tunniste']}.json",
-                  kortti(henkilo, yhteenveto, listat, poikkeamat.get(numero, []),
-                         omat_lopulliset.get(numero, [])))
+        _kirjoita(
+            kohde / "henkilot" / f"{henkilo['tunniste']}.json",
+            kortti(
+                henkilo,
+                yhteenveto,
+                listat,
+                poikkeamat.get(numero, []),
+                omat_lopulliset.get(numero, []),
+            ),
+        )
         piiri = vaalipiiri(henkilo)
         if piiri is None:
             ilman_piiria.append(henkilo["tunniste"])
@@ -335,16 +360,25 @@ def rakenna(
 
     luettelo = []
     for nimi in sorted(piireittain):
-        rivit = sorted(piireittain[nimi],
-                       key=lambda h: (h["sukunimi"], h["etunimi"], h["tunniste"]))
+        rivit = sorted(
+            piireittain[nimi], key=lambda h: (h["sukunimi"], h["etunimi"], h["tunniste"])
+        )
         tunnus = slug(nimi)
         sisalto = {"muotoversio": MUOTOVERSIO, "tunnus": tunnus, "nimi": nimi, "henkilot": rivit}
         _kirjoita(kohde / "vaalipiirit" / f"{tunnus}.json", sisalto)
-        luettelo.append({"tunnus": tunnus, "nimi": nimi, "henkiloita": len(rivit),
-                         "istuvia": sum(1 for h in rivit if h["istuva"])})
+        luettelo.append(
+            {
+                "tunnus": tunnus,
+                "nimi": nimi,
+                "henkiloita": len(rivit),
+                "istuvia": sum(1 for h in rivit if h["istuva"]),
+            }
+        )
     _kirjoita(kohde / "vaalipiirit.json", {"muotoversio": MUOTOVERSIO, "vaalipiirit": luettelo})
-    _kirjoita(kohde / "aanestykset.json",
-              {"muotoversio": MUOTOVERSIO, "aanestykset": lopulliset})
+    _kirjoita(
+        kohde / "aanestykset.json",
+        {"muotoversio": MUOTOVERSIO, "aiheet": aiheet, "aanestykset": lopulliset},
+    )
 
     paivat = sorted(t["pvm"] for t in tiiviit if t["pvm"])
     vaalivuodet = sorted({e["vuosi"] for h in henkilot for e in ehdokkuudet(h)})
@@ -357,8 +391,11 @@ def rakenna(
         "vaalipiireja": len(luettelo),
         "ilman_vaalipiiria": ilman_piiria,
         "kattavuus": {
-            "aanestykset": {"maara": len(tiiviit), "alkaen": paivat[0] if paivat else None,
-                            "asti": paivat[-1] if paivat else None},
+            "aanestykset": {
+                "maara": len(tiiviit),
+                "alkaen": paivat[0] if paivat else None,
+                "asti": paivat[-1] if paivat else None,
+            },
             "lopulliset_aanestykset": {
                 "maara": len(lopulliset),
                 "asioita": len({a["asia"] for a in lopulliset}),
@@ -380,8 +417,10 @@ def main(argumentit: list[str] | None = None) -> int:
     argumentit = sys.argv[1:] if argumentit is None else argumentit
     kohde = Path(argumentit[0]) if argumentit else KOHDE
     meta = rakenna(kohde)
-    print(f"Rakennettu {meta['henkiloita']} henkilöä {meta['vaalipiireja']} vaalipiiriin, "
-          f"istuvia {meta['istuvia']}, äänestyksiä {meta['kattavuus']['aanestykset']['maara']}.")
+    print(
+        f"Rakennettu {meta['henkiloita']} henkilöä {meta['vaalipiireja']} vaalipiiriin, "
+        f"istuvia {meta['istuvia']}, äänestyksiä {meta['kattavuus']['aanestykset']['maara']}."
+    )
     if meta["ilman_vaalipiiria"]:
         print("Ilman vaalipiiriä:", ", ".join(meta["ilman_vaalipiiria"]))
     return 0
