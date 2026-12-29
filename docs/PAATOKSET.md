@@ -56,19 +56,16 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P44 | 29.12.2026 | Korjaus päätökseen P32: tasoluetteloon lisätään erikoisammattikoulutusaste Tilastokeskuksen Kansallisen koulutusluokituksen 2016 mukaisesti. Tasoja on seitsemän. (ent. E30) |
 | P45 | 29.12.2026 | Tutkintotaulukon sisältö ja rakenne hyväksytty: vastaavuudet, ylärajat, ei-tutkinnot ja kenttä `koulutustaso_epavarma`. Suodattimessa epävarma taso näytetään muodossa "vähintään". (ent. E31) |
 | P46 | 29.12.2026 | Sivusto rakennetaan Astrolla staattisena. Suodatus ja arvonta kirjoitetaan TypeScriptillä ilman käyttöliittymäkehystä. Sivusto lukee vain hakemistoa `rakennettu/`. (ratkaisee avoimen kysymyksen A5) |
+| P47 | 29.12.2026 | Ryhmälinjan suodattimessa on kolme luokkaa: ei kertaakaan, alle 1 % äänestyksistä, vähintään 1 % äänestyksistä. Raja on koodissa vakiona `USEIN_RAJA`. (ent. E32) |
+| P48 | 29.12.2026 | Ennen vuoden 2027 ehdokaslistoja vaalikaudella eduskunnasta poistuneet ovat oletuksena piilossa. Suodattimessa on valinta "Näytä myös vaalikaudella eduskunnasta poistuneet". Kun ehdokaslistat on tuotu, luettelo on ehdokaslista eikä valintaa tarvita. (ent. E33) |
+| P49 | 29.12.2026 | Painikkeiden puoli (oikea tai vasen) tallennetaan selaimen localStorageen avaimella `randokone-katisyys`. (ent. E34) |
+| P50 | 29.12.2026 | Vercel rakentaa aineiston itse: asentaa Python-paketin, ajaa `python -m rakennus.rakenna` ja sen jälkeen `astro build`. Asetukset ovat tiedostossa `sivusto/vercel.json`, projektin juurihakemisto on `sivusto`. (ent. E35) |
+| P51 | 29.12.2026 | Sivusto lähettää tiukat suojausotsakkeet (`sivusto/vercel.json`): Content-Security-Policy sallii vain sivuston omat tiedostot, ei rivinsisäistä koodia, ei kehyksiä, ei lomakkeiden lähetystä. (ent. E36) |
+| P52 | 29.12.2026 | Järjestyksen voi vaihtaa: satunnainen (oletus, P17) tai sukunimen mukaan. (ent. E37) |
 
 ## Ehdotus
 
-Sivuston ensimmäinen versio sisältää nämä valinnat. Ne ovat ehdotuksia, kunnes Mika hyväksyy ne.
-
-| Nro | Ehdotus | Perustelu |
-|---|---|---|
-| E32 | Ryhmälinjan suodattimessa on kolme luokkaa: ei kertaakaan, alle 1 % äänestyksistä, vähintään 1 % äänestyksistä. Raja on koodissa vakiona `USEIN_RAJA`. | Luokat ovat laskettavissa eivätkä arvota. Mediaani on 0,07 % ja suurin arvo 9,13 %, joten 1 % erottaa selvästi poikkeavat. Raja on silti valinta. |
-| E33 | Ennen vuoden 2027 ehdokaslistoja vaalikaudella eduskunnasta poistuneet ovat oletuksena piilossa. Suodattimessa on valinta "Näytä myös vaalikaudella eduskunnasta poistuneet". Kun ehdokaslistat on tuotu, luettelo on ehdokaslista eikä valintaa tarvita. | Oletusnäkymä vastaa kysymykseen "ketkä istuvat nyt". Poistuneiden tiedot ovat silti saatavilla. |
-| E34 | Painikkeiden puoli (oikea tai vasen) tallennetaan selaimen localStorageen avaimella `randokone-katisyys`. | Ei ole eväste eikä lähde laitteelta, joten P24 pätee. Ilman tallennusta valinta pitäisi tehdä joka sivulla uudelleen. |
-| E35 | Vercel rakentaa aineiston itse: asentaa Python-paketin, ajaa `python -m rakennus.rakenna` ja sen jälkeen `astro build`. Asetukset ovat tiedostossa `sivusto/vercel.json`, projektin juurihakemisto on `sivusto`. | Julkaistu sivu vastaa aina samaa commitia kuin aineisto, eikä rakennettua aineistoa tarvitse tallentaa repoon. Python-paketti asennetaan omaan virtuaaliympäristöönsä, koska Vercelin Python ei salli asennusta järjestelmään. |
-| E36 | Sivusto lähettää tiukat suojausotsakkeet (`sivusto/vercel.json`): Content-Security-Policy sallii vain sivuston omat tiedostot, ei rivinsisäistä koodia, ei kehyksiä, ei lomakkeiden lähetystä. | Sivu ei tarvitse mitään ulkopuolista, joten kaiken muun voi kieltää. Peilipalvelimelle tarvitaan samat otsakkeet erikseen. |
-| E37 | Järjestyksen voi vaihtaa: satunnainen (oletus, P17) tai sukunimen mukaan. | Tietyn henkilön löytäminen satunnaisesta listasta on hankalaa. Oletus ei muutu. |
+Ei avoimia ehdotuksia.
 
 ## Avoin
 
