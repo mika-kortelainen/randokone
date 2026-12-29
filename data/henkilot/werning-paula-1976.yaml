@@ -1,0 +1,292 @@
+tunniste: werning-paula-1976
+nimi:
+  etunimi: Paula
+  sukunimi: Werning
+ulkoiset_tunnisteet:
+  eduskunta: '1429'
+vaitteet:
+- ominaisuus: syntymavuosi
+  arvo: 1976
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: kotikunta
+  arvo: Kouvola
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: ammattinimike
+  arvo: sairaanhoitaja
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: eduskuntaryhma
+  arvo: Sosialidemokraattinen eduskuntaryhmä
+  alkaen: '2019-04-17'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: edustajakausi
+  arvo:
+    toimielin: eduskunta
+  alkaen: '2019-04-17'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Hallintovaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-06-28'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Puolustusvaliokunta
+    tehtava: Jäsen
+  alkaen: '2025-02-11'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Hallintovaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-06-28'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Hallintovaliokunta
+    tehtava: Varajäsen
+  alkaen: '2019-05-02'
+  paattyen: '2019-06-17'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Itämeren parlamentaarikkokonferenssin Suomen valtuuskunta
+    tehtava: Jäsen
+  alkaen: '2019-06-19'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Itämeren parlamentaarikkokonferenssin Suomen valtuuskunta
+    tehtava: Varajäsen
+  alkaen: '2023-06-28'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Kansaneläkelaitoksen valtuutetut
+    tehtava: Varajäsen
+  alkaen: '2019-06-18'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Lakivaliokunta
+    tehtava: Jäsen
+  alkaen: '2019-06-18'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Liikenne- ja viestintävaliokunta
+    tehtava: Jäsen
+  alkaen: '2019-06-18'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Maa- ja metsätalousvaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-06-28'
+  paattyen: '2024-09-05'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Perustuslakivaliokunta
+    tehtava: Jäsen
+  alkaen: '2024-09-05'
+  paattyen: '2025-02-07'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Perustuslakivaliokunta
+    tehtava: Varajäsen
+  alkaen: '2023-04-19'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Pohjoismaiden neuvoston Suomen valtuuskunta
+    tehtava: Varajäsen
+  alkaen: '2019-06-18'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Puolustusvaliokunta
+    tehtava: Jäsen
+  alkaen: '2025-02-11'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Puolustusvaliokunta
+    tehtava: Varajäsen
+  alkaen: '2019-05-02'
+  paattyen: '2019-06-17'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Sosiaali- ja terveysvaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-04-19'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Sosiaali- ja terveysvaliokunta
+    tehtava: Varajäsen
+  alkaen: '2019-06-18'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Suuri valiokunta
+    tehtava: Varajäsen
+  alkaen: '2023-04-19'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Työelämä- ja tasa-arvovaliokunta
+    tehtava: Varajäsen
+  alkaen: '2019-06-18'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Ympäristövaliokunta
+    tehtava: Jäsen
+  alkaen: '2019-05-02'
+  paattyen: '2019-06-17'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1429
+    haettu: '2026-12-29'

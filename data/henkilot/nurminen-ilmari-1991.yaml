@@ -1,0 +1,284 @@
+tunniste: nurminen-ilmari-1991
+nimi:
+  etunimi: Ilmari
+  sukunimi: Nurminen
+ulkoiset_tunnisteet:
+  eduskunta: '1302'
+vaitteet:
+- ominaisuus: syntymavuosi
+  arvo: 1991
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: ammattinimike
+  arvo: hallintotieteiden kandidaatti
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: eduskuntaryhma
+  arvo: Sosialidemokraattinen eduskuntaryhmä
+  alkaen: '2015-04-22'
+  paattyen: '2025-06-11'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: edustajakausi
+  arvo:
+    toimielin: eduskunta
+  alkaen: '2015-04-22'
+  paattyen: '2025-06-11'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Kansaneläkelaitoksen valtuutetut
+    tehtava: Jäsen
+  alkaen: '2019-06-18'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Kansaneläkelaitoksen valtuutetut
+    tehtava: Jäsen
+  alkaen: '2023-06-28'
+  paattyen: '2025-06-12'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Kansaneläkelaitoksen valtuutetut
+    tehtava: Varajäsen
+  alkaen: '2015-06-09'
+  paattyen: '2019-06-17'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Kansaneläkelaitoksen valtuutetut
+    tehtava: Varapuheenjohtaja
+  alkaen: '2019-08-23'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Lakivaliokunta
+    tehtava: Jäsen
+  alkaen: '2018-02-09'
+  paattyen: '2019-06-17'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Lakivaliokunta
+    tehtava: Varajäsen
+  alkaen: '2015-05-05'
+  paattyen: '2015-06-08'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Lakivaliokunta
+    tehtava: Varajäsen
+  alkaen: '2019-06-18'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Liikenne- ja viestintävaliokunta
+    tehtava: Varajäsen
+  alkaen: '2020-04-03'
+  paattyen: '2021-10-29'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Maa- ja metsätalousvaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-04-19'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Pohjoismaiden neuvoston Suomen valtuuskunta
+    tehtava: Jäsen
+  alkaen: '2019-06-18'
+  paattyen: '2021-07-01'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Pohjoismaiden neuvoston Suomen valtuuskunta
+    tehtava: Varajäsen
+  alkaen: '2021-07-02'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Sosiaali- ja terveysvaliokunta
+    tehtava: Jäsen
+  alkaen: '2019-06-18'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Sosiaali- ja terveysvaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-06-28'
+  paattyen: '2025-06-11'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Sosiaali- ja terveysvaliokunta
+    tehtava: Varajäsen
+  alkaen: '2015-06-09'
+  paattyen: '2019-06-17'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Suuri valiokunta
+    tehtava: Varajäsen
+  alkaen: '2015-06-09'
+  paattyen: '2016-09-09'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Tarkastusvaliokunta
+    tehtava: Varajäsen
+  alkaen: '2023-04-19'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Työelämä- ja tasa-arvovaliokunta
+    tehtava: Jäsen
+  alkaen: '2015-06-09'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Ulkoasiainvaliokunta
+    tehtava: Jäsen
+  alkaen: '2015-05-05'
+  paattyen: '2015-06-08'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Valtiovarainvaliokunta
+    tehtava: Varajäsen
+  alkaen: '2023-04-19'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Ympäristövaliokunta
+    tehtava: Jäsen
+  alkaen: '2015-05-05'
+  paattyen: '2015-06-08'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1302
+    haettu: '2026-12-29'

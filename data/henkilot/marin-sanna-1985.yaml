@@ -1,0 +1,186 @@
+tunniste: marin-sanna-1985
+nimi:
+  etunimi: Sanna
+  sukunimi: Marin
+ulkoiset_tunnisteet:
+  eduskunta: '1297'
+vaitteet:
+- ominaisuus: syntymavuosi
+  arvo: 1985
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: ammattinimike
+  arvo: hallintotieteiden maisteri
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: eduskuntaryhma
+  arvo: Sosialidemokraattinen eduskuntaryhmä
+  alkaen: '2015-04-22'
+  paattyen: '2023-09-12'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: edustajakausi
+  arvo:
+    toimielin: eduskunta
+  alkaen: '2015-04-22'
+  paattyen: '2023-09-12'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: tutkinto
+  arvo:
+    nimi: hallintotieteiden maisteri
+    oppilaitos: Tampereen yliopisto
+    vuosi: 2017
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: tutkinto
+  arvo:
+    nimi: ylioppilas
+    oppilaitos: Pirkkalan yhteislukio
+    vuosi: 2004
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Hallintovaliokunta
+    tehtava: Varajäsen
+  alkaen: '2015-05-05'
+  paattyen: '2015-06-08'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Lakivaliokunta
+    tehtava: Jäsen
+  alkaen: '2015-06-09'
+  paattyen: '2017-12-20'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Lakivaliokunta
+    tehtava: Varajäsen
+  alkaen: '2018-09-11'
+  paattyen: '2019-06-05'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Suuri valiokunta
+    tehtava: Jäsen
+  alkaen: '2015-06-09'
+  paattyen: '2017-12-20'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Suuri valiokunta
+    tehtava: Jäsen
+  alkaen: '2019-05-02'
+  paattyen: '2019-06-05'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Tulevaisuusvaliokunta
+    tehtava: Jäsen
+  alkaen: '2015-05-05'
+  paattyen: '2015-06-08'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Ulkoasiainvaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-06-28'
+  paattyen: '2023-09-12'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Valtiovarainvaliokunta
+    tehtava: Jäsen
+  alkaen: '2015-05-05'
+  paattyen: '2015-06-08'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Ympäristövaliokunta
+    tehtava: Jäsen
+  alkaen: '2018-09-11'
+  paattyen: '2019-06-05'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Ympäristövaliokunta
+    tehtava: Varajäsen
+  alkaen: '2015-06-09'
+  paattyen: '2017-12-20'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1297
+    haettu: '2026-12-29'

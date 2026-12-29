@@ -1,0 +1,143 @@
+tunniste: poutala-mika-1983
+nimi:
+  etunimi: Mika
+  sukunimi: Poutala
+ulkoiset_tunnisteet:
+  eduskunta: '1495'
+vaitteet:
+- ominaisuus: syntymavuosi
+  arvo: 1983
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: kotikunta
+  arvo: Espoo
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: ammattinimike
+  arvo: yrittäjä, olympiaurheilija
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: eduskuntaryhma
+  arvo: Kristillisdemokraattinen eduskuntaryhmä
+  alkaen: '2023-04-05'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: edustajakausi
+  arvo:
+    toimielin: eduskunta
+  alkaen: '2023-04-05'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: tutkinto
+  arvo:
+    nimi: Kersantti
+    oppilaitos: Puolustusvoimien urheilukoulu
+    vuosi: 2003
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: tutkinto
+  arvo:
+    nimi: Merkonomi
+    oppilaitos: Helmi liiketalousopisto (nykyinen Perho)
+    vuosi: 2006
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: tutkinto
+  arvo:
+    nimi: Ylioppilas
+    oppilaitos: Mäkelänrinteen lukio
+    vuosi: 2002
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: tyohistoria
+  arvo:
+    tyopaikka: Toimitusjohtaja (Sporttitalkoot Oy (oma yritys))
+    ajanjakso: 2018-2023
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Suuri valiokunta
+    tehtava: Varajäsen
+  alkaen: '2023-06-28'
+  paattyen: '2025-06-13'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Tarkastusvaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-04-19'
+  paattyen: '2023-06-27'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Tiedusteluvalvontavaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-09-22'
+  paattyen: '2025-06-13'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'
+- ominaisuus: luottamustehtava
+  arvo:
+    toimielin: Tulevaisuusvaliokunta
+    tehtava: Jäsen
+  alkaen: '2023-06-28'
+  paattyen: '2025-06-13'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1495
+    haettu: '2026-12-29'

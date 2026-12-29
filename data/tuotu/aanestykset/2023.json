@@ -1,0 +1,15 @@
+{
+  "vuosi": 2023,
+  "lahde": "https://api.eduskunta.fi/api/v1/search/dataset",
+  "hakuehto": {
+    "property": "istuntovpvuosi",
+    "stringValue": "2023"
+  },
+  "haettu": "2026-12-29T08:26:43Z",
+  "aanestyksia": 896,
+  "odotettu": 896,
+  "ryhma_puuttuu_riveja": 0,
+  "mitatoityja": 2,
+  "raakaviennin_sha256": "96084a282825026e98c212a9143c3817f445b59b1851bcc24c56fab75a2a3531",
+  "huomiot": []
+}
