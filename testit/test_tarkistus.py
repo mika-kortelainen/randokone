@@ -136,3 +136,8 @@ def test_tarkistusaineisto_yhdistaa_lahteet():
     assert rivit[0]["tiivistelma"] == "Jakso."
     assert rivit[0]["huomio"] == "Tarkista lähde."
     assert tarkistusaineisto(kuvaukset, {}, {})[0]["tiivistelma"] is None
+
+
+def test_tavoite_ei_kelpaa_kuvaukseksi():
+    rivi = _rivi(kuvaus="Uudistaa keksityn tuen; tavoitteena on vähentää sen käyttöä.")
+    assert any("tavoitteen" in v for v in tarkista_kuvaukset([rivi], {}, {"yksi"}))

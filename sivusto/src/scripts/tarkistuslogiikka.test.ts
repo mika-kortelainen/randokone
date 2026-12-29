@@ -20,6 +20,7 @@ describe("kuvausvirheet", () => {
     expect(kuvausvirheet("Ei pistettä", ["yksi"])).toEqual(["piste"]);
     expect(kuvausvirheet("Kaksi\nriviä.", ["yksi"])).toEqual(["merkki"]);
     expect(kuvausvirheet("Ajatus — viiva.", ["yksi"])).toEqual(["merkki"]);
+    expect(kuvausvirheet("Uudistaa tuen; tavoitteena on säästö.", ["yksi"])).toEqual(["tavoite"]);
     expect(kuvausvirheet("Säätää.", [])).toEqual(["aiheet"]);
     expect(kuvausvirheet("Säätää.", ["a", "b", "c", "d"])).toEqual(["aiheet"]);
     expect(kuvausvirheet("Säätää.", ["a", "a"])).toEqual(["aiheet"]);

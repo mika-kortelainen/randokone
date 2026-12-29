@@ -25,7 +25,7 @@ export interface Paatos {
 
 export type Paatokset = Record<string, Paatos>;
 
-export type Virhe = "tyhja" | "pitka" | "piste" | "merkki" | "aiheet" | "huomautus";
+export type Virhe = "tyhja" | "pitka" | "piste" | "merkki" | "tavoite" | "aiheet" | "huomautus";
 
 export function kuvausvirheet(kuvaus: string, aiheet: string[]): Virhe[] {
   const virheet: Virhe[] = [];
@@ -35,6 +35,7 @@ export function kuvausvirheet(kuvaus: string, aiheet: string[]): Virhe[] {
     if (teksti.length > ENIMMAISPITUUS) virheet.push("pitka");
     if (!teksti.endsWith(".")) virheet.push("piste");
     if (/[\n\r—]/.test(teksti)) virheet.push("merkki");
+    if (teksti.toLowerCase().includes("tavoitteena")) virheet.push("tavoite");
   }
   if (aiheet.length < 1 || aiheet.length > AIHEITA_ENINTAAN || new Set(aiheet).size !== aiheet.length) {
     virheet.push("aiheet");

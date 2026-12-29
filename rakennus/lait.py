@@ -77,6 +77,8 @@ def tarkista_kuvaukset(
                 virheet.append(f"{paikka}: kuvaus on yli {KUVAUKSEN_ENIMMAISPITUUS} merkkiä")
             if not kuvaus.rstrip().endswith("."):
                 virheet.append(f"{paikka}: kuvaus ei pääty pisteeseen")
+            if "tavoitteena" in kuvaus.lower():
+                virheet.append(f"{paikka}: kuvaus kertoo tavoitteen, ei muutosta")
             if "\n" in kuvaus or "—" in kuvaus:
                 virheet.append(f"{paikka}: kuvauksessa on rivinvaihto tai ajatusviiva")
         if rivi.get("tila") not in TILAT:
