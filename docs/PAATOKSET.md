@@ -86,12 +86,11 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P74 | 29.12.2026 | Selkokielisiä aiheita on 15: sosiaaliturva ja etuudet; terveys ja hoiva; työelämä; verot ja julkinen talous; maahanmuutto ja kansalaisuus; koulutus ja tutkimus; lapset ja perheet; asuminen ja rakentaminen; ympäristö, ilmasto ja energia; maatalous, metsät, metsästys ja kalastus; liikenne ja autoilu; turvallisuus ja oikeus; hallinto ja digitalisaatio; yritykset ja markkinat; kulttuuri, liikunta ja kirkot. Lista on tiedostossa `data/kuvaukset/aiheet.yaml`. |
 | P75 | 29.12.2026 | Yleistä "sisältö voi olla puolueellista" -varoitusta ei käytetä. Sen sijaan siellä, missä Randokoneen oma teksti näkyy (lakien luettelo ja lain sivu), on yksi lause: "Aiheet ja lakien kuvaukset ovat Randokoneen ylläpitäjien tekemiä. Valiokunta, asiasanat ja äänet tulevat eduskunnalta." Lause linkittää Tietoa-sivun kohtaan, joka kertoo, mitkä osat ovat ihmisen kirjoittamia, millä säännöillä, ja miten niistä voi ilmoittaa. (ent. E52) |
 | P76 | 29.12.2026 | Henkilön sivulla lait ryhmitellään edelleen valiokunnittain, ei aiheittain. (ent. E54) |
+| P77 | 29.12.2026 | Lain aiheet kulkevat kuvauksen hyväksynnän mukana: yksi hyväksyntä kattaa kuvauksen ja aiheet. Julkaistulla sivustolla hyväksymättömän lain aiheita ei näytetä, ja laki löytyy silloin vain valiokunnan ja haun kautta. Hyväksytty toistaiseksi: vaihtoehto, jossa tarkistamaton teksti näkyy tekoälymerkinnällä ja saa hyväksyttynä tarkistettu-merkin, voidaan ottaa myöhemmin uudelleen esiin (koskisi myös päätöstä P58). (ent. E53) |
 
 ## Ehdotus
 
-| Nro | Ehdotus | Perustelu |
-|---|---|---|
-| E53 | Lain aiheet kulkevat kuvauksen hyväksynnän mukana: yksi hyväksyntä kattaa kuvauksen ja aiheet. Julkaistulla sivustolla hyväksymättömän lain aiheita ei näytetä, ja laki löytyy silloin vain valiokunnan ja haun kautta. **Jätetty auki 29.12.2026.** Vaihtoehto: aiheet ja kuvaukset näkyvät myös tarkistamattomina, merkittynä tekoälyn tekemiksi, ja merkki vaihtuu "tarkistettu"-merkiksi hyväksynnän jälkeen. Koskee myös päätöstä P58. | Yksi tarkistuskierros kahden sijaan. Sama sääntö kuin kuvauksilla (P58). |
+Ei avoimia ehdotuksia.
 
 ## Avoin
 
