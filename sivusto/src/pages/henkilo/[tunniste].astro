@@ -1,9 +1,9 @@
 ---
 import Lahde from "../../components/Lahde.astro";
 import Pohja from "../../layouts/Pohja.astro";
-import { henkilotunnisteet, kortti, meta, vaalipiirit } from "../../lib/aineisto";
-import type { Vaite } from "../../lib/tyypit";
-import { REPO, jakso, paiva, t } from "../../tekstit/fi";
+import { henkilotunnisteet, kortti, lakiaanestys, meta, vaalipiirit } from "../../lib/aineisto";
+import type { Kanta, Lakiaanestys, OmaAani, Vaite } from "../../lib/tyypit";
+import { KESKENERAINEN, REPO, jakso, paiva, t } from "../../tekstit/fi";
 
 export function getStaticPaths() {
   return henkilotunnisteet().map((tunniste) => ({ params: { tunniste } }));
@@ -53,6 +53,30 @@ const tunnisteet = [
   t.kokemus[y.kokemus],
   !y.istuva && y.ollut_kansanedustaja ? t.kortti.poistunut : null,
 ].filter((x): x is string => !!x);
+// Lopulliset äänestykset laeista, ryhmiteltynä mietinnön antaneen valiokunnan mukaan.
+const omatAanet = tiedot.lopulliset_aanestykset
+  .map((oma) => ({ oma, laki: lakiaanestys(oma.tunnus) }))
+  .filter((r): r is { oma: OmaAani; laki: Lakiaanestys } => !!r.laki);
+const kannat: Kanta[] = ["puolesta", "vastaan", "tyhjaa", "poissa"];
+const kantoja = (rivit: typeof omatAanet, kanta: Kanta) =>
+  rivit.filter((r) => r.oma.kanta === kanta).length;
+const valiokunnittain = [...new Set(omatAanet.map((r) => r.laki.valiokunta ?? t.lait.muuValiokunta))]
+  .sort((a, b) => a.localeCompare(b, "fi"))
+  .map((nimi) => ({
+    nimi,
+    rivit: omatAanet.filter((r) => (r.laki.valiokunta ?? t.lait.muuValiokunta) === nimi),
+  }));
+// Luonnoskuvaukset näkyvät vain keskeneräisellä sivustolla (P57).
+const kuvaus = (laki: Lakiaanestys) =>
+  laki.kuvaus && (laki.kuvaus_tila === "hyvaksytty" || KESKENERAINEN) ? laki.kuvaus : null;
+const poikkesi = (oma: OmaAani) =>
+  (oma.aani === "jaa" || oma.aani === "ei") &&
+  (oma.ryhman_enemmisto === "jaa" || oma.ryhman_enemmisto === "ei") &&
+  oma.aani !== oma.ryhman_enemmisto;
+const ryhmanKanta = (oma: OmaAani, laki: Lakiaanestys) =>
+  t.lait.kanta[
+    (oma.ryhman_enemmisto === "jaa") === (laki.jaa === "hyvaksyy") ? "puolesta" : "vastaan"
+  ].toLowerCase();
 const historia = `${REPO}/commits/main/data/henkilot/${tunniste}.yaml`;
 ---
 
@@ -249,6 +273,62 @@ const historia = `${REPO}/commits/main/data/henkilot/${tunniste}.yaml`;
     )}
   </section>
 
+  {y.ollut_kansanedustaja && (
+    <section aria-labelledby="lait">
+      <h2 id="lait">{t.lait.otsikko}</h2>
+      {omatAanet.length === 0 ? (
+        <p class="himmea">{t.lait.eiAania}</p>
+      ) : (
+        <>
+          <p class="pieni himmea">{t.lait.selite(omatAanet.length)}</p>
+          <div class="jakauma nelja" role="group" aria-label={t.lait.otsikko}>
+            {kannat.map((k) => (
+              <div><strong>{kantoja(omatAanet, k)}</strong><span>{t.lait.kanta[k]}</span></div>
+            ))}
+          </div>
+          {KESKENERAINEN && <p class="pieni himmea">{t.lait.tarkistamatonSelite}</p>}
+          {valiokunnittain.map((ryhma) => (
+            <details>
+              <summary>
+                {ryhma.nimi} ({ryhma.rivit.length})
+                <span class="yhteenveto">
+                  {kannat
+                    .filter((k) => kantoja(ryhma.rivit, k) > 0)
+                    .map((k) => `${t.lait.kanta[k].toLowerCase()} ${kantoja(ryhma.rivit, k)}`)
+                    .join(" · ")}
+                </span>
+              </summary>
+              <ul class="vaitteet lait">
+                {ryhma.rivit.map(({ oma, laki }) => (
+                  <li>
+                    <span class={`kanta ${oma.kanta}`}>{t.lait.kanta[oma.kanta]}</span>
+                    <span class="laki">
+                      <strong>
+                        {kuvaus(laki) ?? t.lait.lyhenne(laki.nimeke)}
+                        {kuvaus(laki) && laki.kuvaus_tila !== "hyvaksytty" && (
+                          <span class="luonnos">{t.lait.tarkistamaton}</span>
+                        )}
+                      </strong>
+                      <span class="lahde">
+                        {paiva(laki.pvm)} · {laki.asia}
+                        {kuvaus(laki) && `: ${t.lait.lyhenne(laki.nimeke)}`}
+                        {laki.osa && ` (${t.lait.osa(laki.osa)}${laki.osan_nimeke ? `: ${laki.osan_nimeke}` : ""})`}
+                        {poikkesi(oma) && oma.ryhma && (
+                          <> · <strong>{t.lait.eriKuinRyhma(oma.ryhma, ryhmanKanta(oma, laki))}</strong></>
+                        )}
+                        {" · "}<a href={laki.lahde} rel="noopener">{t.lait.aanestys}</a>
+                        {laki.asiakirja && <>{" · "}<a href={laki.asiakirja} rel="noopener">{t.lait.esitys}</a></>}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </>
+      )}
+    </section>
+  )}
   </div>
 
   <aside class="sivu-osa">

@@ -1,0 +1,928 @@
+# Lakien selkokuvaukset: yksi virke siitä, mitä laki muuttaa.
+# Säännöt ja hyväksymismenettely: docs/10-lakien-kuvaukset.md
+#
+# tila: luonnos     = kirjoitettu, ei vielä tarkistettu. Näkyy vain keskeneräisellä sivustolla
+#                     merkinnällä "tarkistamaton".
+# tila: hyvaksytty  = ylläpitäjä on verrannut kuvausta lähteeseen. Vaatii kentät hyvaksyja ja
+#                     hyvaksytty (päivämäärä).
+# lahde: asiakirja, josta kuvaus on kirjoitettu (hallituksen esityksen pääasiallinen sisältö).
+
+- asia: HE 9/2023 vp
+  kuvaus: "Lykkää uuden vammaispalvelulain ja siihen liittyvien lakien voimaantuloa 1.10.2023:sta 1.1.2025:een."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-20656/html
+
+- asia: HE 35/2023 vp
+  kuvaus: "Alentaa henkilö- ja pakettiautojen ajoneuvoveron perusveroa yhteensä 50 miljoonalla eurolla; alennus kohdistuu keski- ja suuripäästöisiin sekä vanhimpiin autoihin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27883/html
+
+- asia: HE 36/2023 vp
+  kuvaus: "Alentaa liikennepolttoaineiden hiilidioksidiveroa: bensiinin vero laskee keskimäärin 3,9 ja dieselin 3,8 senttiä litralta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27912/html
+
+- asia: HE 39/2023 vp
+  kuvaus: "Erottaa maapohjan kiinteistöveroprosentin yleisestä kiinteistöveroprosentista ja nostaa sen alarajan 0,93:sta 1,30 prosenttiin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27945/html
+
+- asia: HE 44/2023 vp
+  kuvaus: "Nostaa osakesäästötilille talletettavien varojen enimmäisrajan 50 000 eurosta 100 000 euroon."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27974/html
+
+- asia: HE 47/2023 vp
+  kuvaus: "Pienentää evankelis-luterilaisen ja ortodoksisen kirkon valtionrahoituksen indeksikorotuksia yhdellä prosenttiyksiköllä vuosina 2024–2027."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27860/html
+
+- asia: HE 49/2023 vp
+  kuvaus: "Nostaa kalastonhoitomaksun maksuvelvollisuuden yläikärajan 64 vuodesta 69 vuoteen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27868/html
+
+- asia: HE 53/2023 vp
+  kuvaus: "Alentaa uusiutuvien polttoaineiden jakeluvelvoitteen 13,5 prosenttiin vuodelle 2024 ja alentaa lisävelvoitetta vuosina 2024 ja 2025."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27944/html
+
+- asia: HE 54/2023 vp
+  kuvaus: "Jatkaa ikääntyneiden ympärivuorokautisen hoivan 0,7 työntekijän henkilöstömitoituksen siirtymäaikaa 1.1.2028 saakka; siihen asti mitoitus on vähintään 0,65."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27968/html
+
+- asia: HE 55/2023 vp
+  kuvaus: "Säilyttää kiireettömän perusterveydenhuollon hoitoon pääsyn enimmäisajan 14 vuorokaudessa; aikaa ei lyhennetä seitsemään vuorokauteen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27976/html
+
+- asia: HE 58/2023 vp
+  kuvaus: "Täsmentää toimeentulotuen asumismenojen hyväksymistä: hakija voidaan ohjata hakemaan edullisempaa asuntoa määräajassa, jonka jälkeen menot hyväksytään asumisnormin mukaan."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27992/html
+
+- asia: HE 60/2023 vp
+  kuvaus: "Laskee nuoren kuntoutusrahan ja ammatillisen kuntoutuksen ajalta maksettavan kuntoutusrahan vähimmäismäärää ja muuttaa kuntoutusrahan laskukaavaa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27998/html
+
+- asia: HE 64/2023 vp
+  kuvaus: "Alentaa varainsiirtoveron kiinteistöistä 4,0:sta 3,0 prosenttiin ja osakkeista 1,5 prosenttiin sekä poistaa ensiasunnon ostajan verovapauden."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-29736/html
+
+- asia: HE 73/2023 vp
+  kuvaus: "Muuttaa työttömyysturvaa: muutokset koskevat työssäoloehtoa, etuuden sovittelua, etuusoikeuden alkamisajankohtaa ja lapsikorotuksia."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-29841/html
+
+- asia: HE 74/2023 vp
+  kuvaus: "Muuttaa yleistä asumistukea: tulojen vaikutus kiristyy, tukiprosentti laskee, ansiotulovähennys poistuu ja omistusasuntojen asumistuki lakkautetaan."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-29738/html
+
+- asia: HE 75/2023 vp
+  kuvaus: "Jättää eräät kansaneläkeindeksiin ja elinkustannusindeksiin sidotut etuudet ilman indeksitarkistuksia vuosina 2024–2027."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-29750/html
+
+- asia: HE 100/2023 vp
+  kuvaus: "Uudistaa saamelaiskäräjälain; muutokset koskevat muun muassa saamelaiskäräjien vaaliluetteloon hyväksymistä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-48078/html
+
+- asia: KAA 6/2023 vp
+  kuvaus: "Kansalaisaloite, jossa ehdotetaan niin sanottujen eheytyshoitojen kieltämistä lailla."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/valtiopaivaasiat/KAA%206%2F2023%20vp
+
+- asia: HE 2/2024 vp
+  kuvaus: "Yhtenäistää hyvinvointialueiden ja valtion välisiä neuvotteluja ja valtakunnallisia tavoitteita koskevat säännökset ja siirtää ne hyvinvointialueesta annettuun lakiin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-3418/html
+
+- asia: HE 7/2024 vp
+  kuvaus: "Sallii ruokakaupoissa enintään 8,0-prosenttisten käymisteitse valmistettujen alkoholijuomien myynnin; aiempi raja oli 5,5 prosenttia."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-3321/html
+
+- asia: HE 8/2024 vp
+  kuvaus: "Lakkauttaa aikuiskoulutustuen, ammattitutkintostipendin ja vuorotteluvapaan."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-3317/html
+
+- asia: HE 12/2024 vp
+  kuvaus: "Lisää työehtosopimuslakiin ja työriitojen sovittelusta annettuun lakiin säännökset eräiden työtaistelutoimien edellytyksistä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-6704/html
+
+- asia: HE 13/2024 vp
+  kuvaus: "Porrastaa ansiopäivärahan niin, että se alenee työttömyyden pitkittyessä, ja muuttaa työssäoloehdon kertymistä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-6706/html
+
+- asia: HE 21/2024 vp
+  kuvaus: "Lyhentää aikaa, jolta kunnille ja hyvinvointialueille maksetaan laskennallista korvausta kansainvälistä suojelua saavien kotoutumispalveluista."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-13035/html
+
+- asia: HE 22/2024 vp
+  kuvaus: "Rajaa kuntien velvollisuutta järjestää seura- ja harrastuseläinten muita kuin kiireellisiä eläinlääkäripalveluja alueellisen tarpeen mukaan."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-14334/html
+
+- asia: HE 26/2024 vp
+  kuvaus: "Laajentaa perusteita evätä oleskelulupa, kun hakijan katsotaan kiertävän maahantulosäännöksiä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-15436/html
+
+- asia: HE 27/2024 vp
+  kuvaus: "Pidentää kansalaisuuden saamiseen vaadittavan asumisajan viidestä kahdeksaan vuoteen ja poistaa kansainvälistä suojelua saavien poikkeuksen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-15427/html
+
+- asia: HE 28/2024 vp
+  kuvaus: "Pienentää väliaikaisesti turvapaikanhakijoille ja tilapäistä suojelua saaville maksettavaa vastaanottorahaa ja käyttörahaa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-15455/html
+
+- asia: HE 29/2024 vp
+  kuvaus: "Tiukentaa kansainvälisen suojelun myöntämisen ja lakkauttamisen ehtoja EU:n määritelmädirektiivin sallimissa rajoissa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-15458/html
+
+- asia: HE 30/2024 vp
+  kuvaus: "Ottaa käyttöön rajamenettelyn, jossa osa turvapaikkahakemuksista voidaan tutkia hakijan ollessa rajalla tai sen läheisyydessä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-15442/html
+
+- asia: HE 51/2024 vp
+  kuvaus: "Edellyttää, että EU- ja ETA-maiden ulkopuolisilta korkeakouluopiskelijoilta perittävät lukuvuosimaksut kattavat koulutuksen kustannukset."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-21306/html
+
+- asia: HE 53/2024 vp
+  kuvaus: "Säätää väliaikaisen lain, jolla valtioneuvosto voi rajoittaa turvapaikkahakemusten vastaanottamista osalla rajaa välineellistetyn maahantulon torjumiseksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-22098/html
+
+- asia: HE 61/2024 vp
+  kuvaus: "Korottaa yleisen arvonlisäverokannan ja vakuutusmaksuveron 24 prosentista 25,5 prosenttiin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-24663/html
+
+- asia: HE 64/2024 vp
+  kuvaus: "Tiukentaa ehdonalaiseen vapauteen pääsemisen ehtoja."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-26258/html
+
+- asia: HE 68/2024 vp
+  kuvaus: "Lisää työntekijän oleskeluluvan ehdoksi erillisen palkkarajan, jonka taso määrätään asetuksella."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-26255/html
+
+- asia: HE 70/2024 vp
+  kuvaus: "Säätää, milloin asiakasmaksujen muutokset otetaan hyvinvointialueiden rahoituksessa huomioon etukäteen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-27919/html
+
+- asia: HE 78/2024 vp
+  kuvaus: "Lisää hyvinvointialueesta annettuun lakiin ennakollisen talouden ohjausmenettelyn tilanteisiin, joissa alueen talous on vaarantumassa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-31005/html
+
+- asia: HE 85/2024 vp
+  kuvaus: "Laajentaa mahdollisuuksia sopia työehdoista paikallisesti, myös yrityksissä, jotka eivät kuulu työnantajaliittoon."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-32744/html
+
+- asia: HE 100/2024 vp
+  kuvaus: "Kumoaa leipomotyölain; leipomoalan yötyökorvauksista sovitaan jatkossa työehtosopimuksilla kuten muilla aloilla."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-34743/html
+
+- asia: HE 101/2024 vp
+  kuvaus: "Keventää rakentamislain ilmastoselvitystä ja materiaaliselostetta koskevia velvoitteita ja sujuvoittaa lupamenettelyä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-34751/html
+
+- asia: HE 103/2024 vp
+  kuvaus: "Rajaa kunnan jätehuoltovastuun pääosin kotitalouksien jätteisiin; asumispalvelujen ja sote-toimipaikkojen jätehuolto siirtyy jätteen haltijalle."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-34745/html
+
+- asia: HE 105/2024 vp
+  kuvaus: "Poistaa varhaiskasvatuksen järjestäjiltä velvollisuuden laatia toimipaikkakohtaiset yhdenvertaisuussuunnitelmat."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35460/html
+
+- asia: HE 107/2024 vp
+  kuvaus: "Korottaa ajoneuvoveroa noin 34 miljoonalla eurolla; korotus kohdistuu pääosin täyssähköautoihin ja ladattaviin hybrideihin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35425/html
+
+- asia: HE 110/2024 vp
+  kuvaus: "Korottaa kunnan peruspalvelujen valtionosuusprosenttia 3,1 prosenttiyksiköllä 25,02 prosenttiin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35484/html
+
+- asia: HE 111/2024 vp
+  kuvaus: "Poistaa velvollisuuden laatia paikallinen varhaiskasvatussuunnitelma ja raportoida varhaiskasvatuksen henkilöstön täydennyskoulutuksesta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35422/html
+
+- asia: HE 112/2024 vp
+  kuvaus: "Vähentää ammatillisen koulutuksen rahoitusta 100 miljoonalla eurolla; vähennys kohdistuu jo tutkinnon suorittaneiden aikuisten koulutukseen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35464/html
+
+- asia: HE 113/2024 vp
+  kuvaus: "Määrittelee evankelis-luterilaisen ja ortodoksisen kirkon valtionrahoituksen lähtötasot uudelleen vuodesta 2025 alkaen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35434/html
+
+- asia: HE 119/2024 vp
+  kuvaus: "Säätää fossiilisten polttoaineiden jakelun päästökaupasta; laki panee täytäntöön EU:n päästökauppadirektiivin tieliikenteen ja rakennusten erillislämmityksen osalta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35443/html
+
+- asia: HE 120/2024 vp
+  kuvaus: "Rajaa kunnille maksettavan palkkatuen alentuneesti työkykyisten ja 60 vuotta täyttäneiden pitkäaikaistyöttömien palkkaamiseen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35446/html
+
+- asia: HE 122/2024 vp
+  kuvaus: "Tarkentaa vammaispalvelulain soveltamisalaa: palveluja järjestetään vain, jos muun lainsäädännön mukaiset palvelut eivät ole riittäviä ja sopivia."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35449/html
+
+- asia: HE 123/2024 vp
+  kuvaus: "Muuttaa sairausvakuutuksen rahoitusosuuksia valtion, vakuutettujen ja työnantajien kesken ja muuttaa sairauspäivärahaa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35427/html
+
+- asia: HE 124/2024 vp
+  kuvaus: "Tarkentaa nuoren ammatillisen kuntoutuksen myöntämisedellytyksiä ja kohdentaa sen opiskelun ja työelämän ulkopuolella oleville nuorille."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35454/html
+
+- asia: HE 125/2024 vp
+  kuvaus: "Nostaa kansaneläkkeen, takuueläkkeen, sairauspäivärahan ja Kelan kuntoutusrahaetuuksien alaikärajan 16 vuodesta 18 vuoteen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35429/html
+
+- asia: HE 126/2024 vp
+  kuvaus: "Palauttaa varallisuusharkinnan yleiseen asumistukeen ja kiristää omaisuuden ja tulojen vaikutusta eläkkeensaajan asumistuessa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35597/html
+
+- asia: HE 127/2024 vp
+  kuvaus: "Asettaa ikääntyneiden ympärivuorokautisen hoivan henkilöstömitoitukseksi vähintään 0,6 työntekijää asiakasta kohti."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35467/html
+
+- asia: HE 128/2024 vp
+  kuvaus: "Muuttaa kansaneläkelakia EU-tuomioistuimen oikeuskäytännön mukaiseksi: kansaneläkettä pidetään EU:n sosiaaliturva-asetuksen vähimmäisetuutena."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35469/html
+
+- asia: HE 132/2024 vp
+  kuvaus: "Muuttaa sosiaalihuollon ammattihenkilöiden kelpoisuutta ja työnjakoa koskevia säännöksiä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35445/html
+
+- asia: HE 134/2024 vp
+  kuvaus: "Pidentää 23 vuotta täyttäneiden kiireettömän perusterveydenhuollon hoitoon pääsyn enimmäisajan 14 vuorokaudesta kolmeen kuukauteen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35471/html
+
+- asia: HE 135/2024 vp
+  kuvaus: "Poistaa työllistymistä edistävien palvelujen ajalta maksettavat työttömyysetuuden korotusosat ja korotetun liikkuvuusavustuksen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35421/html
+
+- asia: HE 136/2024 vp
+  kuvaus: "Lakkauttaa Asumisen rahoitus- ja kehittämiskeskuksen (Ara) ja siirtää sen tehtävät ympäristöministeriöön."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-35457/html
+
+- asia: HE 141/2024 vp
+  kuvaus: "Nostaa 10 prosentin alennetun arvonlisäverokannan 14 prosenttiin muun muassa henkilöliikenteessä, majoituksessa ja lääkkeissä; ei koske lehtiä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-36880/html
+
+- asia: HE 143/2024 vp
+  kuvaus: "Lisää mahdollisuuksia ottaa ulkomaalainen säilöön yleisen järjestyksen ja turvallisuuden vaarantamisen vuoksi ja tehostaa maasta poistamista."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-39484/html
+
+- asia: HE 145/2024 vp
+  kuvaus: "Lakkauttaa valtion rahoitusosuuden merimiespalveluista ja korottaa merimiespalvelumaksua kolmeksi vuodeksi puolitoistakertaiseksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-39485/html
+
+- asia: HE 146/2024 vp
+  kuvaus: "Velvoittaa työriitojen sovittelijan ottamaan huomioon kansantalouden kokonaisedun ja palkanmuodostuksen toimivuuden."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-39477/html
+
+- asia: HE 149/2024 vp
+  kuvaus: "Muuttaa sairaaloiden päivystystä ja leikkaustoimintaa koskevia säännöksiä; kullakin hyvinvointialueella voi olla yksi laajan ympärivuorokautisen päivystyksen sairaala."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-39492/html
+
+- asia: HE 151/2024 vp
+  kuvaus: "Poistaa kunnilta velvollisuuden laatia ilmastosuunnitelma ja rajaa kuntien viranomaiset ilmastolain ulkopuolelle."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-39483/html
+
+- asia: HE 160/2024 vp
+  kuvaus: "Siirtää opiskelijat yleisestä asumistuesta opintotuen asumislisään, joka on enintään 80 prosenttia enimmäisasumismenoista."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-42130/html
+
+- asia: HE 161/2024 vp
+  kuvaus: "Käynnistää kahdeksanvuotisen kokeilun ammatillisen koulutuksen toiminnanohjauksesta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-42104/html
+
+- asia: HE 164/2024 vp
+  kuvaus: "Lisää maataloustukien ehdoksi EU:n edellyttämän sosiaalisen ehdollisuuden eli tiettyjen työehtoja ja työturvallisuutta koskevien vaatimusten noudattamisen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-42105/html
+
+- asia: HE 168/2024 vp
+  kuvaus: "Rajaa taloudellisesti tuetun ammatillisen osaamisen kehittämisen koskemaan vain koulutuskorvaukseen oikeutettuja työnantajia."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-42101/html
+
+- asia: HE 171/2024 vp
+  kuvaus: "Poistaa ajokorttitarkastukset hyvinvointialueiden järjestämisvastuulta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-42111/html
+
+- asia: HE 174/2024 vp
+  kuvaus: "Lisää sairausvakuutuksen korvauksiin oikeuden korvaukseen yksityisellä sektorilla annetuista hedelmöityshoidoista, kun hoidon syy on sairaus."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-42125/html
+
+- asia: HE 175/2024 vp
+  kuvaus: "Lisää lupamenettelyihin säännökset vesien tilan ympäristötavoitteiden huomioon ottamisesta EU:n vesipuitedirektiivin mukaisesti."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-42147/html
+
+- asia: HE 177/2024 vp
+  kuvaus: "Rajaa koulumatkatuen maksuttomaan koulutukseen oikeutettuihin opiskelijoihin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-44798/html
+
+- asia: HE 179/2024 vp
+  kuvaus: "Sitoo työperusteisen oleskeluluvan työhön: työttömäksi jääneen on löydettävä uusi työ laissa säädetyssä määräajassa tai lupa voidaan peruuttaa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-44801/html
+
+- asia: HE 188/2024 vp
+  kuvaus: "Perustaa ympäristöministeriön yhteyteen Valtion tukeman asuntorakentamisen keskuksen hoitamaan lakkautetun Aran tehtäviä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-52249/html
+
+- asia: HE 192/2024 vp
+  kuvaus: "Muuttaa kotoutumislakia; muun muassa lopettaa perustoimeentulotuen korvaamisen Kelalle kotoutumislain nojalla."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-54265/html
+
+- asia: HE 195/2024 vp
+  kuvaus: "Kohdentaa yksityisen sairaanhoidon Kela-korvauksia palveluihin, joiden saatavuus julkisessa terveydenhuollossa on heikompaa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-54268/html
+
+- asia: HE 198/2024 vp
+  kuvaus: "Nostaa yhteistoimintalain soveltamisrajan 20 työntekijästä 50 työntekijään; 20–49 työntekijän yrityksille jää kevennettyjä velvoitteita."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-57857/html
+
+- asia: HE 203/2024 vp
+  kuvaus: "Kumoaa Ystävyyden puiston henkilöstöä sekä opastus- ja tutkimuskeskusta koskevan säännöksen, mikä mahdollistaa Kuhmon luontokeskus Petolan toiminnan päättämisen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-59997/html
+
+- asia: HE 7/2025 vp
+  kuvaus: "Säätää uuden lain asuntosäästöjärjestelmästä ja lain asuntolainan valtiontakauksesta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-5002/html
+
+- asia: HE 10/2025 vp
+  kuvaus: "Poistaa turvapaikkapuhuttelun pöytäkirjan pakollisen tarkastamisen ja rajoittaa suojelua saavien matkustusasiakirjojen käyttöä matkoilla kotimaahan."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-8348/html
+
+- asia: HE 11/2025 vp
+  kuvaus: "Asettaa puolison oleskeluluvalle 21 vuoden ikärajan ja laajentaa toimeentuloedellytystä perheenyhdistämisessä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-8351/html
+
+- asia: HE 13/2025 vp
+  kuvaus: "Uudistaa valtion aluehallinnon: perustaa Lupa- ja valvontaviraston ja elinvoimakeskukset."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-9974/html
+
+- asia: HE 14/2025 vp
+  kuvaus: "Velvoittaa työntekijäjärjestöt huolehtimaan työtaistelun aikana eräistä välttämättömistä toiminnoista rajauksella tai suojelutyöllä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-9975/html
+
+- asia: HE 16/2025 vp
+  kuvaus: "Säätää uuden rahapelilain: osa rahapeleistä avataan toimiluvalla kilpailulle ja osa säilyy yksinoikeudella."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-11692/html
+
+- asia: HE 18/2025 vp
+  kuvaus: "Jatkaa välineellistetyn maahantulon torjumiseksi säädetyn väliaikaisen lain voimassaoloa 31.12.2026 asti."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-13465/html
+
+- asia: HE 19/2025 vp
+  kuvaus: "Tiukentaa kansalaisuuden saamisen edellytyksiä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-13464/html
+
+- asia: HE 21/2025 vp
+  kuvaus: "Muuttaa metsästyslakia suurpetojen, erityisesti suden, kannanhoidollisen metsästyksen mahdollistamiseksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-14858/html
+
+- asia: HE 29/2025 vp
+  kuvaus: "Selkeyttää, milloin siviilitiedustelussa saatu tieto rikoksesta voidaan luovuttaa rikostorjuntaan."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-17562/html
+
+- asia: HE 36/2025 vp
+  kuvaus: "Kohdentaa väliaikaisesti yksityisen sairaanhoidon Kela-korvauksia 65 vuotta täyttäneiden yleislääkäripalveluihin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-17558/html
+
+- asia: HE 38/2025 vp
+  kuvaus: "Muuttaa hyvinvointialueiden rahoituksen määräytymistekijöitä ja toteuttaa siirtymätasauksia koskevia kertaluonteisia säästöjä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-19901/html
+
+- asia: HE 44/2025 vp
+  kuvaus: "Rajaa metsävähennyksen enintään 75 prosenttiin metsätalouden pääomatulosta ja muuttaa sen huomioon ottamista metsän luovutusvoitossa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-21480/html
+
+- asia: HE 50/2025 vp
+  kuvaus: "Muuttaa ilman oleskeluoikeutta maassa olevien terveyspalveluja koskevia säännöksiä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-23695/html
+
+- asia: HE 55/2025 vp
+  kuvaus: "Korvaa yksityisten päiväkotien lupamenettelyn rekisteröintimenettelyllä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-25448/html
+
+- asia: HE 56/2025 vp
+  kuvaus: "Antaa eduskunnan suostumuksen siihen, että Suomi irtisanoo jalkaväkimiinat kieltävän Ottawan sopimuksen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-26791/html
+
+- asia: HE 62/2025 vp
+  kuvaus: "Pidentää pysyvään oleskelulupaan vaadittavan oleskeluajan neljästä kuuteen vuoteen ja lisää ehdoiksi kielitaidon ja kahden vuoden työhistorian."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-28456/html
+
+- asia: HE 76/2025 vp
+  kuvaus: "Lakkauttaa Digi- ja väestötietoviraston yleisen kansalaisneuvonnan nykyisessä muodossaan."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-32763/html
+
+- asia: HE 90/2025 vp
+  kuvaus: "Jatkaa turvapaikanhakijoiden vastaanottorahan ja käyttörahan väliaikaista pienennystä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-36908/html
+
+- asia: HE 92/2025 vp
+  kuvaus: "Muuttaa vammaispalvelulain soveltamisalaa koskevaa 2 §:ää."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-36915/html
+
+- asia: HE 98/2025 vp
+  kuvaus: "Säätää vuoden 2026 tuloveroasteikon: työn verotus kevenee ja ansiotulojen korkeimmat marginaaliveroasteet alenevat."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37514/html
+
+- asia: HE 101/2025 vp
+  kuvaus: "Muuttaa evankelis-luterilaisen ja ortodoksisen kirkon valtionrahoituksen määrää."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37516/html
+
+- asia: HE 104/2025 vp
+  kuvaus: "Lisää metsätalouden kannustejärjestelmään kokeilun tulosperusteisista tuista ja ympäristöllisistä tarjouskilpailuista."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37521/html
+
+- asia: HE 106/2025 vp
+  kuvaus: "Säätää henkilöautojen romutuspalkkiosta vuosille 2026 ja 2027."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37629/html
+
+- asia: HE 108/2025 vp
+  kuvaus: "Keventää työnhakijan palveluprosessia ja pidentää alkuhaastattelun järjestämisen määräaikaa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37530/html
+
+- asia: HE 109/2025 vp
+  kuvaus: "Rajaa aktivointisuunnitelmat työttömyyden vuoksi toimeentulotukea pääasiallisena tulonaan saaviin ja keventää kuntouttavan työtoiminnan hallintoa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37528/html
+
+- asia: HE 111/2025 vp
+  kuvaus: "Leikkaa reseptilääkkeiden lääketaksaa ja uudistaa apteekkitaloutta; tavoitteena on 30 miljoonan euron vuosittainen säästö."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37631/html
+
+- asia: HE 112/2025 vp
+  kuvaus: "Säätää yleistukilain: työttömyyden perusteella maksetaan yleistukea, joka korvaa peruspäivärahan ja työmarkkinatuen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37959/html
+
+- asia: HE 113/2025 vp
+  kuvaus: "Säätää teknologisten ratkaisujen käytöstä sosiaalipalveluissa, muun muassa iäkkäiden palveluissa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37540/html
+
+- asia: HE 116/2025 vp
+  kuvaus: "Uudistaa toimeentulotuen; tavoitteena on vähentää pitkäaikaista toimeentulotuen käyttöä ja korostaa tuen viimesijaisuutta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37634/html
+
+- asia: HE 117/2025 vp
+  kuvaus: "Muuttaa sosiaali- ja terveydenhuollon asiakasmaksulain 3 §:ää."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37636/html
+
+- asia: HE 118/2025 vp
+  kuvaus: "Poistaa laista neuvolan sekä koulu- ja opiskeluterveydenhuollon terveystarkastusten tarkat ajankohdat; niistä säädetään jatkossa asetuksella."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37549/html
+
+- asia: HE 124/2025 vp
+  kuvaus: "Tekee sähköisestä tiedoksiannosta viranomaisten ensisijaisen tavan toimittaa päätökset ja asiakirjat."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-39231/html
+
+- asia: HE 129/2025 vp
+  kuvaus: "Muuttaa yksityisten palveluntuottajien alihankintaa koskevaa sääntelyä sote-palveluissa ja täsmentää hyvinvointialueiden seurantavelvollisuutta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-39242/html
+
+- asia: HE 131/2025 vp
+  kuvaus: "Sallii alkoholijuomien verkkokaupan ja kotiinkuljetuksen Alkolle ja vähittäismyyntiluvan haltijoille sekä säätää rajat ylittävästä etämyynnistä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-39243/html
+
+- asia: HE 132/2025 vp
+  kuvaus: "Alentaa liikennepolttoaineiden hiilidioksidiveroa kahdessa vaiheessa: bensiinin vero laskee keskimäärin 2,7 ja dieselin 2,4 senttiä litralta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-41800/html
+
+- asia: HE 135/2025 vp
+  kuvaus: "Lakkauttaa valtion asuntorahaston ja säätää valtion tukeman asuntotuotannon takausmaksuista."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-41803/html
+
+- asia: HE 143/2025 vp
+  kuvaus: "Sallii ammatillisen koulutuksen järjestäjien myydä tutkintoon johtavaa tilauskoulutusta myös EU- ja ETA-maiden kansalaisille."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-60592/html
+
+- asia: HE 147/2025 vp
+  kuvaus: "Lakkauttaa työnantajille maksettavan koulutuskorvauksen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-44310/html
+
+- asia: HE 149/2025 vp
+  kuvaus: "Uudistaa lastensuojelulakia ja perustaa Valtion lastensuojelulaitoksen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-44315/html
+
+- asia: HE 156/2025 vp
+  kuvaus: "Siirtää konesalien sähkön alemmasta sähköveroluokasta yleiseen veroluokkaan; vero nousee 2,19 senttiä kilowattitunnilta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-49054/html
+
+- asia: HE 157/2025 vp
+  kuvaus: "Laajentaa verotuspäätösten ja muiden verotuksen asiakirjojen sähköistä tiedoksiantoa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-49053/html
+
+- asia: HE 158/2025 vp
+  kuvaus: "Helpottaa henkilöön perustuvaa irtisanomista: irtisanomiseen riittää asiallinen syy aiemman asiallisen ja painavan syyn sijasta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-49060/html
+
+- asia: HE 167/2025 vp
+  kuvaus: "Säätää lain julkisen talouden hoitamisesta ja lain talouspolitiikan arviointineuvostosta EU:n uusien finanssipoliittisten sääntöjen mukaisesti."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-53761/html
+
+- asia: HE 169/2025 vp
+  kuvaus: "Säätää uuden arkistointilain, joka korvaa arkistolain ja edistää digitaalista arkistointia julkishallinnossa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-53762/html
+
+- asia: HE 173/2025 vp
+  kuvaus: "Poistaa metsästyslaista suden ympärivuotisen rauhoituksen; rauhoitusajasta säädetään jatkossa asetuksella."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-55938/html
+
+- asia: HE 182/2025 vp
+  kuvaus: "Muuttaa poliisilakia ja siihen liittyviä turvallisuusviranomaisten henkilötietojen käsittelyä koskevia lakeja."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-59930/html
+
+- asia: HE 191/2025 vp
+  kuvaus: "Säätää, että korkeakouluopiskelijan aiemmat saman ja alemman tason opiskeluoikeudet päättyvät, kun hän ottaa vastaan uuden opiskelupaikan."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-61636/html
+
+- asia: HE 197/2025 vp
+  kuvaus: "Erottaa ensihoitaja-, kätilö- ja terveydenhoitajakoulutuksen omiksi koulutuksikseen, jotka suoritetaan sairaanhoitajakoulutuksen lisäksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-108/html
+
+- asia: HE 199/2025 vp
+  kuvaus: "Sallii enintään vuoden määräaikaisen työsopimuksen ilman perusteltua syytä, kun kyse on ensimmäisestä työsopimuksesta saman työnantajan kanssa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-347/html
+
+- asia: HE 201/2025 vp
+  kuvaus: "Sallii siirrettävien kalastuskiintiöiden käyttöoikeuksien käyttämisen lainojen vakuutena."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-802/html
+
+- asia: KAA 3/2025 vp
+  kuvaus: "Kansalaisaloite, jossa ehdotetaan kissojen vapaana pitämisen kieltämistä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/valtiopaivaasiat/KAA%203%2F2025%20vp
+
+- asia: KAA 4/2025 vp
+  kuvaus: "Kansalaisaloite puolustushankintojen sääntelystä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/valtiopaivaasiat/KAA%204%2F2025%20vp
+
+- asia: HE 2/2026 vp
+  kuvaus: "Muuttaa julkisista hankinnoista ja käyttöoikeussopimuksista annettua lakia."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-1949/html
+
+- asia: HE 3/2026 vp
+  kuvaus: "Lisää kemikaaliturvallisuuslakiin maanpuolustukselle tärkeitä tuotantolaitoksia koskevat säännökset."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-1940/html
+
+- asia: HE 23/2026 vp
+  kuvaus: "Lakkauttaa alueelliset liikuntaneuvostot."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-12660/html
+
+- asia: HE 24/2026 vp
+  kuvaus: "Säätää uuden ydinenergialain, joka korvaa nykyisen ydinenergialain."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-12657/html
+
+- asia: HE 25/2026 vp
+  kuvaus: "Uudistaa Rikosseuraamuslaitoksen organisaation ja rikosseuraamusalan koulutuksen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-14575/html
+
+- asia: HE 28/2026 vp
+  kuvaus: "Ajantasaistaa Tullin tiedoksiantomenettelyn sähköiseen asiointiin sopivaksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-14578/html
+
+- asia: HE 32/2026 vp
+  kuvaus: "Kumoaa vuodelle 2035 säädetyn sikojen kirurgisen kastraation kiellon ja täsmentää kunnille maksettavaa korvausta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-14582/html
+
+- asia: HE 38/2026 vp
+  kuvaus: "Supistaa kestävyysraportointiin velvollisten yritysten joukkoa ja keventää raportointivaatimuksia EU:n muutosdirektiivin mukaisesti."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-16190/html
+
+- asia: HE 49/2026 vp
+  kuvaus: "Laajentaa Kelan tiedonsaantia ja tietojenvaihtoa etuuksien virheellisten maksujen ja väärinkäytösten vähentämiseksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-18559/html
+
+- asia: HE 50/2026 vp
+  kuvaus: "Muuttaa perustuslakia niin, että kotirauhan ja luottamuksellisen viestin suojaa voidaan rajoittaa vakavan rikollisuuden torjumiseksi ja kansallisen turvallisuuden suojaamiseksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20562/html
+
+- asia: HE 51/2026 vp
+  kuvaus: "Muuttaa maasta poistamista koskevaa sääntelyä laittomasti maassa oleskelevien poistamisen tehostamiseksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20578/html
+
+- asia: HE 54/2026 vp
+  kuvaus: "Tiukentaa kansalaisuuden saamisen edellytyksiä; kansalaisuus edellyttää osoitusta kotoutumisesta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20564/html
+
+- asia: HE 56/2026 vp
+  kuvaus: "Muuttaa hyvinvointialueiden rahoitusmallia ja toteuttaa kustannusten kasvun hillintään liittyviä säästöjä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20571/html
+
+- asia: HE 57/2026 vp
+  kuvaus: "Täsmentää, milloin ulkomainen rahasto katsotaan Suomessa yleisesti verovelvolliseksi tosiasiallisen johtopaikan perusteella."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20591/html
+
+- asia: HE 58/2026 vp
+  kuvaus: "Sallii viranomaisten Suomi.fi-viestien näyttämisen myös yksityisen toimijan digitaalisessa palvelussa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20584/html
+
+- asia: HE 66/2026 vp
+  kuvaus: "Uudistaa ambulanssi- ja ensihoitokuljetusten järjestämis- ja rahoitusvastuun."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20595/html
+
+- asia: HE 69/2026 vp
+  kuvaus: "Asettaa kotihoidon tuen ehdoksi pääsääntöisesti kolmen vuoden asumisen Suomessa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20573/html
+
+- asia: HE 70/2026 vp
+  kuvaus: "Säätää uuden alueidenkäyttölain kaavoituksesta ja muusta alueidenkäytöstä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20583/html
+
+- asia: HE 72/2026 vp
+  kuvaus: "Poistaa ydinenergialaista kansallisen ydinräjähteiden kiellon; kielto perustuu jatkossa rikoslakiin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-22392/html
+
+- asia: HE 74/2026 vp
+  kuvaus: "Muuttaa kotoutumisen edistämisestä annettua lakia ja siihen liittyviä lakeja."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-22400/html
+
+- asia: HE 79/2026 vp
+  kuvaus: "Säätää, että opiskelijan oleskelulupa voidaan peruuttaa tai jättää uusimatta, jos opiskelija on turvautunut toimeentulotukeen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-24303/html
+
+- asia: HE 80/2026 vp
+  kuvaus: "Panee täytäntöön EU:n yhdistelmälupadirektiivin ja pidentää sallittua työttömyysaikaa, jos työntekijän epäillään joutuneen hyväksikäytön kohteeksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-24314/html
+
+- asia: HE 83/2026 vp
+  kuvaus: "Lisää rakentamislakiin päästöttömän rakennuksen määritelmän ja muuttaa energiatehokkuusvaatimukset EU-direktiivin mukaisiksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-24308/html
+
+- asia: HE 84/2026 vp
+  kuvaus: "Mahdollistaa kalatalousvelvoitteen tai kalatalousmaksun määräämisen vesivoimalaitoksille, joiden luvassa sitä ei ole."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-26118/html
+
+- asia: HE 108/2026 vp
+  kuvaus: "Lisää valkoposkihanhen ja merimetson riistalajeihin rauhoitettuina ja säätää tilanteista, joissa rauhoituksesta voidaan poiketa vahinkojen estämiseksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-33594/html
+
+- asia: HE 109/2026 vp
+  kuvaus: "Säätää, että alle kolme vuotta Suomessa asuneelle työttömälle yleistuki maksetaan kotoutumistukena."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-33576/html
+
+- asia: HE 114/2026 vp
+  kuvaus: "Maksaa maatalouden harjoittajille ja vesiviljelijöille energiaveron lisäpalautusta noin 10 miljoonaa euroa vuodessa kahtena vuonna."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-35410/html
+
+- asia: HE 118/2026 vp
+  kuvaus: "Poistaa työntekijän yksipuolisen oikeuden päättää vuosiloman säästövapaan ajankohdasta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-36533/html
+
+- asia: HE 124/2026 vp
+  kuvaus: "Jättää ennen 16.1.2026 myönnetyn osittaisen varhennetun vanhuuseläkkeen huomiotta yleistuen tarveharkinnassa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-38027/html
+
+- asia: HE 129/2026 vp
+  kuvaus: "Panee täytäntöön EU:n palkka-avoimuusdirektiivin vähimmäisvaatimusten mukaisesti."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-38326/html
+
+- asia: HE 132/2026 vp
+  kuvaus: "Lakkauttaa työneuvoston ja yhteistoiminta-asiamiehen toimiston ja siirtää niiden tehtävät muille viranomaisille."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-38884/html
+
+- asia: HE 148/2026 vp
+  kuvaus: "Jatkaa välineellistetyn maahantulon torjumiseksi säädetyn väliaikaisen lain voimassaoloa 31.12.2028 asti."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-40699/html
+
+- asia: HE 151/2026 vp
+  kuvaus: "Alentaa yhteisöveron 20 prosentista 18 prosenttiin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-40704/html
+
+- asia: HE 156/2026 vp
+  kuvaus: "Sallii asumisoikeustalon vapauttamisen rajoituksista vajaakäytön tai rahoittamattoman perusparannustarpeen vuoksi ja luopuu järjestysnumeroista asukasvalinnassa."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-40712/html
+
+- asia: HE 161/2026 vp
+  kuvaus: "Soveltaa toisen asteen opiskelijoiden ja opiskelijoiden perheenjäsenten oleskelulupiin ulkomaalaislain yleisiä hylkäämisperusteita."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-42648/html
+
+- asia: HE 173/2026 vp
+  kuvaus: "Alentaa ajoneuvoveron perusveroa yhteensä 10 miljoonalla eurolla; alennus kohdistuu vähintään kymmenen vuotta vanhoihin polttomoottoriautoihin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-45810/html
+
+- asia: HE 178/2026 vp
+  kuvaus: "Ottaa joutoalueiden metsitystuen uudelleen käyttöön."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-45815/html
+
+- asia: HE 180/2026 vp
+  kuvaus: "Kumoaa kuntouttavasta työtoiminnasta annetun lain ja muuttaa sosiaalihuoltolakia sen johdosta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-45823/html
+
+- asia: HE 182/2026 vp
+  kuvaus: "Säätää uuden lastensuojelulain, joka korvaa nykyisen."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-45826/html
+
+- asia: HE 184/2026 vp
+  kuvaus: "Muuttaa hyvinvointialueen järjestämisvastuuta, johtamista ja sote-palvelujen hankintaa koskevaa sääntelyä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-45833/html
+
+- asia: HE 185/2026 vp
+  kuvaus: "Säätää uusista terveydenhuollon asiakasmaksuista: erityistutkimusmaksusta sekä leikkaus- ja toimenpidemaksusta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-45834/html
+
+- asia: HE 186/2026 vp
+  kuvaus: "Laajentaa 65 vuotta täyttäneiden yksityisen hoidon Kela-korvauskokeilua muun muassa fysioterapiaan."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-45829/html
+
+- asia: HE 210/2026 vp
+  kuvaus: "Poistaa sijoituspalveluyrityksiltä velvollisuuden ylläpitää sisäpiirirekisteriä."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-50505/html
+
+- asia: HE 225/2026 vp
+  kuvaus: "Sallii raaputusarpojen ostamisen lahjaksi: voiton voi lunastaa muu täysi-ikäinen kuin arvan ostaja."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-53364/html
+
+- asia: HE 229/2026 vp
+  kuvaus: "Muuttaa valtion tutkimus- ja kehittämisrahoituksen korotusten tarkistuksen kahden vuoden välein tehtävästä vuosittaiseksi."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-53365/html
+
+- asia: HE 230/2026 vp
+  kuvaus: "Perustaa julkisten hankintojen tietovarannon ja säätää sen tietojen julkaisemisesta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-53376/html
+
+- asia: HE 231/2026 vp
+  kuvaus: "Kasvattaa valtion eläkerahastosta talousarvioon siirrettävää määrää: 67,5 prosenttia eläkemenosta vuonna 2027."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-53375/html
+
+- asia: HE 236/2026 vp
+  kuvaus: "Säätää EU:n metsäkatoasetuksen valvonnasta ja seuraamuksista."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-53373/html
+
+- asia: HE 262/2026 vp
+  kuvaus: "Korottaa päiväsakon vähimmäismäärän kuudesta eurosta kymmeneen euroon ja siirtää siitä säätämisen lakiin."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-58967/html
+
+- asia: HE 266/2026 vp
+  kuvaus: "Säätää linja-autoliikenteen ammattikäytössä käytetyn dieselpolttoaineen veronpalautuksesta."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-58975/html
+
+- asia: HE 280/2026 vp
+  kuvaus: "Kieltää kaupallisen kalastuksen yleiskalastusoikeuksien nojalla ja sallii saaliin ensimyynnin vain kaupallisille kalastajille."
+  tila: luonnos
+  lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-60500/html

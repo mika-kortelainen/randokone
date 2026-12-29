@@ -199,6 +199,28 @@ export const t = {
     virheSelite: "Ilmoitus on julkinen ja vaatii lähteen.",
   },
 
+  lait: {
+    otsikko: "Miten äänesti laeista",
+    selite: (n: number) =>
+      `Lopulliset äänestykset, joissa laki hyväksyttiin tai hylättiin: ${n} kuluvalla vaalikaudella. Puolesta tarkoittaa, että edustaja äänesti lain hyväksymisen puolesta.`,
+    eiAania: "Ei ääniä lopullisissa äänestyksissä kuluvalla vaalikaudella.",
+    kanta: { puolesta: "Puolesta", vastaan: "Vastaan", tyhjaa: "Tyhjää", poissa: "Poissa" } as Record<
+      string,
+      string
+    >,
+    muuValiokunta: "Muu valmistelu",
+    tarkistamaton: "tarkistamaton",
+    tarkistamatonSelite:
+      "Kuvaus on luonnos, jota ylläpitäjä ei ole vielä verrannut lähteeseen. Virallinen nimi on kuvauksen alla.",
+    osa: (osa: string) => `lakiehdotus ${osa}`,
+    eriKuinRyhma: (ryhma: string, kanta: string) => `ryhmän ${ryhma} enemmistö: ${kanta}`,
+    ryhmatHajosivat: "ryhmät eivät olleet yhtenäisiä",
+    aanestys: "äänestys",
+    esitys: "esitys",
+    lyhenne: (nimeke: string) =>
+      nimeke.replace(/^Hallituksen esitys( eduskunnalle)?\s*/i, "").replace(/^./, (c) => c.toUpperCase()),
+  },
+
   tietoa: {
     otsikko: "Tietoa ja lähteet",
   },

@@ -104,9 +104,30 @@ Tasot järjestyksessä: `perusaste`, `toinen-aste`, `erikoisammattikoulutusaste`
 | `vaitteet` | kaikki henkilön väitteet lähteineen sellaisinaan henkilötiedostosta |
 | `puolueen_vaihdot` | `{vuodesta, listalta, vuoteen, listalle}` |
 | `ryhmalinjan_poikkeamat` | jokainen poikkeama: tunnus, päivä, asia, otsikot, oma ääni, ryhmä, ryhmän enemmistö ja lähdeosoite. Uusin ensin. |
+| `lopulliset_aanestykset` | edustajan äänet lopullisissa äänestyksissä laeista: `{tunnus, aani, kanta, ryhma, ryhman_enemmisto}`. `kanta` on `puolesta`, `vastaan`, `tyhjaa` tai `poissa`. Uusin ensin. |
 | `ulkoiset_tunnisteet` | esimerkiksi eduskunnan henkilönumero |
 
 Kortti näyttää lähteen jokaisen tiedon vieressä suoraan `vaitteet`-listan `lahde`-kentästä.
+
+## aanestykset.json
+
+Lopulliset äänestykset laeista kuluvalla vaalikaudella (P55), uusin ensin. Valintasääntö on tiedostossa `laskenta/lopulliset.py`.
+
+| Kenttä | Sisältö |
+| --- | --- |
+| `tunnus`, `pvm`, `lahde` | äänestyksen tunnus, päivä ja lähdeosoite |
+| `asia`, `nimeke` | eduskuntatunnus (esimerkiksi `HE 103/2024 vp`) ja asian virallinen nimi |
+| `osa`, `osan_nimeke` | lakiehdotuksen numero ja nimi, jos äänestys koski vain osaa esityksestä, muuten `null` |
+| `jaa` | `hyvaksyy` tai `hylkaa`: mitä Jaa-ääni tässä äänestyksessä tarkoitti |
+| `aanestysotsikko` | äänestyksen otsikko sellaisenaan |
+| `valiokunta`, `antaja`, `asiasanat`, `paatos` | mietinnön antanut valiokunta, esityksen antaja, eduskunnan asiasanat ja asian lopputulos |
+| `tulos` | `{jaa, ei, tyhjia, poissa}` |
+| `ryhmat` | jakauma eduskuntaryhmittäin: `{ryhmä: {jaa, ei, tyhjaa, poissa}}` |
+| `ryhmat_yhtenaiset` | `false`, jos jossakin ryhmässä äänestettiin sekä Jaa että Ei |
+| `kuvaus`, `kuvaus_tila`, `kuvaus_lahde` | selkokuvaus, sen tila (`luonnos` tai `hyvaksytty`) ja lähde, tai `null` (docs/10) |
+| `asiakirja` | linkki esityksen tekstiin tai `null` |
+
+`meta.json` kertoo kentässä `kattavuus.lopulliset_aanestykset` äänestysten, asioiden, kuvausten ja hyväksyttyjen kuvausten määrän.
 
 ## Ennen 18.3.2027
 

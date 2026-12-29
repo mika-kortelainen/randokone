@@ -71,11 +71,48 @@ export interface Poikkeama {
   lahde: string;
 }
 
+export type Aani = "jaa" | "ei" | "tyhjaa" | "poissa";
+export type Kanta = "puolesta" | "vastaan" | "tyhjaa" | "poissa";
+
+/** Lopullinen äänestys laista: laki hyväksyttiin tai hylättiin (docs/09). */
+export interface Lakiaanestys {
+  tunnus: string;
+  pvm: string;
+  asia: string;
+  nimeke: string;
+  osa: string | null;
+  osan_nimeke: string | null;
+  jaa: "hyvaksyy" | "hylkaa";
+  aanestysotsikko: string;
+  valiokunta: string | null;
+  antaja: string | null;
+  asiasanat: string[];
+  paatos: string | null;
+  tulos: { jaa: number; ei: number; tyhjia: number; poissa: number };
+  ryhmat: Record<string, Record<Aani, number>>;
+  ryhmat_yhtenaiset: boolean;
+  kuvaus: string | null;
+  kuvaus_tila: "luonnos" | "hyvaksytty" | null;
+  kuvaus_lahde: string | null;
+  asiakirja: string | null;
+  lahde: string;
+}
+
+/** Yhden edustajan ääni lopullisessa äänestyksessä. */
+export interface OmaAani {
+  tunnus: string;
+  aani: Aani;
+  kanta: Kanta;
+  ryhma: string | null;
+  ryhman_enemmisto: Aani | null;
+}
+
 export interface Kortti {
   muotoversio: number;
   yhteenveto: Yhteenveto;
   puolueen_vaihdot: { vuodesta: number; listalta: string; vuoteen: number; listalle: string }[];
   ryhmalinjan_poikkeamat: Poikkeama[];
+  lopulliset_aanestykset: OmaAani[];
   ulkoiset_tunnisteet: Record<string, string>;
   vaitteet: Vaite[];
 }
@@ -104,6 +141,12 @@ export interface Meta {
   ilman_vaalipiiria: string[];
   kattavuus: {
     aanestykset: { maara: number; alkaen: string | null; asti: string | null };
+    lopulliset_aanestykset: {
+      maara: number;
+      asioita: number;
+      kuvauksia: number;
+      kuvauksia_hyvaksytty: number;
+    };
     eduskuntavaalit: number[];
     ehdokkaat_2027: boolean;
     tutkintotasoja_luokiteltu: number;
