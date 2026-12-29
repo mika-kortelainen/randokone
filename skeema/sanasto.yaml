@@ -47,6 +47,12 @@ ominaisuudet:
     ajallinen: true
     kentat:
       toimielin: {pakollinen: true}
+  edustajantoimen_keskeytys:
+    tyyppi: tietue
+    ajallinen: true
+    kentat:
+      toimielin: {pakollinen: true}
+      syy: {pakollinen: false}       # lähteen ilmoittama syy sellaisenaan
   tutkinto:
     tyyppi: tietue
     kentat:

@@ -52,12 +52,14 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P40 | 29.12.2026 | Ahvenanmaan vaalipiirin yhteislistoja (ÅS, FÅ) ei kirjata samaksi liikkeeksi. Yhteislistan ehdokkuus jätetään vaihtolaskennasta pois, ja tulos on "ei laskettavissa". Tarkentaa päätöstä P38. (ent. E26) |
 | P41 | 29.12.2026 | Edustajantoimen keskeytykset vähennetään edustajakausista tuonnissa, jotta avoin edustajakausi tarkoittaa aina istuvaa edustajaa. (ent. E27) |
 | P42 | 29.12.2026 | Rakennetun aineiston muoto dokumentin 09 mukaan. Kokemusluokat perustuvat vaalituloksiin, ja edustajuus on erillinen kenttä. Ennen 18.3.2027 aineistossa ovat myös vaalikaudella poistuneet edustajat merkinnällä `istuva: false`. (ent. E28) |
+| P43 | 29.12.2026 | Edustajantoimen keskeytys tuodaan omana väitteenään (`edustajantoimen_keskeytys`) syineen ja päivineen sellaisena kuin eduskunnan rajapinta sen ilmoittaa. Tilalle tulleen henkilön nimeä ei tuoda. (ent. E29) |
 
 ## Ehdotus
 
 | Nro | Ehdotus | Dokumentti |
 | --- | --- | --- |
-| E29 | Edustajantoimen keskeytys tuodaan omana väitteenään syineen ja päivineen (uusi ominaisuus sanastoon). Rajapinta antaa syyn vakiomuotoisena tekstinä. 219 henkilön aineistossa on 17 keskeytystä, kaikki syyllä "Europarlamentin jäsenyys". Pysyvän poistumisen syytä rajapinta ei anna. | 02, 03 |
+| E30 | Korjaus päätökseen P32: Tilastokeskuksen Kansallisessa koulutusluokituksessa 2016 on toisen asteen ja alimman korkea-asteen välissä erikoisammattikoulutusaste. Tasoluetteloon lisätään se, jolloin tasoja on seitsemän. | 02, 09 |
+| E31 | Tutkintotaulukon sisältö (`laskenta/tutkintotasot.yaml`): 110 nimeä luokiteltu, 41 merkintää kirjattu ei-tutkinnoiksi (kurssit, arvonimet, keskeneräiset opinnot) ja 20 nimelle annettu yläraja, koska aste riippuu suoritusajasta. Henkilön taso on korkein luokiteltu, ja kenttä `koulutustaso_epavarma` kertoo, voiko todellinen taso olla korkeampi. Suodattimessa epävarma taso näytetään muodossa "vähintään". | 04, 09 |
 
 ## Avoin
 

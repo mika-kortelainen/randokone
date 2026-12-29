@@ -28,6 +28,7 @@ import json
 import shutil
 import sys
 from collections import defaultdict
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -108,22 +109,54 @@ def kokemus(henkilo: dict) -> str:
     return "ensikertalainen"
 
 
-def lataa_tutkintotasot(polku: Path = TUTKINTOTASOT) -> tuple[list[str], dict[str, str]]:
+def _nimi(teksti: str) -> str:
+    return " ".join(teksti.lower().split())
+
+
+@dataclass(frozen=True)
+class Tutkintotasot:
+    tasot: list[str]
+    vastaavuudet: dict[str, str]
+    ei_tutkintoja: frozenset[str]
+    ylarajat: dict[str, str] = field(default_factory=dict)
+
+
+def lataa_tutkintotasot(polku: Path = TUTKINTOTASOT) -> Tutkintotasot:
     tiedot = lataa_yaml(polku) or {}
-    tasot = [taso["tunnus"] for taso in tiedot.get("tasot") or []]
-    vastaavuudet = {nimi.lower(): taso for nimi, taso in (tiedot.get("vastaavuudet") or {}).items()}
-    return tasot, vastaavuudet
+    return Tutkintotasot(
+        tasot=[taso["tunnus"] for taso in tiedot.get("tasot") or []],
+        vastaavuudet={_nimi(n): t for n, t in (tiedot.get("vastaavuudet") or {}).items()},
+        ei_tutkintoja=frozenset(_nimi(n) for n in tiedot.get("ei_tutkintoja") or []),
+        ylarajat={_nimi(n): t for n, t in (tiedot.get("ylarajat") or {}).items()},
+    )
 
 
-def koulutustaso(henkilo: dict, tasot: list[str], vastaavuudet: dict[str, str]) -> str | None:
-    """Korkein luokiteltu taso, "ei-luokiteltu" tai None, jos tutkintoja ei ole tiedossa."""
-    tutkinnot = [v["arvo"]["nimi"] for v in _arvot(henkilo, "tutkinto")]
+def koulutustaso(henkilo: dict, taulukko: Tutkintotasot) -> tuple[str | None, bool]:
+    """Palauttaa (taso, epävarma).
+
+    Taso on korkein luokiteltu koulutusaste, "ei-luokiteltu", jos tutkintoja on mutta
+    yhtään ei ole luokiteltu, tai None, jos tutkintotietoa ei ole. Epävarma on tosi, jos
+    henkilöllä on luokittelematon tutkinto, joka voisi olla ilmoitettua tasoa korkeampi.
+    Luokittelematon tutkinto ei tee tasosta epävarmaa, jos sen korkein mahdollinen aste
+    (``ylarajat``) ei ylitä henkilön luokiteltua tasoa, eikä silloin, kun luokiteltu taso
+    on jo korkein mahdollinen.
+    """
+    nimet = [_nimi(v["arvo"]["nimi"]) for v in _arvot(henkilo, "tutkinto")]
+    tutkinnot = [nimi for nimi in nimet if nimi not in taulukko.ei_tutkintoja]
     if not tutkinnot:
-        return None
-    luokitellut = [vastaavuudet[nimi.lower()] for nimi in tutkinnot if nimi.lower() in vastaavuudet]
+        return None, False
+    luokitellut = [taulukko.vastaavuudet[n] for n in tutkinnot if n in taulukko.vastaavuudet]
     if not luokitellut:
-        return "ei-luokiteltu"
-    return max(luokitellut, key=tasot.index)
+        return "ei-luokiteltu", True
+    taso = max(luokitellut, key=taulukko.tasot.index)
+    jarjestys = taulukko.tasot.index
+    korkein = taulukko.tasot[-1]
+    epavarma = taso != korkein and any(
+        nimi not in taulukko.ylarajat or jarjestys(taulukko.ylarajat[nimi]) > jarjestys(taso)
+        for nimi in tutkinnot
+        if nimi not in taulukko.vastaavuudet
+    )
+    return taso, epavarma
 
 
 def ryhmalinja_yhteenveto(tulos: Tulos | None) -> dict | None:
@@ -191,13 +224,16 @@ def poikkeamien_tiedot(tiiviit: list[dict], tulokset: dict[str, Tulos]) -> dict[
 # -- henkilön tiedot -------------------------------------------------------------------------
 
 
-def tiivistelma(henkilo: dict, listat: Listat, tasot, vastaavuudet, linja: Tulos | None) -> dict:
+def tiivistelma(
+    henkilo: dict, listat: Listat, taulukko: Tutkintotasot, linja: Tulos | None
+) -> dict:
     """Suodatukseen ja listaan tarvittavat tiedot yhdestä henkilöstä."""
     omat = ehdokkuudet(henkilo)
     viimeisin = omat[-1] if omat else None
     syntymavuosi = _ensimmainen(henkilo, "syntymavuosi")
     ryhmat = _voimassa(_arvot(henkilo, "eduskuntaryhma"))
     historia = puoluehistoria([v["arvo"] for v in _arvot(henkilo, "ehdokkuus")], listat, VAALI)
+    taso, taso_epavarma = koulutustaso(henkilo, taulukko)
     return {
         "tunniste": henkilo["tunniste"],
         "etunimi": henkilo["nimi"]["etunimi"],
@@ -217,7 +253,8 @@ def tiivistelma(henkilo: dict, listat: Listat, tasot, vastaavuudet, linja: Tulos
         "ehdokkuuksia": len(omat),
         "valittu_kertaa": sum(1 for e in omat if e["tulos"] == "valittu"),
         "puoluetta_vaihtanut": historia.vaihtanut,
-        "koulutustaso": koulutustaso(henkilo, tasot, vastaavuudet),
+        "koulutustaso": taso,
+        "koulutustaso_epavarma": taso_epavarma,
         "ryhmalinja": ryhmalinja_yhteenveto(linja),
     }
 
@@ -257,7 +294,7 @@ def rakenna(
 ) -> dict:
     """Rakentaa koko aineiston. Palauttaa meta.json-tiedoston sisällön."""
     listat = listat or lataa_listat()
-    tasot, vastaavuudet = lataa_tutkintotasot(tutkintotasot)
+    taulukko = lataa_tutkintotasot(tutkintotasot)
     henkilot = [lataa_yaml(p) for p in sorted(henkilot_hakemisto.glob("*.yaml"))]
 
     tiiviit = lue_vaalikauden_tiiviit(aanestykset_hakemisto)
@@ -272,7 +309,7 @@ def rakenna(
     ilman_piiria: list[str] = []
     for henkilo in henkilot:
         numero = (henkilo.get("ulkoiset_tunnisteet") or {}).get("eduskunta")
-        yhteenveto = tiivistelma(henkilo, listat, tasot, vastaavuudet, linjat.get(numero))
+        yhteenveto = tiivistelma(henkilo, listat, taulukko, linjat.get(numero))
         _kirjoita(kohde / "henkilot" / f"{henkilo['tunniste']}.json",
                   kortti(henkilo, yhteenveto, listat, poikkeamat.get(numero, [])))
         piiri = vaalipiiri(henkilo)
@@ -307,7 +344,7 @@ def rakenna(
                             "asti": paivat[-1] if paivat else None},
             "eduskuntavaalit": vaalivuodet,
             "ehdokkaat_2027": VAALIVUOSI in vaalivuodet,
-            "tutkintotasoja_luokiteltu": len(vastaavuudet),
+            "tutkintotasoja_luokiteltu": len(taulukko.vastaavuudet),
         },
     }
     _kirjoita(kohde / "meta.json", meta)

@@ -66,6 +66,7 @@ Jokainen henkilö:
 | `valittu_kertaa` | luku | kuinka monessa niistä tuli valituksi | ei koskaan |
 | `puoluetta_vaihtanut` | tosi, epätosi tai `null` | katso `laskenta/puolueet.py` | `null` = ei laskettavissa |
 | `koulutustaso` | teksti | korkein luokiteltu taso tai `ei-luokiteltu` | `null` = ei tutkintotietoa |
+| `koulutustaso_epavarma` | tosi tai epätosi | tosi, jos henkilöllä on luokittelematon tutkinto, joka voisi olla ilmoitettua tasoa korkeampi. Sivusto näyttää tason silloin muodossa "vähintään". | ei koskaan |
 | `ryhmalinja` | tietue | katso alla | `null` = ei äänestyksiä |
 
 ### kokemus
@@ -80,6 +81,10 @@ Luokat perustuvat vaalituloksiin ennen vuoden 2027 vaaleja:
 | `ensikertalainen` | ei ehdokkuuksia tuoduissa eduskuntavaaleissa |
 
 Varasijalta eduskuntaan noussut entinen edustaja on `aiemmin-ehdolla`, koska häntä ei valittu vaaleissa. Tieto edustajuudesta on kentässä `ollut_kansanedustaja`.
+
+### koulutustaso
+
+Tasot järjestyksessä: `perusaste`, `toinen-aste`, `erikoisammattikoulutusaste`, `alin-korkea-aste`, `alempi-korkeakouluaste`, `ylempi-korkeakouluaste`, `tutkijakoulutusaste`. Luokittelu on tiedostossa `laskenta/tutkintotasot.yaml`. Kurssit, arvonimet ja keskeneräiset opinnot eivät vaikuta tasoon.
 
 ### ryhmalinja
 

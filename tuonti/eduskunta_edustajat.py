@@ -10,7 +10,9 @@ tutkinnot, työura, valiokuntien ja muiden toimielinten jäsenyydet.
 Edustajantoimen keskeytykset (esimerkiksi Euroopan parlamentin jäsenyyden ajaksi)
 vähennetään edustajakausista: kausi päättyy keskeytyksen alkupäivään ja uusi kausi alkaa
 keskeytyksen loppupäivästä. Näin avoin edustajakausi tarkoittaa aina, että henkilö
-istuu eduskunnassa. Keskeytyksen syytä ei tuoda omana väitteenään.
+istuu eduskunnassa. Keskeytys tuodaan lisäksi omana väitteenään syineen ja päivineen
+sellaisena kuin lähde sen ilmoittaa (päätösloki P43). Tilalle tulleen henkilön nimeä
+ei tuoda.
 
 Mitä ei tuoda: sähköposti, puhelinnumero, syntymäpaikka, sukupuoli ja sidonnaisuudet.
 Yhteystietoja ei julkaista koskaan (docs/05-toimituksellinen-linja.md), ja muut eivät
@@ -148,6 +150,13 @@ def vaitteet(edustaja: dict, haettu: str) -> list[dict]:
     )
     for alkaen, paattyen in jaksot:
         lisaa("edustajakausi", {"toimielin": "eduskunta"}, alkaen, paattyen, ajallinen=True)
+
+    for keskeytys in edustaja.get("edustajatoimiKeskeytynyt") or []:
+        arvo = {"toimielin": "eduskunta"}
+        if fi(keskeytys.get("selite")):
+            arvo["syy"] = fi(keskeytys["selite"])
+        lisaa("edustajantoimen_keskeytys", arvo, keskeytys.get("alkupvm"),
+              keskeytys.get("loppupvm"), ajallinen=True)
 
     for koulutus in edustaja.get("koulutukset") or []:
         if not fi(koulutus.get("nimi")):
