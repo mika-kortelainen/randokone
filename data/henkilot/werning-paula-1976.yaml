@@ -296,6 +296,7 @@ vaitteet:
     vuosi: 2019
     alue: Kaakkois-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 151
     tulos: valittu
   alkupera: tuotu
@@ -310,6 +311,7 @@ vaitteet:
     vuosi: 2023
     alue: Kaakkois-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 116
     tulos: valittu
   alkupera: tuotu

@@ -334,6 +334,7 @@ vaitteet:
     vuosi: 2011
     alue: Satakunnan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 64
     tulos: ei-valittu
   alkupera: tuotu
@@ -348,6 +349,7 @@ vaitteet:
     vuosi: 2015
     alue: Satakunnan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 97
     tulos: ei-valittu
   alkupera: tuotu
@@ -362,6 +364,7 @@ vaitteet:
     vuosi: 2019
     alue: Satakunnan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 82
     tulos: valittu
   alkupera: tuotu
@@ -376,6 +379,7 @@ vaitteet:
     vuosi: 2023
     alue: Satakunnan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 88
     tulos: valittu
   alkupera: tuotu

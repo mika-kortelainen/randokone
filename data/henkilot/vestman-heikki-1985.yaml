@@ -375,6 +375,7 @@ vaitteet:
     vuosi: 2015
     alue: Uudenmaan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 325
     tulos: ei-valittu
   alkupera: tuotu
@@ -389,6 +390,7 @@ vaitteet:
     vuosi: 2019
     alue: Uudenmaan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 176
     tulos: valittu
   alkupera: tuotu
@@ -403,6 +405,7 @@ vaitteet:
     vuosi: 2023
     alue: Uudenmaan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 82
     tulos: valittu
   alkupera: tuotu

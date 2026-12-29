@@ -410,6 +410,7 @@ vaitteet:
     vuosi: 2011
     alue: Helsingin vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 106
     tulos: varasijalla
   alkupera: tuotu
@@ -424,6 +425,7 @@ vaitteet:
     vuosi: 2015
     alue: Helsingin vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 147
     tulos: valittu
   alkupera: tuotu
@@ -438,6 +440,7 @@ vaitteet:
     vuosi: 2023
     alue: Helsingin vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 189
     tulos: valittu
   alkupera: tuotu

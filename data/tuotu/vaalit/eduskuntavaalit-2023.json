@@ -2,7 +2,7 @@
   "vaali": "eduskuntavaalit-2023",
   "nimi": "Eduskuntavaalit 2023, ehdokasasettelu ja tulokset (oikeusministeriö)",
   "vaalipaiva": "2023-04-02",
-  "haettu": "2026-12-29T08:49:03Z",
+  "haettu": "2026-12-29T09:02:59Z",
   "ehdokkaat_url": "https://tulospalvelu.vaalit.fi/EKV-2023/fi/ehd_maa.csv",
   "ehdokkaat_sha256": "1758bf4e5c4d5ac1b029130a63c8a409f21f894e0de7dd74be71af0a01f4cb41",
   "tulokset_url": "https://tulospalvelu.vaalit.fi/EKV-2023/ekv-2023_ehd_maa.csv.zip",

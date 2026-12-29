@@ -543,6 +543,7 @@ vaitteet:
     vuosi: 2019
     alue: Satakunnan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 7
     tulos: valittu
   alkupera: tuotu
@@ -557,6 +558,7 @@ vaitteet:
     vuosi: 2023
     alue: Satakunnan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 101
     tulos: valittu
   alkupera: tuotu

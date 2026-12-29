@@ -352,6 +352,7 @@ vaitteet:
     vuosi: 2011
     alue: Uudenmaan vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 305
     tulos: ei-valittu
   alkupera: tuotu
@@ -366,6 +367,7 @@ vaitteet:
     vuosi: 2015
     alue: Uudenmaan vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 176
     tulos: ei-valittu
   alkupera: tuotu
@@ -380,6 +382,7 @@ vaitteet:
     vuosi: 2019
     alue: Uudenmaan vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 338
     tulos: valittu
   alkupera: tuotu
@@ -394,6 +397,7 @@ vaitteet:
     vuosi: 2023
     alue: Uudenmaan vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 101
     tulos: varasijalla
   alkupera: tuotu

@@ -168,6 +168,7 @@ vaitteet:
     vuosi: 2015
     alue: Vaasan vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 10
     tulos: ei-valittu
   alkupera: tuotu
@@ -182,6 +183,7 @@ vaitteet:
     vuosi: 2019
     alue: Vaasan vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 45
     tulos: ei-valittu
   alkupera: tuotu
@@ -196,6 +198,7 @@ vaitteet:
     vuosi: 2023
     alue: Vaasan vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 49
     tulos: varasijalla
   alkupera: tuotu

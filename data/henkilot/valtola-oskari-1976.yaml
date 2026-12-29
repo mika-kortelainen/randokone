@@ -225,6 +225,7 @@ vaitteet:
     vuosi: 2019
     alue: Kaakkois-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 52
     tulos: ei-valittu
   alkupera: tuotu
@@ -239,6 +240,7 @@ vaitteet:
     vuosi: 2023
     alue: Kaakkois-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 86
     tulos: valittu
   alkupera: tuotu

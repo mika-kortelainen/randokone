@@ -482,6 +482,7 @@ vaitteet:
     vuosi: 2011
     alue: Satakunnan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 86
     tulos: valittu
   alkupera: tuotu
@@ -496,6 +497,7 @@ vaitteet:
     vuosi: 2015
     alue: Satakunnan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 116
     tulos: valittu
   alkupera: tuotu
@@ -510,6 +512,7 @@ vaitteet:
     vuosi: 2019
     alue: Satakunnan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 46
     tulos: valittu
   alkupera: tuotu
@@ -524,6 +527,7 @@ vaitteet:
     vuosi: 2023
     alue: Satakunnan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 57
     tulos: valittu
   alkupera: tuotu

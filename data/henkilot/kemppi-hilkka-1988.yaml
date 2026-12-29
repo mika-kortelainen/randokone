@@ -476,6 +476,7 @@ vaitteet:
     vuosi: 2015
     alue: Hämeen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 67
     tulos: ei-valittu
   alkupera: tuotu
@@ -490,6 +491,7 @@ vaitteet:
     vuosi: 2019
     alue: Hämeen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 58
     tulos: valittu
   alkupera: tuotu
@@ -504,6 +506,7 @@ vaitteet:
     vuosi: 2023
     alue: Hämeen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 26
     tulos: valittu
   alkupera: tuotu

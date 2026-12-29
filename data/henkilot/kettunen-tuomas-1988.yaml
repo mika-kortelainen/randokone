@@ -281,6 +281,7 @@ vaitteet:
     vuosi: 2015
     alue: Oulun vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 64
     tulos: ei-valittu
   alkupera: tuotu
@@ -295,6 +296,7 @@ vaitteet:
     vuosi: 2019
     alue: Oulun vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 104
     tulos: varasijalla
   alkupera: tuotu
@@ -309,6 +311,7 @@ vaitteet:
     vuosi: 2023
     alue: Oulun vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 7
     tulos: valittu
   alkupera: tuotu

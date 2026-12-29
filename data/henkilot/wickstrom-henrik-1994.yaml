@@ -260,6 +260,7 @@ vaitteet:
     vuosi: 2015
     alue: Uudenmaan vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 222
     tulos: ei-valittu
   alkupera: tuotu
@@ -274,6 +275,7 @@ vaitteet:
     vuosi: 2019
     alue: Uudenmaan vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 284
     tulos: ei-valittu
   alkupera: tuotu
@@ -288,6 +290,7 @@ vaitteet:
     vuosi: 2023
     alue: Uudenmaan vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 433
     tulos: valittu
   alkupera: tuotu

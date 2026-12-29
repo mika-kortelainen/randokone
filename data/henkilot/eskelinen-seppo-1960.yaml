@@ -345,6 +345,7 @@ vaitteet:
     vuosi: 2019
     alue: Savo-Karjalan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 7
     tulos: valittu
   alkupera: tuotu
@@ -359,6 +360,7 @@ vaitteet:
     vuosi: 2023
     alue: Savo-Karjalan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 19
     tulos: valittu
   alkupera: tuotu

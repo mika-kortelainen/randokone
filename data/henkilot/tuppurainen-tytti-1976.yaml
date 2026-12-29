@@ -262,6 +262,7 @@ vaitteet:
     vuosi: 2011
     alue: Oulun vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 105
     tulos: valittu
   alkupera: tuotu
@@ -276,6 +277,7 @@ vaitteet:
     vuosi: 2015
     alue: Oulun vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 60
     tulos: valittu
   alkupera: tuotu
@@ -290,6 +292,7 @@ vaitteet:
     vuosi: 2019
     alue: Oulun vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 21
     tulos: valittu
   alkupera: tuotu
@@ -304,6 +307,7 @@ vaitteet:
     vuosi: 2023
     alue: Oulun vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 37
     tulos: valittu
   alkupera: tuotu

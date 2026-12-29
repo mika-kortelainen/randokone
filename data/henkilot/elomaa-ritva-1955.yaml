@@ -507,6 +507,7 @@ vaitteet:
     vuosi: 2011
     alue: Varsinais-Suomen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 94
     tulos: valittu
   alkupera: tuotu
@@ -521,6 +522,7 @@ vaitteet:
     vuosi: 2015
     alue: Varsinais-Suomen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 72
     tulos: valittu
   alkupera: tuotu
@@ -535,6 +537,7 @@ vaitteet:
     vuosi: 2019
     alue: Varsinais-Suomen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 85
     tulos: valittu
   alkupera: tuotu
@@ -549,6 +552,7 @@ vaitteet:
     vuosi: 2023
     alue: Varsinais-Suomen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 84
     tulos: valittu
   alkupera: tuotu

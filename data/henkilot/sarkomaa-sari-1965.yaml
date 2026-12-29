@@ -996,6 +996,7 @@ vaitteet:
     vuosi: 2011
     alue: Helsingin vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 86
     tulos: valittu
   alkupera: tuotu
@@ -1010,6 +1011,7 @@ vaitteet:
     vuosi: 2015
     alue: Helsingin vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 63
     tulos: valittu
   alkupera: tuotu
@@ -1024,6 +1026,7 @@ vaitteet:
     vuosi: 2019
     alue: Helsingin vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 217
     tulos: valittu
   alkupera: tuotu
@@ -1038,6 +1041,7 @@ vaitteet:
     vuosi: 2023
     alue: Helsingin vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 147
     tulos: valittu
   alkupera: tuotu

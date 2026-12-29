@@ -385,6 +385,7 @@ vaitteet:
     vuosi: 2019
     alue: Lapin vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 107
     tulos: valittu
   alkupera: tuotu
@@ -399,6 +400,7 @@ vaitteet:
     vuosi: 2023
     alue: Lapin vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 52
     tulos: valittu
   alkupera: tuotu

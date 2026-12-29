@@ -367,6 +367,7 @@ vaitteet:
     vuosi: 2011
     alue: Hämeen vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 74
     tulos: valittu
   alkupera: tuotu
@@ -381,6 +382,7 @@ vaitteet:
     vuosi: 2015
     alue: Hämeen vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 30
     tulos: valittu
   alkupera: tuotu
@@ -395,6 +397,7 @@ vaitteet:
     vuosi: 2019
     alue: Hämeen vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 48
     tulos: valittu
   alkupera: tuotu
@@ -409,6 +412,7 @@ vaitteet:
     vuosi: 2023
     alue: Hämeen vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 112
     tulos: valittu
   alkupera: tuotu

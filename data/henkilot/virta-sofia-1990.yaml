@@ -212,6 +212,7 @@ vaitteet:
     vuosi: 2019
     alue: Varsinais-Suomen vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 159
     tulos: valittu
   alkupera: tuotu
@@ -226,6 +227,7 @@ vaitteet:
     vuosi: 2023
     alue: Varsinais-Suomen vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 163
     tulos: valittu
   alkupera: tuotu

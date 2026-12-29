@@ -196,6 +196,7 @@ vaitteet:
     vuosi: 2019
     alue: Keski-Suomen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 134
     tulos: ei-valittu
   alkupera: tuotu
@@ -210,6 +211,7 @@ vaitteet:
     vuosi: 2023
     alue: Keski-Suomen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 55
     tulos: valittu
   alkupera: tuotu

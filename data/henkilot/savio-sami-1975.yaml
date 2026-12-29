@@ -451,6 +451,7 @@ vaitteet:
     vuosi: 2011
     alue: Pirkanmaan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 168
     tulos: ei-valittu
   alkupera: tuotu
@@ -465,6 +466,7 @@ vaitteet:
     vuosi: 2015
     alue: Pirkanmaan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 131
     tulos: valittu
   alkupera: tuotu
@@ -479,6 +481,7 @@ vaitteet:
     vuosi: 2019
     alue: Pirkanmaan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 14
     tulos: valittu
   alkupera: tuotu
@@ -493,6 +496,7 @@ vaitteet:
     vuosi: 2023
     alue: Pirkanmaan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 164
     tulos: valittu
   alkupera: tuotu

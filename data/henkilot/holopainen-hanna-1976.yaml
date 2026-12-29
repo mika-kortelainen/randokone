@@ -284,6 +284,7 @@ vaitteet:
     vuosi: 2011
     alue: Kymen vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 15
     tulos: ei-valittu
   alkupera: tuotu
@@ -298,6 +299,7 @@ vaitteet:
     vuosi: 2015
     alue: Kaakkois-Suomen vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 135
     tulos: varasijalla
   alkupera: tuotu
@@ -312,6 +314,7 @@ vaitteet:
     vuosi: 2019
     alue: Kaakkois-Suomen vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 22
     tulos: valittu
   alkupera: tuotu
@@ -326,6 +329,7 @@ vaitteet:
     vuosi: 2023
     alue: Kaakkois-Suomen vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 29
     tulos: valittu
   alkupera: tuotu

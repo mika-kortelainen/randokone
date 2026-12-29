@@ -218,6 +218,7 @@ vaitteet:
     vuosi: 2011
     alue: Vaasan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 93
     tulos: ei-valittu
   alkupera: tuotu
@@ -232,6 +233,7 @@ vaitteet:
     vuosi: 2015
     alue: Vaasan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 44
     tulos: ei-valittu
   alkupera: tuotu
@@ -246,6 +248,7 @@ vaitteet:
     vuosi: 2019
     alue: Vaasan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 145
     tulos: varasijalla
   alkupera: tuotu
@@ -260,6 +263,7 @@ vaitteet:
     vuosi: 2023
     alue: Vaasan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 117
     tulos: valittu
   alkupera: tuotu

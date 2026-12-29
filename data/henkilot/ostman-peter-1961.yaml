@@ -477,6 +477,7 @@ vaitteet:
     vuosi: 2011
     alue: Vaasan vaalipiiri
     puolue: KD
+    puoluetunniste: '9'
     numero: 117
     tulos: valittu
   alkupera: tuotu
@@ -491,6 +492,7 @@ vaitteet:
     vuosi: 2015
     alue: Vaasan vaalipiiri
     puolue: KD
+    puoluetunniste: '9'
     numero: 65
     tulos: valittu
   alkupera: tuotu
@@ -505,6 +507,7 @@ vaitteet:
     vuosi: 2019
     alue: Vaasan vaalipiiri
     puolue: KD
+    puoluetunniste: '9'
     numero: 133
     tulos: valittu
   alkupera: tuotu
@@ -519,6 +522,7 @@ vaitteet:
     vuosi: 2023
     alue: Vaasan vaalipiiri
     puolue: KD
+    puoluetunniste: '9'
     numero: 108
     tulos: valittu
   alkupera: tuotu

@@ -520,6 +520,7 @@ vaitteet:
     vuosi: 2015
     alue: Uudenmaan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 97
     tulos: ei-valittu
   alkupera: tuotu
@@ -534,6 +535,7 @@ vaitteet:
     vuosi: 2019
     alue: Uudenmaan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 412
     tulos: valittu
   alkupera: tuotu
@@ -548,6 +550,7 @@ vaitteet:
     vuosi: 2023
     alue: Uudenmaan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 204
     tulos: valittu
   alkupera: tuotu

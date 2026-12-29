@@ -459,6 +459,7 @@ vaitteet:
     vuosi: 2011
     alue: Helsingin vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 5
     tulos: valittu
   alkupera: tuotu
@@ -473,6 +474,7 @@ vaitteet:
     vuosi: 2015
     alue: Helsingin vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 70
     tulos: valittu
   alkupera: tuotu
@@ -487,6 +489,7 @@ vaitteet:
     vuosi: 2019
     alue: Helsingin vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 27
     tulos: valittu
   alkupera: tuotu
@@ -501,6 +504,7 @@ vaitteet:
     vuosi: 2023
     alue: Helsingin vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 220
     tulos: valittu
   alkupera: tuotu

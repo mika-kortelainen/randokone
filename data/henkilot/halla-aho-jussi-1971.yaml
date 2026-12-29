@@ -421,6 +421,7 @@ vaitteet:
     vuosi: 2011
     alue: Helsingin vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 127
     tulos: valittu
   alkupera: tuotu
@@ -435,6 +436,7 @@ vaitteet:
     vuosi: 2019
     alue: Helsingin vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 98
     tulos: valittu
   alkupera: tuotu
@@ -449,6 +451,7 @@ vaitteet:
     vuosi: 2023
     alue: Helsingin vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 193
     tulos: valittu
   alkupera: tuotu

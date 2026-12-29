@@ -332,6 +332,7 @@ vaitteet:
     vuosi: 2015
     alue: Oulun vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 23
     tulos: ei-valittu
   alkupera: tuotu
@@ -346,6 +347,7 @@ vaitteet:
     vuosi: 2019
     alue: Oulun vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 32
     tulos: valittu
   alkupera: tuotu
@@ -360,6 +362,7 @@ vaitteet:
     vuosi: 2023
     alue: Oulun vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 77
     tulos: valittu
   alkupera: tuotu

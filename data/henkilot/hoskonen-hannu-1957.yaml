@@ -576,6 +576,7 @@ vaitteet:
     vuosi: 2011
     alue: Pohjois-Karjalan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 24
     tulos: varasijalla
   alkupera: tuotu
@@ -590,6 +591,7 @@ vaitteet:
     vuosi: 2015
     alue: Savo-Karjalan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 87
     tulos: valittu
   alkupera: tuotu
@@ -604,6 +606,7 @@ vaitteet:
     vuosi: 2019
     alue: Savo-Karjalan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 38
     tulos: valittu
   alkupera: tuotu
@@ -618,6 +621,7 @@ vaitteet:
     vuosi: 2023
     alue: Savo-Karjalan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 108
     tulos: valittu
   alkupera: tuotu

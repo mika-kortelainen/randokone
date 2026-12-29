@@ -236,6 +236,7 @@ vaitteet:
     vuosi: 2019
     alue: Keski-Suomen vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 17
     tulos: valittu
   alkupera: tuotu
@@ -250,6 +251,7 @@ vaitteet:
     vuosi: 2023
     alue: Keski-Suomen vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 69
     tulos: valittu
   alkupera: tuotu

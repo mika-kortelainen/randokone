@@ -331,6 +331,7 @@ vaitteet:
     vuosi: 2011
     alue: Hämeen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 2
     tulos: valittu
   alkupera: tuotu
@@ -345,6 +346,7 @@ vaitteet:
     vuosi: 2015
     alue: Hämeen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 8
     tulos: valittu
   alkupera: tuotu
@@ -359,6 +361,7 @@ vaitteet:
     vuosi: 2019
     alue: Hämeen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 4
     tulos: valittu
   alkupera: tuotu
@@ -373,6 +376,7 @@ vaitteet:
     vuosi: 2023
     alue: Hämeen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 79
     tulos: valittu
   alkupera: tuotu

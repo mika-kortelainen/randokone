@@ -187,6 +187,7 @@ vaitteet:
     vuosi: 2019
     alue: Uudenmaan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 67
     tulos: valittu
   alkupera: tuotu
@@ -201,6 +202,7 @@ vaitteet:
     vuosi: 2023
     alue: Uudenmaan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 338
     tulos: valittu
   alkupera: tuotu

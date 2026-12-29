@@ -570,6 +570,7 @@ vaitteet:
     vuosi: 2011
     alue: Varsinais-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 148
     tulos: valittu
   alkupera: tuotu
@@ -584,6 +585,7 @@ vaitteet:
     vuosi: 2015
     alue: Varsinais-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 37
     tulos: valittu
   alkupera: tuotu
@@ -598,6 +600,7 @@ vaitteet:
     vuosi: 2019
     alue: Varsinais-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 38
     tulos: valittu
   alkupera: tuotu
@@ -612,6 +615,7 @@ vaitteet:
     vuosi: 2023
     alue: Varsinais-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 166
     tulos: valittu
   alkupera: tuotu

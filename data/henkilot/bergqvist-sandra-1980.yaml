@@ -329,6 +329,7 @@ vaitteet:
     vuosi: 2019
     alue: Varsinais-Suomen vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 3
     tulos: valittu
   alkupera: tuotu
@@ -343,6 +344,7 @@ vaitteet:
     vuosi: 2023
     alue: Varsinais-Suomen vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 130
     tulos: valittu
   alkupera: tuotu

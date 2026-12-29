@@ -265,6 +265,7 @@ vaitteet:
     vuosi: 2015
     alue: Hämeen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 42
     tulos: varasijalla
   alkupera: tuotu
@@ -279,6 +280,7 @@ vaitteet:
     vuosi: 2019
     alue: Hämeen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 109
     tulos: valittu
   alkupera: tuotu
@@ -293,6 +295,7 @@ vaitteet:
     vuosi: 2023
     alue: Hämeen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 59
     tulos: valittu
   alkupera: tuotu

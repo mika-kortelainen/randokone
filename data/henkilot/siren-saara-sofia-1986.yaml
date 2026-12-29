@@ -566,6 +566,7 @@ vaitteet:
     vuosi: 2015
     alue: Varsinais-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 28
     tulos: valittu
   alkupera: tuotu
@@ -580,6 +581,7 @@ vaitteet:
     vuosi: 2019
     alue: Varsinais-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 139
     tulos: valittu
   alkupera: tuotu
@@ -594,6 +596,7 @@ vaitteet:
     vuosi: 2023
     alue: Varsinais-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 192
     tulos: valittu
   alkupera: tuotu

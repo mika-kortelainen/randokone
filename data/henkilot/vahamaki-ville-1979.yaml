@@ -559,6 +559,7 @@ vaitteet:
     vuosi: 2011
     alue: Oulun vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 55
     tulos: valittu
   alkupera: tuotu
@@ -573,6 +574,7 @@ vaitteet:
     vuosi: 2015
     alue: Oulun vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 131
     tulos: valittu
   alkupera: tuotu
@@ -587,6 +589,7 @@ vaitteet:
     vuosi: 2019
     alue: Oulun vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 74
     tulos: valittu
   alkupera: tuotu
@@ -601,6 +604,7 @@ vaitteet:
     vuosi: 2023
     alue: Oulun vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 160
     tulos: valittu
   alkupera: tuotu

@@ -430,6 +430,7 @@ vaitteet:
     vuosi: 2015
     alue: Pirkanmaan vaalipiiri
     puolue: KD
+    puoluetunniste: '9'
     numero: 20
     tulos: valittu
   alkupera: tuotu
@@ -444,6 +445,7 @@ vaitteet:
     vuosi: 2019
     alue: Pirkanmaan vaalipiiri
     puolue: KD
+    puoluetunniste: '9'
     numero: 137
     tulos: valittu
   alkupera: tuotu
@@ -458,6 +460,7 @@ vaitteet:
     vuosi: 2023
     alue: Pirkanmaan vaalipiiri
     puolue: KD
+    puoluetunniste: '9'
     numero: 204
     tulos: valittu
   alkupera: tuotu

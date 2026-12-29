@@ -470,6 +470,7 @@ vaitteet:
     vuosi: 2015
     alue: Keski-Suomen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 47
     tulos: valittu
   alkupera: tuotu
@@ -484,6 +485,7 @@ vaitteet:
     vuosi: 2019
     alue: Keski-Suomen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 36
     tulos: valittu
   alkupera: tuotu
@@ -498,6 +500,7 @@ vaitteet:
     vuosi: 2023
     alue: Keski-Suomen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 135
     tulos: valittu
   alkupera: tuotu

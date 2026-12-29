@@ -471,6 +471,7 @@ vaitteet:
     vuosi: 2011
     alue: Satakunnan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 70
     tulos: varasijalla
   alkupera: tuotu
@@ -485,6 +486,7 @@ vaitteet:
     vuosi: 2015
     alue: Satakunnan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 11
     tulos: valittu
   alkupera: tuotu
@@ -499,6 +501,7 @@ vaitteet:
     vuosi: 2019
     alue: Satakunnan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 31
     tulos: valittu
   alkupera: tuotu
@@ -513,6 +516,7 @@ vaitteet:
     vuosi: 2023
     alue: Satakunnan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 112
     tulos: valittu
   alkupera: tuotu

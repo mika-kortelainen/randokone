@@ -397,6 +397,7 @@ vaitteet:
     vuosi: 2011
     alue: Pirkanmaan vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 27
     tulos: valittu
   alkupera: tuotu
@@ -411,6 +412,7 @@ vaitteet:
     vuosi: 2015
     alue: Pirkanmaan vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 143
     tulos: valittu
   alkupera: tuotu
@@ -425,6 +427,7 @@ vaitteet:
     vuosi: 2019
     alue: Pirkanmaan vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 179
     tulos: valittu
   alkupera: tuotu
@@ -439,6 +442,7 @@ vaitteet:
     vuosi: 2023
     alue: Pirkanmaan vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 132
     tulos: valittu
   alkupera: tuotu

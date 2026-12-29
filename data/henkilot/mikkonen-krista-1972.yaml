@@ -538,6 +538,7 @@ vaitteet:
     vuosi: 2011
     alue: Pohjois-Karjalan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 55
     tulos: ei-valittu
   alkupera: tuotu
@@ -552,6 +553,7 @@ vaitteet:
     vuosi: 2015
     alue: Savo-Karjalan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 26
     tulos: valittu
   alkupera: tuotu
@@ -566,6 +568,7 @@ vaitteet:
     vuosi: 2019
     alue: Savo-Karjalan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 109
     tulos: valittu
   alkupera: tuotu
@@ -580,6 +583,7 @@ vaitteet:
     vuosi: 2023
     alue: Savo-Karjalan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 150
     tulos: valittu
   alkupera: tuotu

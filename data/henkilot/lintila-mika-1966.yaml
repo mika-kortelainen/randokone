@@ -851,6 +851,7 @@ vaitteet:
     vuosi: 2011
     alue: Vaasan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 57
     tulos: valittu
   alkupera: tuotu
@@ -865,6 +866,7 @@ vaitteet:
     vuosi: 2015
     alue: Vaasan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 147
     tulos: valittu
   alkupera: tuotu
@@ -879,6 +881,7 @@ vaitteet:
     vuosi: 2019
     alue: Vaasan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 110
     tulos: valittu
   alkupera: tuotu
@@ -893,6 +896,7 @@ vaitteet:
     vuosi: 2023
     alue: Vaasan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 69
     tulos: valittu
   alkupera: tuotu

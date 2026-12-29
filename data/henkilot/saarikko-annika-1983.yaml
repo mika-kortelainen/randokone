@@ -385,6 +385,7 @@ vaitteet:
     vuosi: 2011
     alue: Varsinais-Suomen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 34
     tulos: valittu
   alkupera: tuotu
@@ -399,6 +400,7 @@ vaitteet:
     vuosi: 2015
     alue: Varsinais-Suomen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 67
     tulos: valittu
   alkupera: tuotu
@@ -413,6 +415,7 @@ vaitteet:
     vuosi: 2019
     alue: Varsinais-Suomen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 78
     tulos: valittu
   alkupera: tuotu
@@ -427,6 +430,7 @@ vaitteet:
     vuosi: 2023
     alue: Varsinais-Suomen vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 60
     tulos: valittu
   alkupera: tuotu

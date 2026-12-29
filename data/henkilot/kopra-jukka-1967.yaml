@@ -687,6 +687,7 @@ vaitteet:
     vuosi: 2011
     alue: Kymen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 91
     tulos: valittu
   alkupera: tuotu
@@ -701,6 +702,7 @@ vaitteet:
     vuosi: 2015
     alue: Kaakkois-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 26
     tulos: valittu
   alkupera: tuotu
@@ -715,6 +717,7 @@ vaitteet:
     vuosi: 2019
     alue: Kaakkois-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 42
     tulos: valittu
   alkupera: tuotu
@@ -729,6 +732,7 @@ vaitteet:
     vuosi: 2023
     alue: Kaakkois-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 79
     tulos: valittu
   alkupera: tuotu

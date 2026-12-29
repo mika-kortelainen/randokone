@@ -1006,6 +1006,7 @@ vaitteet:
     vuosi: 2011
     alue: Hämeen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 22
     tulos: valittu
   alkupera: tuotu
@@ -1020,6 +1021,7 @@ vaitteet:
     vuosi: 2019
     alue: Hämeen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 131
     tulos: valittu
   alkupera: tuotu
@@ -1034,6 +1036,7 @@ vaitteet:
     vuosi: 2023
     alue: Hämeen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 6
     tulos: valittu
   alkupera: tuotu

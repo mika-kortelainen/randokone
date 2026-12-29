@@ -275,6 +275,7 @@ vaitteet:
     vuosi: 2011
     alue: Etelä-Savon vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 24
     tulos: ei-valittu
   alkupera: tuotu
@@ -289,6 +290,7 @@ vaitteet:
     vuosi: 2015
     alue: Kaakkois-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 88
     tulos: ei-valittu
   alkupera: tuotu
@@ -303,6 +305,7 @@ vaitteet:
     vuosi: 2019
     alue: Kaakkois-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 144
     tulos: ei-valittu
   alkupera: tuotu
@@ -317,6 +320,7 @@ vaitteet:
     vuosi: 2023
     alue: Kaakkois-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 108
     tulos: valittu
   alkupera: tuotu

@@ -246,6 +246,7 @@ vaitteet:
     vuosi: 2015
     alue: Kaakkois-Suomen vaalipiiri
     puolue: ITSP
+    puoluetunniste: '20'
     numero: 122
     tulos: ei-valittu
   alkupera: tuotu
@@ -260,6 +261,7 @@ vaitteet:
     vuosi: 2019
     alue: Kaakkois-Suomen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 121
     tulos: valittu
   alkupera: tuotu
@@ -274,6 +276,7 @@ vaitteet:
     vuosi: 2023
     alue: Kaakkois-Suomen vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 63
     tulos: valittu
   alkupera: tuotu

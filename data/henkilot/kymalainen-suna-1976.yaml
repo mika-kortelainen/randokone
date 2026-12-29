@@ -525,6 +525,7 @@ vaitteet:
     vuosi: 2011
     alue: Kymen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 42
     tulos: valittu
   alkupera: tuotu
@@ -539,6 +540,7 @@ vaitteet:
     vuosi: 2015
     alue: Kaakkois-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 82
     tulos: valittu
   alkupera: tuotu
@@ -553,6 +555,7 @@ vaitteet:
     vuosi: 2019
     alue: Kaakkois-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 141
     tulos: valittu
   alkupera: tuotu
@@ -567,6 +570,7 @@ vaitteet:
     vuosi: 2023
     alue: Kaakkois-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 106
     tulos: valittu
   alkupera: tuotu

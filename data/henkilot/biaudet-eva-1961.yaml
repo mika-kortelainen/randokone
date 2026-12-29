@@ -772,6 +772,7 @@ vaitteet:
     vuosi: 2015
     alue: Helsingin vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 91
     tulos: valittu
   alkupera: tuotu
@@ -786,6 +787,7 @@ vaitteet:
     vuosi: 2019
     alue: Helsingin vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 179
     tulos: valittu
   alkupera: tuotu
@@ -800,6 +802,7 @@ vaitteet:
     vuosi: 2023
     alue: Helsingin vaalipiiri
     puolue: RKP
+    puoluetunniste: '5'
     numero: 86
     tulos: valittu
   alkupera: tuotu

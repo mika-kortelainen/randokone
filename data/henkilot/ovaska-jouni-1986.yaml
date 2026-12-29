@@ -603,6 +603,7 @@ vaitteet:
     vuosi: 2011
     alue: Pirkanmaan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 204
     tulos: ei-valittu
   alkupera: tuotu
@@ -617,6 +618,7 @@ vaitteet:
     vuosi: 2015
     alue: Pirkanmaan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 35
     tulos: varasijalla
   alkupera: tuotu
@@ -631,6 +633,7 @@ vaitteet:
     vuosi: 2019
     alue: Pirkanmaan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 149
     tulos: valittu
   alkupera: tuotu
@@ -645,6 +648,7 @@ vaitteet:
     vuosi: 2023
     alue: Pirkanmaan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 36
     tulos: valittu
   alkupera: tuotu

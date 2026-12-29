@@ -429,6 +429,7 @@ vaitteet:
     vuosi: 2015
     alue: Ahvenanmaan maakunnan vaalipiiri
     puolue: ÅS
+    puoluetunniste: '051'
     numero: 4
     tulos: valittu
   alkupera: tuotu
@@ -443,6 +444,7 @@ vaitteet:
     vuosi: 2019
     alue: Ahvenanmaan maakunnan vaalipiiri
     puolue: FÅ
+    puoluetunniste: '052'
     numero: 4
     tulos: valittu
   alkupera: tuotu
@@ -457,6 +459,7 @@ vaitteet:
     vuosi: 2023
     alue: Ahvenanmaan maakunnan vaalipiiri
     puolue: FÅ
+    puoluetunniste: '052'
     numero: 6
     tulos: valittu
   alkupera: tuotu

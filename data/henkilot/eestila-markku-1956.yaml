@@ -563,6 +563,7 @@ vaitteet:
     vuosi: 2011
     alue: Pohjois-Savon vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 67
     tulos: valittu
   alkupera: tuotu
@@ -577,6 +578,7 @@ vaitteet:
     vuosi: 2015
     alue: Savo-Karjalan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 110
     tulos: valittu
   alkupera: tuotu
@@ -591,6 +593,7 @@ vaitteet:
     vuosi: 2019
     alue: Savo-Karjalan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 22
     tulos: valittu
   alkupera: tuotu
@@ -605,6 +608,7 @@ vaitteet:
     vuosi: 2023
     alue: Savo-Karjalan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 2
     tulos: valittu
   alkupera: tuotu

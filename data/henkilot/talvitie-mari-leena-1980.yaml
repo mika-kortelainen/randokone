@@ -381,6 +381,7 @@ vaitteet:
     vuosi: 2011
     alue: Oulun vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 146
     tulos: ei-valittu
   alkupera: tuotu
@@ -395,6 +396,7 @@ vaitteet:
     vuosi: 2015
     alue: Oulun vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 112
     tulos: valittu
   alkupera: tuotu
@@ -409,6 +411,7 @@ vaitteet:
     vuosi: 2019
     alue: Oulun vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 135
     tulos: valittu
   alkupera: tuotu
@@ -423,6 +426,7 @@ vaitteet:
     vuosi: 2023
     alue: Oulun vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 176
     tulos: valittu
   alkupera: tuotu

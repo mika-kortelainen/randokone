@@ -560,6 +560,7 @@ vaitteet:
     vuosi: 2011
     alue: Lapin vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 59
     tulos: valittu
   alkupera: tuotu
@@ -574,6 +575,7 @@ vaitteet:
     vuosi: 2015
     alue: Lapin vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 63
     tulos: ei-valittu
   alkupera: tuotu
@@ -588,6 +590,7 @@ vaitteet:
     vuosi: 2019
     alue: Lapin vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 91
     tulos: valittu
   alkupera: tuotu
@@ -602,6 +605,7 @@ vaitteet:
     vuosi: 2023
     alue: Lapin vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 88
     tulos: valittu
   alkupera: tuotu

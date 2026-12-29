@@ -854,6 +854,7 @@ vaitteet:
     vuosi: 2011
     alue: Vaasan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 156
     tulos: valittu
   alkupera: tuotu
@@ -868,6 +869,7 @@ vaitteet:
     vuosi: 2015
     alue: Vaasan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 105
     tulos: valittu
   alkupera: tuotu
@@ -882,6 +884,7 @@ vaitteet:
     vuosi: 2019
     alue: Vaasan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 88
     tulos: valittu
   alkupera: tuotu
@@ -896,6 +899,7 @@ vaitteet:
     vuosi: 2023
     alue: Vaasan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 89
     tulos: valittu
   alkupera: tuotu

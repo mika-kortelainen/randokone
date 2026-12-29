@@ -643,6 +643,7 @@ vaitteet:
     vuosi: 2011
     alue: Vaasan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 89
     tulos: valittu
   alkupera: tuotu
@@ -657,6 +658,7 @@ vaitteet:
     vuosi: 2023
     alue: Uudenmaan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 251
     tulos: valittu
   alkupera: tuotu

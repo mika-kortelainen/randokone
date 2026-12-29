@@ -29,7 +29,7 @@ yhdistamiset:
       numero 25, ikä vaalipäivänä 43, valittu. Vaalipiirissä ei ollut toista
       Riitta-nimistä ehdokasta, jonka ikä sopisi.
     lahde_url: https://api.eduskunta.fi/api/v1/kansanedustajat/1380
-    tekija: Claude (tekoälyavustaja), tarkistettava
+    tekija: Claude (tekoälyavustaja), hyväksynyt mika-kortelainen 29.12.2026 (P37)
     paiva: "2026-12-29"
 
   - tyyppi: aiempi-nimi
@@ -43,7 +43,7 @@ yhdistamiset:
       numero 109, ikä vaalipäivänä 53, valittu. Vaalipiirissä ei ollut toista
       Hanna-nimistä ehdokasta, jonka ikä sopisi.
     lahde_url: https://api.eduskunta.fi/api/v1/kansanedustajat/1433
-    tekija: Claude (tekoälyavustaja), tarkistettava
+    tekija: Claude (tekoälyavustaja), hyväksynyt mika-kortelainen 29.12.2026 (P37)
     paiva: "2026-12-29"
 
   - tyyppi: aiempi-nimi
@@ -57,7 +57,7 @@ yhdistamiset:
       vastaa ehdokasta Hanna Laine, SDP, numero 11, ikä vaalipäivänä 51. Vaalipiirissä
       ei ollut toista Hanna-nimistä ehdokasta, jonka ikä sopisi.
     lahde_url: https://api.eduskunta.fi/api/v1/kansanedustajat/911829
-    tekija: Claude (tekoälyavustaja), tarkistettava
+    tekija: Claude (tekoälyavustaja), hyväksynyt mika-kortelainen 29.12.2026 (P37)
     paiva: "2026-12-29"
 
   - tyyppi: ehdokas
@@ -72,5 +72,5 @@ yhdistamiset:
       eduskuntaryhmään 17.4.2019 alkaen ja hänen edustajantoimensa on jatkunut
       katkeamatta, joten hän on valituksi tullut ehdokas 161.
     lahde_url: https://api.eduskunta.fi/api/v1/kansanedustajat/1454
-    tekija: Claude (tekoälyavustaja), tarkistettava
+    tekija: Claude (tekoälyavustaja), hyväksynyt mika-kortelainen 29.12.2026 (P37)
     paiva: "2026-12-29"

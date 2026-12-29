@@ -308,6 +308,7 @@ vaitteet:
     vuosi: 2011
     alue: Vaasan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 21
     tulos: ei-valittu
   alkupera: tuotu
@@ -322,6 +323,7 @@ vaitteet:
     vuosi: 2015
     alue: Vaasan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 74
     tulos: varasijalla
   alkupera: tuotu
@@ -336,6 +338,7 @@ vaitteet:
     vuosi: 2019
     alue: Vaasan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 14
     tulos: valittu
   alkupera: tuotu
@@ -350,6 +353,7 @@ vaitteet:
     vuosi: 2023
     alue: Vaasan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 139
     tulos: valittu
   alkupera: tuotu

@@ -274,6 +274,7 @@ vaitteet:
     vuosi: 2015
     alue: Varsinais-Suomen vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 149
     tulos: varasijalla
   alkupera: tuotu
@@ -288,6 +289,7 @@ vaitteet:
     vuosi: 2019
     alue: Varsinais-Suomen vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 35
     tulos: valittu
   alkupera: tuotu
@@ -302,6 +304,7 @@ vaitteet:
     vuosi: 2023
     alue: Varsinais-Suomen vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 81
     tulos: varasijalla
   alkupera: tuotu

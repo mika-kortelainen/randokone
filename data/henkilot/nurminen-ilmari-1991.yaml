@@ -288,6 +288,7 @@ vaitteet:
     vuosi: 2015
     alue: Pirkanmaan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 51
     tulos: valittu
   alkupera: tuotu
@@ -302,6 +303,7 @@ vaitteet:
     vuosi: 2019
     alue: Pirkanmaan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 55
     tulos: valittu
   alkupera: tuotu
@@ -316,6 +318,7 @@ vaitteet:
     vuosi: 2023
     alue: Pirkanmaan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 18
     tulos: valittu
   alkupera: tuotu

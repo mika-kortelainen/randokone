@@ -449,6 +449,7 @@ vaitteet:
     vuosi: 2011
     alue: Pohjois-Savon vaalipiiri
     puolue: KD
+    puoluetunniste: '9'
     numero: 113
     tulos: ei-valittu
   alkupera: tuotu
@@ -463,6 +464,7 @@ vaitteet:
     vuosi: 2015
     alue: Savo-Karjalan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 15
     tulos: ei-valittu
   alkupera: tuotu
@@ -477,6 +479,7 @@ vaitteet:
     vuosi: 2019
     alue: Savo-Karjalan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 95
     tulos: valittu
   alkupera: tuotu
@@ -491,6 +494,7 @@ vaitteet:
     vuosi: 2023
     alue: Savo-Karjalan vaalipiiri
     puolue: PS
+    puoluetunniste: '23'
     numero: 41
     tulos: valittu
   alkupera: tuotu

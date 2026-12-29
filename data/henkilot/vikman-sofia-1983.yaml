@@ -579,6 +579,7 @@ vaitteet:
     vuosi: 2011
     alue: Pirkanmaan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 99
     tulos: valittu
   alkupera: tuotu
@@ -593,6 +594,7 @@ vaitteet:
     vuosi: 2015
     alue: Pirkanmaan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 116
     tulos: valittu
   alkupera: tuotu
@@ -607,6 +609,7 @@ vaitteet:
     vuosi: 2019
     alue: Pirkanmaan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 41
     tulos: valittu
   alkupera: tuotu
@@ -621,6 +624,7 @@ vaitteet:
     vuosi: 2023
     alue: Pirkanmaan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 96
     tulos: valittu
   alkupera: tuotu

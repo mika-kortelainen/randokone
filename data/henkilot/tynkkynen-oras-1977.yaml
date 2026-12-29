@@ -488,6 +488,7 @@ vaitteet:
     vuosi: 2011
     alue: Pirkanmaan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 118
     tulos: valittu
   alkupera: tuotu
@@ -502,6 +503,7 @@ vaitteet:
     vuosi: 2019
     alue: Pirkanmaan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 213
     tulos: varasijalla
   alkupera: tuotu
@@ -516,6 +518,7 @@ vaitteet:
     vuosi: 2023
     alue: Pirkanmaan vaalipiiri
     puolue: VIHR
+    puoluetunniste: '13'
     numero: 75
     tulos: valittu
   alkupera: tuotu

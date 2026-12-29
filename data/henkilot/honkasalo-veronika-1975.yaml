@@ -268,6 +268,7 @@ vaitteet:
     vuosi: 2015
     alue: Helsingin vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 29
     tulos: varasijalla
   alkupera: tuotu
@@ -282,6 +283,7 @@ vaitteet:
     vuosi: 2019
     alue: Helsingin vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 7
     tulos: valittu
   alkupera: tuotu
@@ -296,6 +298,7 @@ vaitteet:
     vuosi: 2023
     alue: Helsingin vaalipiiri
     puolue: VAS
+    puoluetunniste: '15'
     numero: 70
     tulos: valittu
   alkupera: tuotu

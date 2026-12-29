@@ -787,6 +787,7 @@ vaitteet:
     vuosi: 2011
     alue: Lapin vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 81
     tulos: valittu
   alkupera: tuotu
@@ -801,6 +802,7 @@ vaitteet:
     vuosi: 2015
     alue: Lapin vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 11
     tulos: valittu
   alkupera: tuotu
@@ -815,6 +817,7 @@ vaitteet:
     vuosi: 2019
     alue: Lapin vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 43
     tulos: valittu
   alkupera: tuotu
@@ -829,6 +832,7 @@ vaitteet:
     vuosi: 2023
     alue: Lapin vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 24
     tulos: valittu
   alkupera: tuotu

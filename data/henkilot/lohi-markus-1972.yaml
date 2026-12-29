@@ -638,6 +638,7 @@ vaitteet:
     vuosi: 2011
     alue: Lapin vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 21
     tulos: valittu
   alkupera: tuotu
@@ -652,6 +653,7 @@ vaitteet:
     vuosi: 2015
     alue: Lapin vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 81
     tulos: valittu
   alkupera: tuotu
@@ -666,6 +668,7 @@ vaitteet:
     vuosi: 2019
     alue: Lapin vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 15
     tulos: valittu
   alkupera: tuotu
@@ -680,6 +683,7 @@ vaitteet:
     vuosi: 2023
     alue: Lapin vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 82
     tulos: valittu
   alkupera: tuotu

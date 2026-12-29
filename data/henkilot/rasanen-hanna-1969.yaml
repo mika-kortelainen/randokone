@@ -291,6 +291,7 @@ vaitteet:
     vuosi: 2015
     alue: Savo-Karjalan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 88
     tulos: ei-valittu
   alkupera: tuotu
@@ -305,6 +306,7 @@ vaitteet:
     vuosi: 2019
     alue: Savo-Karjalan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 39
     tulos: valittu
   alkupera: tuotu
@@ -319,6 +321,7 @@ vaitteet:
     vuosi: 2023
     alue: Savo-Karjalan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 109
     tulos: valittu
   alkupera: tuotu

@@ -232,6 +232,7 @@ vaitteet:
     vuosi: 2015
     alue: Uudenmaan vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 298
     tulos: valittu
   alkupera: tuotu
@@ -246,6 +247,7 @@ vaitteet:
     vuosi: 2019
     alue: Uudenmaan vaalipiiri
     puolue: Nyt
+    puoluetunniste: '0221'
     numero: 470
     tulos: valittu
   alkupera: tuotu
@@ -260,6 +262,7 @@ vaitteet:
     vuosi: 2023
     alue: Uudenmaan vaalipiiri
     puolue: LIIK
+    puoluetunniste: '40'
     numero: 125
     tulos: valittu
   alkupera: tuotu

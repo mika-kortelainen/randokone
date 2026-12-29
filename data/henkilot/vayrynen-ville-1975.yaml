@@ -305,6 +305,7 @@ vaitteet:
     vuosi: 2019
     alue: Keski-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 119
     tulos: varasijalla
   alkupera: tuotu
@@ -319,6 +320,7 @@ vaitteet:
     vuosi: 2023
     alue: Keski-Suomen vaalipiiri
     puolue: KOK
+    puoluetunniste: '4'
     numero: 15
     tulos: valittu
   alkupera: tuotu

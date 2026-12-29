@@ -539,6 +539,7 @@ vaitteet:
     vuosi: 2015
     alue: Uudenmaan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 260
     tulos: valittu
   alkupera: tuotu
@@ -553,6 +554,7 @@ vaitteet:
     vuosi: 2019
     alue: Uudenmaan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 289
     tulos: valittu
   alkupera: tuotu
@@ -567,6 +569,7 @@ vaitteet:
     vuosi: 2023
     alue: Uudenmaan vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 240
     tulos: valittu
   alkupera: tuotu

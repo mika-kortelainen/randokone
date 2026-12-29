@@ -381,6 +381,7 @@ vaitteet:
     vuosi: 2011
     alue: Uudenmaan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 226
     tulos: ei-valittu
   alkupera: tuotu
@@ -395,6 +396,7 @@ vaitteet:
     vuosi: 2015
     alue: Uudenmaan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 388
     tulos: valittu
   alkupera: tuotu
@@ -409,6 +411,7 @@ vaitteet:
     vuosi: 2019
     alue: Uudenmaan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 141
     tulos: varasijalla
   alkupera: tuotu
@@ -423,6 +426,7 @@ vaitteet:
     vuosi: 2023
     alue: Uudenmaan vaalipiiri
     puolue: KESK
+    puoluetunniste: '2'
     numero: 396
     tulos: valittu
   alkupera: tuotu

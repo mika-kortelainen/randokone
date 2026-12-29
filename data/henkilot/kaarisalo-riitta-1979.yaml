@@ -426,6 +426,7 @@ vaitteet:
     vuosi: 2011
     alue: Keski-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 52
     tulos: ei-valittu
   alkupera: tuotu
@@ -440,6 +441,7 @@ vaitteet:
     vuosi: 2015
     alue: Keski-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 83
     tulos: varasijalla
   alkupera: tuotu
@@ -454,6 +456,7 @@ vaitteet:
     vuosi: 2019
     alue: Keski-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 126
     tulos: valittu
   alkupera: tuotu
@@ -468,6 +471,7 @@ vaitteet:
     vuosi: 2023
     alue: Keski-Suomen vaalipiiri
     puolue: SDP
+    puoluetunniste: '1'
     numero: 25
     tulos: valittu
   alkupera: tuotu
