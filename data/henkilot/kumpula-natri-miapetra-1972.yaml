@@ -73,6 +73,30 @@ vaitteet:
     nimi: Eduskunnan avoin data, kansanedustajat
     url: https://api.eduskunta.fi/api/v1/kansanedustajat/807
     haettu: '2026-12-29'
+- ominaisuus: edustajantoimen_keskeytys
+  arvo:
+    toimielin: eduskunta
+    syy: Europarlamentin jäsenyys
+  alkaen: '2014-07-01'
+  paattyen: '2015-04-21'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/807
+    haettu: '2026-12-29'
+- ominaisuus: edustajantoimen_keskeytys
+  arvo:
+    toimielin: eduskunta
+    syy: Europarlamentin jäsenyys
+  alkaen: '2023-04-05'
+  paattyen: '2024-07-16'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/807
+    haettu: '2026-12-29'
 - ominaisuus: tutkinto
   arvo:
     nimi: BSc (insinööri)

@@ -71,6 +71,18 @@ vaitteet:
     nimi: Eduskunnan avoin data, kansanedustajat
     url: https://api.eduskunta.fi/api/v1/kansanedustajat/1333
     haettu: '2026-12-29'
+- ominaisuus: edustajantoimen_keskeytys
+  arvo:
+    toimielin: eduskunta
+    syy: Europarlamentin jäsenyys
+  alkaen: '2019-07-02'
+  paattyen: '2023-04-04'
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1333
+    haettu: '2026-12-29'
 - ominaisuus: tutkinto
   arvo:
     nimi: kasvatustieteen maisteri
