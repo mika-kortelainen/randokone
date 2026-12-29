@@ -164,7 +164,7 @@ Aiempien vaalien ehdokasluetteloissa on tuhansia henkilöitä, joista suurin osa
 - `ehdokkuus`-väitteet niille henkilöille, joilla on henkilötiedosto
 - tuonnin tiedot (`data/tuotu/vaalit/<vaali>.json`): lähdeosoitteet, tiedostojen SHA-256-tiivisteet, määrät ja yhdistämisen tulos. Tiedoissa ei ole muiden ehdokkaiden nimiä.
 
-Ehdotus, katso päätösloki E22.
+Päätetty, katso päätösloki P36.
 
 ### Yhdistämisen tulos
 
@@ -177,7 +177,7 @@ Ehdotus, katso päätösloki E22.
 | 2015 | 140 |
 | 2011 | 82 |
 
-Vuonna 2023 kaikkien 219:n pitää löytyä, koska jokainen heistä oli ehdolla. Automaattinen yhdistäminen löysi 215. Loput neljä ovat tiedostossa `data/yhdistamiset.yaml` perusteluineen: kolme nimenmuutosta ja yksi tapaus, jossa samassa vaalipiirissä oli kaksi samannimistä ja samanikäistä ehdokasta. Ne ovat ehdotuksia ja odottavat tarkistusta (päätösloki E23).
+Vuonna 2023 kaikkien 219:n pitää löytyä, koska jokainen heistä oli ehdolla. Automaattinen yhdistäminen löysi 215. Loput neljä ovat tiedostossa `data/yhdistamiset.yaml` perusteluineen: kolme nimenmuutosta ja yksi tapaus, jossa samassa vaalipiirissä oli kaksi samannimistä ja samanikäistä ehdokasta. Ne on hyväksytty (päätösloki P37).
 
 Laatutarkistus: tuonti listaa henkilöt, joiden edustajakausi alkoi 30 päivän sisällä vaaleista mutta joille ei löytynyt ehdokkuutta. Lista on kaikissa neljässä vaalissa tyhjä.
 
@@ -185,7 +185,22 @@ Tunnettu rajoitus: jos henkilö on vaihtanut nimeä ja ollut aiemmin ehdolla tul
 
 ### Puolueen vaihtuminen
 
-219 henkilöstä yhdeksän on ollut eri vaaleissa eri listalla. Osa on aitoja siirtymiä puolueesta toiseen, osa saman liikkeen nimenmuutoksia tai rekisteröitymisiä (esimerkiksi valitsijayhdistyksestä puolueeksi). Rekisterin pysyvä puoluetunniste ei erota näitä toisistaan. Ehdotus käsittelystä: päätösloki E24.
+Päätetty (P38): vaihto lasketaan peräkkäisten eduskuntavaalien ehdokkuuksista. Kaksi ehdokkuutta ovat samalla listalla, jos lyhenne on sama, rekisterin pysyvä puoluetunniste on sama tai listat on kirjattu samaksi liikkeeksi tiedostossa `laskenta/listat.yaml`. Laskenta on tiedostossa `laskenta/puolueet.py`.
+
+Tulos 219 henkilötiedostolla:
+
+| Tulos | Henkilöitä |
+| --- | --- |
+| ei vaihtoa | 210 |
+| vähintään yksi vaihto | 8 |
+| ei laskettavissa | 1 |
+
+Havaintoja:
+
+- Liike Nyt oli vuonna 2019 valitsijayhdistysten lista (lyhenne Nyt) ja vuonna 2023 rekisteröity puolue (LIIK). Pysyvä puoluetunniste on eri, joten vastaavuus on kirjattu taulukkoon lähteineen.
+- Ahvenanmaan vaalipiirin listat ÅS (2015) ja FÅ (2019, 2023) ovat puolueiden yhteislistoja, joiden kokoonpano on vaihdellut. Ne eivät ole sama liike eivätkä puolueita, joten niistä ei voi päätellä vaihtoa. Yhteislistan ehdokkuus jätetään laskennasta pois, ja Ahvenanmaan edustajan tulos on "ei laskettavissa". Ehdotus, katso päätösloki E26. Liittyy avoimeen kysymykseen A9.
+
+Rajoitus: laskenta näkee vain sen, millä listalla henkilö oli ehdolla. Vaalikauden aikana tapahtunut eduskuntaryhmän vaihto ei näy ehdokkuuksista ennen seuraavia vaaleja. Eduskuntaryhmät näkyvät kortissa erikseen `eduskuntaryhma`-väitteinä päivämäärineen.
 
 Vaihtoehtoinen lähde: Tilastokeskuksen StatFin-tietokanta (pxdata.stat.fi, taulut `evaa` ja `kvaa`). Ensisijainen lähde on oikeusministeriön tulospalvelu, koska se on alkuperäinen rekisteri.
 

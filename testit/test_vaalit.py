@@ -13,6 +13,7 @@ from tuonti.vaalit import (
     S_KOTIKUNTA,
     S_NUMERO,
     S_PUOLUE,
+    S_PUOLUETUNNISTE,
     S_SUKUNIMI,
     S_VAALIPIIRINRO,
     S_VALINTATIETO,
@@ -45,6 +46,7 @@ def _rivi(piiri, numero, etunimi, sukunimi, ika, puolue, valinta, tyyppi="V", sa
     rivi[S_VAALIPIIRINRO] = piiri
     rivi[S_ALUETYYPPI] = tyyppi
     rivi[S_PUOLUE] = f"{puolue}  "
+    rivi[S_PUOLUETUNNISTE] = "23" if puolue == "ESIM" else "0451"
     rivi[S_NUMERO] = f"{numero:04d}"
     rivi[S_ALUE] = f"Vaalipiiri {piiri}          "
     rivi[S_ETUNIMI] = f"{etunimi}   "
@@ -189,7 +191,8 @@ def test_tuonti_lisaa_ehdokkuuden_ja_sailyttaa_muut_vaitteet(tmp_path):
     erkki = lataa_yaml(henkilot / "esimerkki-erkki-1970.yaml")
     ehdokkuudet = [v for v in erkki["vaitteet"] if v["ominaisuus"] == "ehdokkuus"]
     assert ehdokkuudet[0]["arvo"] == {"vaali": "eduskuntavaalit", "vuosi": 2023,
-                                      "alue": "Vaalipiiri 01", "puolue": "ESIM", "numero": 2,
+                                      "alue": "Vaalipiiri 01", "puolue": "ESIM",
+                                      "puoluetunniste": "23", "numero": 2,
                                       "tulos": "valittu"}
     assert ehdokkuudet[0]["lahde"]["tyyppi"] == "virallinen-rekisteri"
     assert ehdokkuudet[0]["lahde"]["url"].endswith("EKV-2023/fi/ehd_maa.csv")

@@ -64,7 +64,7 @@ PALVELU = "https://tulospalvelu.vaalit.fi"
 MERKISTO = "iso-8859-1"
 
 # Sarakkeet tiedostokuvauksen mukaan (nollasta alkaen).
-S_VAALIPIIRINRO, S_ALUETYYPPI, S_PUOLUE, S_NUMERO, S_ALUE = 1, 3, 11, 14, 15
+S_VAALIPIIRINRO, S_ALUETYYPPI, S_PUOLUETUNNISTE, S_PUOLUE, S_NUMERO, S_ALUE = 1, 3, 7, 11, 14, 15
 S_ETUNIMI, S_SUKUNIMI, S_IKA, S_AMMATTI, S_KOTIKUNTA = 17, 18, 20, 21, 23
 S_VALINTATIETO = 38
 TULOKSET = {"1": "valittu", "2": "varasijalla", "3": "ei-valittu"}
@@ -113,6 +113,7 @@ class Ehdokas:
     vaalipiirinro: str
     alue: str
     puolue: str
+    puoluetunniste: str
     numero: int
     etunimi: str
     sukunimi: str
@@ -136,6 +137,7 @@ def lue_ehdokkaat(sisalto: bytes) -> list[Ehdokas]:
             vaalipiirinro=rivi[S_VAALIPIIRINRO].strip(),
             alue=rivi[S_ALUE].strip(),
             puolue=rivi[S_PUOLUE].strip(),
+            puoluetunniste=rivi[S_PUOLUETUNNISTE].strip(),
             numero=int(rivi[S_NUMERO]),
             etunimi=rivi[S_ETUNIMI].strip(),
             sukunimi=rivi[S_SUKUNIMI].strip(),
@@ -301,6 +303,7 @@ def ehdokkuusvaite(vaali: Vaali, ehdokas: Ehdokas, tulos: str, haettu: str) -> d
             "vuosi": vaali.vuosi,
             "alue": ehdokas.alue,
             "puolue": ehdokas.puolue,
+            "puoluetunniste": ehdokas.puoluetunniste,
             "numero": ehdokas.numero,
             "tulos": tulos,
         },

@@ -45,15 +45,16 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P33 | 29.12.2026 | Äänestysten raakavientiä ei tallenneta repositorioon. Tallennetaan tiivis muoto, raakaviennin SHA-256-tiiviste ja jokaisen äänestyksen lähdeosoite. Poikkeus tuonnin sääntöön 3. (ent. E19) |
 | P34 | 29.12.2026 | Kuluvan vaalikauden ryhmälinjalaskentaan otetaan äänestykset 5.4.2023 alkaen. Mitätöidyt äänestykset jätetään pois. (ent. E20) |
 | P35 | 29.12.2026 | Myös vaalikauden aikana eduskunnasta poistuneet edustajat tuodaan, koska he voivat olla ehdolla 2027. (ent. E21) |
+| P36 | 29.12.2026 | Aiempien vaalien koko ehdokasluetteloita ei tallenneta repositorioon. Tallennetaan vain olemassa olevien henkilötiedostojen ehdokkuudet sekä tuonnin tiedot tarkistussummineen. (ent. E22) |
+| P37 | 29.12.2026 | Neljä käsin tehtyä yhdistämistä hyväksytty: Kaarisalo (aiemmin Mäkinen), Räsänen (aiemmin Huttunen), Laine-Nousimaa (aiemmin Laine) ja Janne Heikkinen (Oulun vaalipiirin ehdokas 161 vuonna 2023). (ent. E23) |
+| P38 | 29.12.2026 | Puolueen vaihtuminen lasketaan peräkkäisten eduskuntavaalien ehdokkuuksien listoista. Saman liikkeen eri nimet kirjataan julkiseen taulukkoon `laskenta/listat.yaml`, eikä niitä lasketa vaihdoiksi. `ehdokkuus`-arvoon tallennetaan rekisterin pysyvä puoluetunniste. (ent. E24) |
+| P39 | 29.12.2026 | Vuoden 2027 ehdokasrekisterin merkinnät istuvista luottamustehtävistä tuodaan `luottamustehtava`-väitteiksi. Aiempien vaalien merkintöjä ei tuoda. (ent. E25) |
 
 ## Ehdotus
 
 | Nro | Ehdotus | Dokumentti |
 | --- | --- | --- |
-| E22 | Aiempien vaalien koko ehdokasluetteloita ei tallenneta repositorioon. Tallennetaan vain olemassa olevien henkilötiedostojen ehdokkuudet sekä tuonnin tiedot tarkistussummineen. | 03 |
-| E23 | Neljä käsin tehtyä yhdistämistä tiedostossa `data/yhdistamiset.yaml`: Kaarisalo (aiemmin Mäkinen), Räsänen (aiemmin Huttunen), Laine-Nousimaa (aiemmin Laine) ja Janne Heikkinen (kaksi samannimistä ehdokasta Oulun vaalipiirissä 2023). | 03 |
-| E24 | Puolueen vaihtuminen lasketaan ehdokkuuksien listoista. Saman liikkeen nimenmuutokset ja rekisteröitymiset kirjataan julkiseen vastaavuustaulukkoon, jotta niitä ei lasketa vaihdoiksi. Lisäksi `ehdokkuus`-arvoon lisätään rekisterin pysyvä puoluetunniste. | 02, 03 |
-| E25 | Vuoden 2027 ehdokasrekisterin merkinnät (istuva kansanedustaja, kunnanvaltuutettu, aluevaltuutettu, europarlamentaarikko) tuodaan `luottamustehtava`-väitteiksi. Aiempien vaalien merkintöjä ei tuoda, koska niillä ei ole päättymispäivää. | 03 |
+| E26 | Ahvenanmaan vaalipiirin listat (ÅS 2015, FÅ 2019 ja 2023) ovat puolueiden yhteislistoja, eivät puolueita, ja niiden kokoonpano on vaihdellut. Niitä ei kirjata samaksi liikkeeksi. Yhteislistan ehdokkuus jätetään vaihtolaskennasta pois, ja tulos on "ei laskettavissa". Tarkentaa päätöstä P38. | 03 |
 
 ## Avoin
 
