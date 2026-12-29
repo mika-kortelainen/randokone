@@ -1,17 +1,76 @@
 # Käsin tehdyt henkilöiden yhdistämiset eri vaalien välillä.
 #
-# Automaattinen yhdistäminen tehdään vain, kun nimi ja syntymävuosi täsmäävät
-# (docs/02-tietomalli.md). Kaikki muut yhdistämiset kirjataan tähän perusteluineen.
-# Epävarma tapaus jätetään yhdistämättä.
+# Automaattinen yhdistäminen tehdään vain, kun nimi täsmää, ikä sopii syntymävuoteen
+# ja vastine on yksiselitteinen (docs/02-tietomalli.md, päätösloki P13). Kaikki muut
+# yhdistämiset kirjataan tähän perusteluineen. Epävarma tapaus jätetään yhdistämättä.
 #
-# Muoto:
-#   - tunniste: sukunimi-etunimi-1975
-#     yhdistetty:
-#       - lahde: eduskuntavaalit-2015
-#         nimi_lahteessa: Entinen-Sukunimi Etunimi
-#     perustelu: Nimenmuutos, sama syntymävuosi ja kotikunta.
-#     lahde_url: https://...
-#     tekija: github-tunnus
-#     paiva: 2027-02-01
+# Kaksi tyyppiä:
+#
+#   aiempi-nimi   Henkilö on ollut ehdolla toisella nimellä. Nimi lisätään hakuun
+#                 kaikissa vaaleissa. Iän on silti sovittava ja vastineen oltava
+#                 yksiselitteinen.
+#
+#   ehdokas       Osoittaa yhden vaalin yhden ehdokkaan vaalipiirin numerolla ja
+#                 ehdokasnumerolla. Käytetään, kun samassa vaalissa on kaksi
+#                 samannimistä ja samanikäistä ehdokasta.
+#
+# Jokaisessa merkinnässä on perustelu, lähde, tekijä ja päivä. Merkintä on
+# tietomuutos ja kulkee saman tarkistuksen läpi kuin muutkin.
 
-yhdistamiset: []
+yhdistamiset:
+  - tyyppi: aiempi-nimi
+    tunniste: kaarisalo-riitta-1979
+    etunimi: Riitta
+    sukunimi: Mäkinen
+    perustelu: >-
+      Eduskuntavaaleissa 2023 Keski-Suomen vaalipiirissä ei ollut ehdokasta nimellä
+      Kaarisalo. Edustaja (henkilönumero 1380, syntynyt 1979, Keski-Suomen vaalipiiri,
+      sosialidemokraattinen eduskuntaryhmä) vastaa ehdokasta Riitta Mäkinen, SDP,
+      numero 25, ikä vaalipäivänä 43, valittu. Vaalipiirissä ei ollut toista
+      Riitta-nimistä ehdokasta, jonka ikä sopisi.
+    lahde_url: https://api.eduskunta.fi/api/v1/kansanedustajat/1380
+    tekija: Claude (tekoälyavustaja), hyväksynyt mika-kortelainen 29.12.2026 (P37)
+    paiva: "2026-12-29"
+
+  - tyyppi: aiempi-nimi
+    tunniste: rasanen-hanna-1969
+    etunimi: Hanna
+    sukunimi: Huttunen
+    perustelu: >-
+      Eduskuntavaaleissa 2023 Savo-Karjalan vaalipiirissä ei ollut ehdokasta nimellä
+      Hanna Räsänen. Edustaja (henkilönumero 1433, syntynyt 1969, Savo-Karjalan
+      vaalipiiri, keskustan eduskuntaryhmä) vastaa ehdokasta Hanna Huttunen, KESK,
+      numero 109, ikä vaalipäivänä 53, valittu. Vaalipiirissä ei ollut toista
+      Hanna-nimistä ehdokasta, jonka ikä sopisi.
+    lahde_url: https://api.eduskunta.fi/api/v1/kansanedustajat/1433
+    tekija: Claude (tekoälyavustaja), hyväksynyt mika-kortelainen 29.12.2026 (P37)
+    paiva: "2026-12-29"
+
+  - tyyppi: aiempi-nimi
+    tunniste: laine-nousimaa-hanna-1972
+    etunimi: Hanna
+    sukunimi: Laine
+    perustelu: >-
+      Eduskuntavaaleissa 2023 Pirkanmaan vaalipiirissä ei ollut ehdokasta nimellä
+      Laine-Nousimaa. Edustaja (henkilönumero 911829, syntynyt 1972, Pirkanmaan
+      vaalipiiri, sosialidemokraattinen eduskuntaryhmä, edustajana 13.6.2025 alkaen)
+      vastaa ehdokasta Hanna Laine, SDP, numero 11, ikä vaalipäivänä 51. Vaalipiirissä
+      ei ollut toista Hanna-nimistä ehdokasta, jonka ikä sopisi.
+    lahde_url: https://api.eduskunta.fi/api/v1/kansanedustajat/911829
+    tekija: Claude (tekoälyavustaja), hyväksynyt mika-kortelainen 29.12.2026 (P37)
+    paiva: "2026-12-29"
+
+  - tyyppi: ehdokas
+    tunniste: heikkinen-janne-1990
+    vaali: eduskuntavaalit-2023
+    vaalipiirinro: "12"
+    numero: 161
+    perustelu: >-
+      Oulun vaalipiirissä oli 2023 kaksi ehdokasta nimeltä Janne Heikkinen, molemmat
+      32-vuotiaita vaalipäivänä: KOK numero 161 (valittu) ja KRIP numero 51 (ei
+      valittu). Edustaja (henkilönumero 1454) on kuulunut kansallisen kokoomuksen
+      eduskuntaryhmään 17.4.2019 alkaen ja hänen edustajantoimensa on jatkunut
+      katkeamatta, joten hän on valituksi tullut ehdokas 161.
+    lahde_url: https://api.eduskunta.fi/api/v1/kansanedustajat/1454
+    tekija: Claude (tekoälyavustaja), hyväksynyt mika-kortelainen 29.12.2026 (P37)
+    paiva: "2026-12-29"

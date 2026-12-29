@@ -1,0 +1,22 @@
+{
+  "vaali": "eduskuntavaalit-2023",
+  "nimi": "Eduskuntavaalit 2023, ehdokasasettelu ja tulokset (oikeusministeriö)",
+  "vaalipaiva": "2023-04-02",
+  "haettu": "2026-12-29T09:02:59Z",
+  "ehdokkaat_url": "https://tulospalvelu.vaalit.fi/EKV-2023/fi/ehd_maa.csv",
+  "ehdokkaat_sha256": "1758bf4e5c4d5ac1b029130a63c8a409f21f894e0de7dd74be71af0a01f4cb41",
+  "tulokset_url": "https://tulospalvelu.vaalit.fi/EKV-2023/ekv-2023_ehd_maa.csv.zip",
+  "tulokset_sha256": "a0af4a015ac30b432485026ee83a8b6a6525013b6f39735335368d4cc90e9b3a",
+  "ehdokkaita": 2424,
+  "tulosjakauma": {
+    "ei-valittu": 2151,
+    "valittu": 200,
+    "varasijalla": 73
+  },
+  "henkilotiedostoja": 219,
+  "yhdistetty": 219,
+  "epaselvat": [],
+  "valittu_ilman_ehdokkuutta": [],
+  "kasin_yhdistettyjen_virheet": [],
+  "virheet": {}
+}

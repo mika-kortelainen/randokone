@@ -16,7 +16,7 @@ Ordinary voting advice applications ("vaalikone") match voters to candidates by 
 
 Early build. The documentation in `docs/` is the specification. It is written in Finnish, because the contributors, the candidates and the voters are Finnish.
 
-What exists so far: the data schema and vocabulary, a validator for person files, the party-line calculation, importers for Parliament's open data (MPs and plenary votes), and the CI workflow. The candidate-register importer and the site are not built yet.
+What exists so far: the data schema and vocabulary, a validator for person files, the party-line calculation, importers for Parliament's open data (MPs and plenary votes) and for the official candidate register and results (parliamentary elections 2011 to 2023), and the CI workflow. The site is not built yet.
 
 | Document | Contents |
 | --- | --- |

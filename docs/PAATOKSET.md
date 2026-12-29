@@ -45,18 +45,24 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P33 | 29.12.2026 | Äänestysten raakavientiä ei tallenneta repositorioon. Tallennetaan tiivis muoto, raakaviennin SHA-256-tiiviste ja jokaisen äänestyksen lähdeosoite. Poikkeus tuonnin sääntöön 3. (ent. E19) |
 | P34 | 29.12.2026 | Kuluvan vaalikauden ryhmälinjalaskentaan otetaan äänestykset 5.4.2023 alkaen. Mitätöidyt äänestykset jätetään pois. (ent. E20) |
 | P35 | 29.12.2026 | Myös vaalikauden aikana eduskunnasta poistuneet edustajat tuodaan, koska he voivat olla ehdolla 2027. (ent. E21) |
+| P36 | 29.12.2026 | Aiempien vaalien koko ehdokasluetteloita ei tallenneta repositorioon. Tallennetaan vain olemassa olevien henkilötiedostojen ehdokkuudet sekä tuonnin tiedot tarkistussummineen. (ent. E22) |
+| P37 | 29.12.2026 | Neljä käsin tehtyä yhdistämistä hyväksytty: Kaarisalo (aiemmin Mäkinen), Räsänen (aiemmin Huttunen), Laine-Nousimaa (aiemmin Laine) ja Janne Heikkinen (Oulun vaalipiirin ehdokas 161 vuonna 2023). (ent. E23) |
+| P38 | 29.12.2026 | Puolueen vaihtuminen lasketaan peräkkäisten eduskuntavaalien ehdokkuuksien listoista. Saman liikkeen eri nimet kirjataan julkiseen taulukkoon `laskenta/listat.yaml`, eikä niitä lasketa vaihdoiksi. `ehdokkuus`-arvoon tallennetaan rekisterin pysyvä puoluetunniste. (ent. E24) |
+| P39 | 29.12.2026 | Vuoden 2027 ehdokasrekisterin merkinnät istuvista luottamustehtävistä tuodaan `luottamustehtava`-väitteiksi. Aiempien vaalien merkintöjä ei tuoda. (ent. E25) |
 
 ## Ehdotus
 
-Ei avoimia ehdotuksia.
+| Nro | Ehdotus | Dokumentti |
+| --- | --- | --- |
+| E26 | Ahvenanmaan vaalipiirin listat (ÅS 2015, FÅ 2019 ja 2023) ovat puolueiden yhteislistoja, eivät puolueita, ja niiden kokoonpano on vaihdellut. Niitä ei kirjata samaksi liikkeeksi. Yhteislistan ehdokkuus jätetään vaihtolaskennasta pois, ja tulos on "ei laskettavissa". Tarkentaa päätöstä P38. | 03 |
 
 ## Avoin
 
 | Nro | Kysymys | Tarvitaan viimeistään |
 | --- | --- | --- |
 | A1 | SELVITETTY 29.12.2026. Äänestykset ovat rajapinnassa vuodesta 2008 alkaen (15 949 kpl). Edustajien koulutus on 162:lla ja työura 136:lla 200 nykyisestä edustajasta. Jäljellä: lisenssin vahvistus eduskunnalta. | ennen hiljaista julkaisua |
-| A2 | SELVITETTY 29.12.2026 pääosin. Vuonna 2023 ehdokkaat julkaistiin pakattuna CSV-tiedostona, julkisina ja maksutta. Sama järjestelmä on käytössä 2027. Jäljellä: tiedoston kentät (ikä, luottamustehtävämerkinnät) ohjetiedostosta. | tammikuun viikko 1 |
-| A3 | SELVITETTY 29.12.2026 osittain. Eduskuntavaalit 2011 - 2023 ovat tulospalvelussa CSV-tiedostoina. Kunta- ja aluevaalit 2025 ovat siellä. Jäljellä: kuntavaalit 2012 - 2021, aluevaalit 2022, europarlamenttivaalit. | tammikuun viikko 2 |
+| A2 | SELVITETTY 29.12.2026. Ehdokastiedostossa on ikä vaalipäivänä (ei syntymävuotta) ja merkinnät istuvista luottamustehtävistä. Tuonti on rakennettu ja ajettu vuosien 2011 - 2023 tiedostoilla. Jäljellä: tarkistaa 18.3.2027, ettei muoto ole muuttunut. | 18.3.2027 |
+| A3 | SELVITETTY 29.12.2026 pääosin. Eduskuntavaalit 2011 - 2023 on tuotu. Kuntavaalien 2017 - 2025, aluevaalien 2022 - 2025 ja europarlamenttivaalien 2019 - 2024 tiedostot ovat tulospalvelussa. Jäljellä: niiden tuonti sekä kuntavaalit 2012 ja europarlamenttivaalit 2014. | helmikuu |
 | A4 | SELVITETTY 29.12.2026. trotor/vaalikone on MIT-lisensoitu ja Python-pohjainen. Paremmin sopiva lapanti/eduskuntapaatokset on AGPL-3.0. Molempia voi käyttää. Katso E17. | valmis |
 | A5 | Sivuston tarkka toteutustyökalu. | tammikuun viikko 4 |
 | A6 | Juristin arvio: henkilötietojen käsittelyn peruste, julkaisijan velvoitteet, ylläpitäjän vastuu. | ennen avausta 18.3. |

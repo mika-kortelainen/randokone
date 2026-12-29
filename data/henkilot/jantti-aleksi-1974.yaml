@@ -332,3 +332,48 @@ vaitteet:
     nimi: Eduskunnan avoin data, kansanedustajat
     url: https://api.eduskunta.fi/api/v1/kansanedustajat/1513
     haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2011
+    alue: Pirkanmaan vaalipiiri
+    puolue: KOK
+    puoluetunniste: '4'
+    numero: 87
+    tulos: ei-valittu
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2011, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/EKV-2011/fi/ehd_maa.csv
+    haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2015
+    alue: Pirkanmaan vaalipiiri
+    puolue: KOK
+    puoluetunniste: '4'
+    numero: 102
+    tulos: ei-valittu
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2015, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/E-2015/fi/ehd_maa.csv
+    haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2023
+    alue: Pirkanmaan vaalipiiri
+    puolue: KOK
+    puoluetunniste: '4'
+    numero: 85
+    tulos: valittu
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2023, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/EKV-2023/fi/ehd_maa.csv
+    haettu: '2026-12-29'

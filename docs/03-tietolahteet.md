@@ -9,9 +9,9 @@ Tämä dokumentti kertoo, mistä tiedot tulevat ja miten ne tuodaan. Lähteet on
 | Kansanedustajien perustiedot | api.eduskunta.fi | kaikki edustajat vuodesta 1907 | selvitetty |
 | Koulutus, työura, luottamustehtävät | api.eduskunta.fi | vain edustajat | selvitetty, rakenne alla |
 | Täysistuntoäänestykset | api.eduskunta.fi | vuodesta 2008 alkaen | selvitetty |
-| Ehdokkaat 2027 | tulospalvelu.vaalit.fi, CSV | kaikki ehdokkaat | muoto tunnetaan vuodesta 2023, kentät TARKISTETTAVA |
-| Aiemmat eduskuntavaalit | tulospalvelu.vaalit.fi, CSV | 2011, 2015, 2019, 2023 | tiedostot olemassa |
-| Kunta-, alue- ja europarlamenttivaalit | tulospalvelu.vaalit.fi ja Tilastokeskus | osittain varmistettu | TARKISTETTAVA vuosittain |
+| Ehdokkaat 2027 | tulospalvelu.vaalit.fi, CSV | kaikki ehdokkaat | muoto ja kentät selvitetty vuoden 2023 tiedostosta |
+| Aiemmat eduskuntavaalit | tulospalvelu.vaalit.fi, CSV | 2011, 2015, 2019, 2023 | tuotu |
+| Kunta-, alue- ja europarlamenttivaalit | tulospalvelu.vaalit.fi | tiedostot olemassa, katso alla | tuonti tekemättä |
 
 ## Eduskunnan avoin data
 
@@ -118,12 +118,22 @@ Oikeusministeriön tieto- ja tulospalvelu julkaisi vuoden 2023 ehdokkaat ja puol
 - Tiedostot ovat puolipisteellä eroteltuja, ilman otsikkoriviä. Otsikkorivit ja kenttäkuvaus ovat erillisissä ohjetiedostoissa samalla sivulla.
 - Verkkosivun ehdokaslista näyttää ehdokasnumeron, nimen, ammatin ja kotikunnan.
 
-TARKISTETTAVA ohjetiedostosta "Ohje ehdokkaat":
+Kentät, tarkistettu tiedostokuvauksesta ja vuoden 2023 tiedostosta 29.12.2026:
 
-- onko tiedostossa ikä vaalipäivänä tai syntymävuosi
-- onko tiedostossa merkintä siitä, onko ehdokas kansanedustaja, kunnanvaltuutettu, aluevaltuutettu tai europarlamentaarikko. Jos on, luottamustehtävät saadaan suoraan virallisesta rekisteristä.
+| Tieto | Tiedostossa | Huomio |
+| --- | --- | --- |
+| Nimi, ehdokasnumero, vaalipiiri, puolue tai lista | on | Etunimi voi olla muodossa `Kike (Ritva)` tai `Ritva "Kike"`. |
+| Ikä vaalipäivänä | on | Syntymävuotta ei ole. Syntymävuosi tunnetaan vain vuoden tarkkuudella. |
+| Ammatti | on | Kuvauksen mukaan vapaateksti, ehdokkaan itse ilmoittama. |
+| Kotikunta | on | Kuntakoodi ja nimi. |
+| Istuva kansanedustaja, kunnanvaltuutettu, aluevaltuutettu, europarlamentaarikko | on | Neljä merkintää. Luottamustehtävät saadaan siis suoraan rekisteristä. |
+| Pysyvä puoluetunniste | on | Pysyy samana rekisteröidyillä puolueilla. Ei pysy, kun valitsijayhdistys rekisteröityy puolueeksi tai lista vaihtaa nimeä. |
+| Sukupuoli, ehdokkaan kieli | on | Ei tuoda. Eivät kuulu sanastoon. |
+| Valintatieto | tulostiedostossa | Vaalipiiritason rivillä: valittu, varalla, ei valittu. |
 
-Jos tiedostossa on ikä eikä syntymävuotta, syntymävuosi tunnetaan vain vuoden tarkkuudella. Henkilöiden yhdistämisessä hyväksytään silloin yhden vuoden ero, ja kortissa näytetään ikä sellaisena kuin rekisteri sen antaa.
+Tiedostot ovat ISO-8859-1-merkistössä, puolipisteellä eroteltuja, ilman otsikkoriviä.
+
+Ehdokasasettelutiedosto (`fi/ehd_maa.csv`) sisältää yhden rivin ehdokasta kohden. Tulostiedosto (`..._ehd_maa.csv.zip`) sisältää rivin ehdokasta ja aluetta kohden ja on purettuna noin 300 megatavua, joten se luetaan suoraan pakkauksesta.
 
 ### Vuosi 2027
 
@@ -138,16 +148,61 @@ Tuontiskripti kirjoitetaan ja testataan vuoden 2023 tiedostolla. 18.3. jää tar
 
 Puolueenvaihdot, ensikertalaisuus ja aiemmat valinnat lasketaan aiempien vaalien ehdokaslistoista ja tuloksista. Tavoitekattavuus on päätetty (P25): vuodesta 2011 alkaen.
 
-| Vaalit | Vuodet | Tila |
+| Vaalit | Vuodet | Tila 29.12.2026 |
 | --- | --- | --- |
-| Eduskuntavaalit | 2011, 2015, 2019, 2023 | Tulospalvelussa pakatut CSV-tiedostot kaikilta neljältä vuodelta. Hakemistot: `EKV-2011`, `E-2015`, `EKV-2019`, `EKV-2023`. Tiedostonimet vaihtelevat vuosittain. |
-| Kuntavaalit | 2012, 2017, 2021, 2025 | 2025 on tulospalvelussa (`KV-2025`). Muut vuodet TARKISTETTAVA. |
-| Aluevaalit | 2022, 2025 | 2025 on tulospalvelussa (`AV-2025`). 2022 TARKISTETTAVA. |
-| Europarlamenttivaalit | 2014, 2019, 2024 | TARKISTETTAVA. |
+| Eduskuntavaalit | 2011, 2015, 2019, 2023 | Tuotu. Kaikki neljä tiedostoa jäsentyvät samalla tavalla, ja jokaisessa on 200 valittua. |
+| Kuntavaalit | 2017, 2021, 2025 | Tiedostot ovat tulospalvelussa. Tuonti tekemättä. Vuosi 2012 tarkistamatta. |
+| Aluevaalit | 2022, 2025 | Tiedostot ovat tulospalvelussa. Tuonti tekemättä. |
+| Europarlamenttivaalit | 2019, 2024 | Tiedostot ovat tulospalvelussa. Tuonti tekemättä. Vuosi 2014 tarkistamatta. |
 
-Vaihtoehtoinen lähde: Tilastokeskuksen StatFin-tietokanta (pxdata.stat.fi, taulut `evaa` ja `kvaa`) sisältää ehdokkaat ja äänimäärät. Projekti trotor/vaalikone tuo ehdokkaat sieltä.
+Kunta- ja aluevaalien tiedostoista on tarkistettu vain, että ne ovat olemassa. Niiden aluejako on toinen (kunta ja hyvinvointialue), joten tuonti vaatii oman käsittelynsä.
 
-Ensisijainen lähde on oikeusministeriön tulospalvelu, koska se on alkuperäinen rekisteri. Tilastokeskusta käytetään, jos jonkin vuoden tiedostoja ei tulospalvelusta löydy.
+### Mitä aiemmista vaaleista tallennetaan
+
+Aiempien vaalien ehdokasluetteloissa on tuhansia henkilöitä, joista suurin osa ei ole ehdolla 2027. Koko luetteloita ei tallenneta repositorioon. Tiedostot haetaan lähteestä, ja repositorioon tallennetaan vain
+
+- `ehdokkuus`-väitteet niille henkilöille, joilla on henkilötiedosto
+- tuonnin tiedot (`data/tuotu/vaalit/<vaali>.json`): lähdeosoitteet, tiedostojen SHA-256-tiivisteet, määrät ja yhdistämisen tulos. Tiedoissa ei ole muiden ehdokkaiden nimiä.
+
+Päätetty, katso päätösloki P36.
+
+### Yhdistämisen tulos
+
+219 henkilötiedostoa (nykyiset ja vaalikaudella poistuneet edustajat):
+
+| Vaalit | Yhdistetty |
+| --- | --- |
+| 2023 | 219 |
+| 2019 | 171 |
+| 2015 | 140 |
+| 2011 | 82 |
+
+Vuonna 2023 kaikkien 219:n pitää löytyä, koska jokainen heistä oli ehdolla. Automaattinen yhdistäminen löysi 215. Loput neljä ovat tiedostossa `data/yhdistamiset.yaml` perusteluineen: kolme nimenmuutosta ja yksi tapaus, jossa samassa vaalipiirissä oli kaksi samannimistä ja samanikäistä ehdokasta. Ne on hyväksytty (päätösloki P37).
+
+Laatutarkistus: tuonti listaa henkilöt, joiden edustajakausi alkoi 30 päivän sisällä vaaleista mutta joille ei löytynyt ehdokkuutta. Lista on kaikissa neljässä vaalissa tyhjä.
+
+Tunnettu rajoitus: jos henkilö on vaihtanut nimeä ja ollut aiemmin ehdolla tulematta valituksi, aiempi ehdokkuus jää löytymättä, eikä mikään tarkistus huomaa sitä. Tällainen henkilö voi näkyä virheellisesti ensikertalaisena. Korjaus tehdään lisäämällä aiempi nimi tiedostoon `data/yhdistamiset.yaml`.
+
+### Puolueen vaihtuminen
+
+Päätetty (P38): vaihto lasketaan peräkkäisten eduskuntavaalien ehdokkuuksista. Kaksi ehdokkuutta ovat samalla listalla, jos lyhenne on sama, rekisterin pysyvä puoluetunniste on sama tai listat on kirjattu samaksi liikkeeksi tiedostossa `laskenta/listat.yaml`. Laskenta on tiedostossa `laskenta/puolueet.py`.
+
+Tulos 219 henkilötiedostolla:
+
+| Tulos | Henkilöitä |
+| --- | --- |
+| ei vaihtoa | 210 |
+| vähintään yksi vaihto | 8 |
+| ei laskettavissa | 1 |
+
+Havaintoja:
+
+- Liike Nyt oli vuonna 2019 valitsijayhdistysten lista (lyhenne Nyt) ja vuonna 2023 rekisteröity puolue (LIIK). Pysyvä puoluetunniste on eri, joten vastaavuus on kirjattu taulukkoon lähteineen.
+- Ahvenanmaan vaalipiirin listat ÅS (2015) ja FÅ (2019, 2023) ovat puolueiden yhteislistoja, joiden kokoonpano on vaihdellut. Ne eivät ole sama liike eivätkä puolueita, joten niistä ei voi päätellä vaihtoa. Yhteislistan ehdokkuus jätetään laskennasta pois, ja Ahvenanmaan edustajan tulos on "ei laskettavissa". Ehdotus, katso päätösloki E26. Liittyy avoimeen kysymykseen A9.
+
+Rajoitus: laskenta näkee vain sen, millä listalla henkilö oli ehdolla. Vaalikauden aikana tapahtunut eduskuntaryhmän vaihto ei näy ehdokkuuksista ennen seuraavia vaaleja. Eduskuntaryhmät näkyvät kortissa erikseen `eduskuntaryhma`-väitteinä päivämäärineen.
+
+Vaihtoehtoinen lähde: Tilastokeskuksen StatFin-tietokanta (pxdata.stat.fi, taulut `evaa` ja `kvaa`). Ensisijainen lähde on oikeusministeriön tulospalvelu, koska se on alkuperäinen rekisteri.
 
 Kattavuus kirjataan palveluun näkyviin. "Ensikertalainen" tarkoittaa "ei ehdolla eduskuntavaaleissa vuodesta 2011 alkaen", ja se sanotaan juuri niin.
 

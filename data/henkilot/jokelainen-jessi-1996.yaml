@@ -181,3 +181,18 @@ vaitteet:
     nimi: Eduskunnan avoin data, kansanedustajat
     url: https://api.eduskunta.fi/api/v1/kansanedustajat/911824
     haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2023
+    alue: Oulun vaalipiiri
+    puolue: VAS
+    puoluetunniste: '15'
+    numero: 116
+    tulos: varasijalla
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2023, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/EKV-2023/fi/ehd_maa.csv
+    haettu: '2026-12-29'

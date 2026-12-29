@@ -625,3 +625,48 @@ vaitteet:
     nimi: Eduskunnan avoin data, kansanedustajat
     url: https://api.eduskunta.fi/api/v1/kansanedustajat/563
     haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2011
+    alue: Varsinais-Suomen vaalipiiri
+    puolue: KOK
+    puoluetunniste: '4'
+    numero: 177
+    tulos: valittu
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2011, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/EKV-2011/fi/ehd_maa.csv
+    haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2015
+    alue: Varsinais-Suomen vaalipiiri
+    puolue: KOK
+    puoluetunniste: '4'
+    numero: 21
+    tulos: varasijalla
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2015, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/E-2015/fi/ehd_maa.csv
+    haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2023
+    alue: Varsinais-Suomen vaalipiiri
+    puolue: KOK
+    puoluetunniste: '4'
+    numero: 186
+    tulos: ei-valittu
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2023, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/EKV-2023/fi/ehd_maa.csv
+    haettu: '2026-12-29'

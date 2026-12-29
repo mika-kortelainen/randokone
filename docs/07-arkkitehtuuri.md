@@ -56,6 +56,8 @@ randokone/
   laskenta/                johdettujen tietojen säännöt
     ryhmalinja.py          ryhmälinjasta poikkeamisen laskenta
     tutkintotasot.yaml     tutkinnon nimen luokittelu koulutusasteelle
+    puolueet.py            puolueen vaihtumisen laskenta ehdokkuuksista
+    listat.yaml            saman liikkeen eri nimet ja yhteislistat
   tyokalut/
     validoi.py             henkilötiedostojen validointi
   sivusto/                 käyttöliittymän lähdekoodi

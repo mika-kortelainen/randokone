@@ -38,7 +38,8 @@ ominaisuudet:
       vaali: {pakollinen: true, arvot: [eduskuntavaalit, kuntavaalit, aluevaalit, europarlamenttivaalit]}
       vuosi: {pakollinen: true}
       alue: {pakollinen: true}   # vaalipiiri, kunta tai hyvinvointialue
-      puolue: {pakollinen: true}
+      puolue: {pakollinen: true}          # listan lyhenne lähteen mukaan
+      puoluetunniste: {pakollinen: false}  # ehdokasrekisterin pysyvä puoluetunniste
       numero: {pakollinen: false}
       tulos: {pakollinen: true, arvot: [valittu, varasijalla, ei-valittu, ei-tiedossa]}
   edustajakausi:

@@ -158,3 +158,18 @@ vaitteet:
     nimi: Eduskunnan avoin data, kansanedustajat
     url: https://api.eduskunta.fi/api/v1/kansanedustajat/1492
     haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2023
+    alue: Uudenmaan vaalipiiri
+    puolue: KOK
+    puoluetunniste: '4'
+    numero: 73
+    tulos: valittu
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2023, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/EKV-2023/fi/ehd_maa.csv
+    haettu: '2026-12-29'

@@ -1,0 +1,37 @@
+# Ehdokaslistojen vastaavuudet puolueen vaihtumisen laskentaa varten (päätösloki P38).
+#
+# Puolueen vaihtuminen lasketaan ehdokkuuksien listoista. Kaksi poikkeusta kirjataan
+# tähän, jotta niitä ei lasketa vaihdoiksi:
+#
+#   sama_liike     Sama liike eri nimellä tai eri muodossa, esimerkiksi
+#                  valitsijayhdistysten lista, joka on myöhemmin rekisteröity puolueeksi.
+#
+#   yhteislistat   Lista, joka ei ole puolue vaan usean puolueen vaaliyhteistyö.
+#                  Sellaisen listan ehdokkuudesta ei voi päätellä puoluetta, joten
+#                  ehdokkuus jätetään vaihtolaskennasta pois.
+#
+# Jokaisessa merkinnässä on perustelu ja lähde. Merkintä on tarkistettava muutos
+# kuten mikä tahansa tietomuutos.
+
+sama_liike:
+  - nimi: Liike Nyt
+    listat: [Nyt, LIIK]
+    perustelu: >-
+      Liike Nyt perustettiin yhdistyksenä 2018 ja asetti ehdokkaansa vuoden 2019
+      eduskuntavaaleissa valitsijayhdistysten kautta. Se merkittiin puoluerekisteriin
+      marraskuussa 2019. Vuoden 2019 lista Nyt ja vuoden 2023 puolue LIIK ovat sama liike.
+    lahde_url: https://www.kaleva.fi/uutiset/kotimaa/suomessa-on-nyt-18-rekisteroitya-puoluetta-uusin-niista-on-liike-nyt/830304/
+    tekija: Claude (tekoälyavustaja), tarkistettava
+    paiva: "2026-12-29"
+
+yhteislistat:
+  - listat: [ÅS, FÅ]
+    alue: Ahvenanmaan maakunnan vaalipiiri
+    perustelu: >-
+      Ahvenanmaan vaalipiirin listat Åländsk samling (2015) ja För Åland (2019, 2023)
+      ovat ahvenanmaalaisten puolueiden yhteislistoja, eivät puolueita. Listojen
+      kokoonpano on vaihdellut vaaleittain, joten listan vaihtuminen ei kerro ehdokkaan
+      puolueen vaihtumisesta.
+    lahde_url: https://www.asub.ax/sites/default/files/statistics/riksdagsval_2019.pdf
+    tekija: Claude (tekoälyavustaja), tarkistettava
+    paiva: "2026-12-29"

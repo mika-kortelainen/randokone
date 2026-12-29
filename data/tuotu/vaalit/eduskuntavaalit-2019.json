@@ -1,0 +1,22 @@
+{
+  "vaali": "eduskuntavaalit-2019",
+  "nimi": "Eduskuntavaalit 2019, ehdokasasettelu ja tulokset (oikeusministeriö)",
+  "vaalipaiva": "2019-04-14",
+  "haettu": "2026-12-29T09:02:50Z",
+  "ehdokkaat_url": "https://tulospalvelu.vaalit.fi/EKV-2019/fi/ehd_maa.csv",
+  "ehdokkaat_sha256": "54c0d28f418b2fd75f6e491b7718af35f1a0e0259496f978eb3fac8aad59401d",
+  "tulokset_url": "https://tulospalvelu.vaalit.fi/EKV-2019/ekv-2019_ehd_maa.csv.zip",
+  "tulokset_sha256": "225b7524166ab0bf2af4abb5dbbcf44df169cb8e88eba6e3de01aa040f858865",
+  "ehdokkaita": 2468,
+  "tulosjakauma": {
+    "ei-valittu": 2191,
+    "valittu": 200,
+    "varasijalla": 77
+  },
+  "henkilotiedostoja": 219,
+  "yhdistetty": 171,
+  "epaselvat": [],
+  "valittu_ilman_ehdokkuutta": [],
+  "kasin_yhdistettyjen_virheet": [],
+  "virheet": {}
+}
