@@ -4,7 +4,15 @@ import pytest
 
 from laskenta.ryhmalinja import laske_poikkeamat
 from testit.apu import ValeRajapinta, aanestystietue, vale_api
-from tuonti.eduskunta_aanestykset import lue_aanestykset, lue_tiiviit, tarkista, tiivista, tuo_vuosi
+from tuonti.eduskunta_aanestykset import (
+    lue_aanestykset,
+    lue_tiiviit,
+    lue_vaalikausi,
+    tarkista,
+    tiivista,
+    tuo_vuosi,
+    vaalikaudella_aanestaneet,
+)
 from tuonti.eduskunta_api import VientiVirhe
 
 RIVIT = [("1", "a", "Jaa"), ("2", "a", "Jaa"), ("3", "a", "Ei"), ("4", "b", "Tyhjää"),
@@ -88,3 +96,16 @@ def test_tuodut_aanestykset_kelpaavat_ryhmalinjalaskentaan(tmp_path):
     assert tulos["3"].poikkeamat == ["2026-1-1"]
     assert tulos["4"].tyhjaa == 1 and tulos["4"].vertailtavia == 0
     assert len(list(lue_aanestykset([2026], tmp_path, mitatoidyt=True))) == 2
+
+
+def test_vaalikausi_rajataan_alkupaivalla_ja_puuttuvat_vuodet_ohitetaan(tmp_path):
+    aanestykset = [
+        aanestystietue("2023-1-1", [("10", "a", "Jaa"), ("11", "a", "Jaa")],
+                       istuntopvm="2023-02-01+02:00"),
+        aanestystietue("2023-40-1", [("1", "a", "Jaa"), ("2", "a", "Ei"), ("3", "a", "Jaa")],
+                       istuntopvm="2023-04-20+03:00"),
+    ]
+    with vale_api(ValeRajapinta(aanestykset=aanestykset)) as api:
+        tuo_vuosi(api, 2023, tmp_path)
+    assert [a.tunnus for a in lue_vaalikausi(tmp_path)] == ["2023-40-1"]
+    assert vaalikaudella_aanestaneet(tmp_path) == ["1", "2", "3"]

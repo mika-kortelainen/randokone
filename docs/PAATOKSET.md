@@ -42,14 +42,13 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P30 | 29.12.2026 | Eduskunnan aineiston tuonti rakennetaan projektin lapanti/eduskuntapaatokset (AGPL-3.0) latausosan pohjalta tai mallin mukaan. Ehdokasrekisterin tuonti kirjoitetaan itse. (ent. E17) |
 | P31 | 29.12.2026 | LinkedIn ei ole tietolähde eikä sieltä haeta tietoja. Vaiheessa 2 tunnistautunut ehdokas voi liittää oman LinkedIn-profiilinsa linkin itse ilmoittamansa koulutuksen ja työhistorian viitteeksi. Tieto näytetään merkinnällä "ehdokkaan oma ilmoitus". |
 | P32 | 29.12.2026 | Tutkintojen tasoluokkina käytetään Tilastokeskuksen koulutusasteluokitusta: perusaste, toinen aste, alin korkea-aste, alempi korkeakouluaste, ylempi korkeakouluaste, tutkijakoulutusaste. (ent. E18) |
+| P33 | 29.12.2026 | Äänestysten raakavientiä ei tallenneta repositorioon. Tallennetaan tiivis muoto, raakaviennin SHA-256-tiiviste ja jokaisen äänestyksen lähdeosoite. Poikkeus tuonnin sääntöön 3. (ent. E19) |
+| P34 | 29.12.2026 | Kuluvan vaalikauden ryhmälinjalaskentaan otetaan äänestykset 5.4.2023 alkaen. Mitätöidyt äänestykset jätetään pois. (ent. E20) |
+| P35 | 29.12.2026 | Myös vaalikauden aikana eduskunnasta poistuneet edustajat tuodaan, koska he voivat olla ehdolla 2027. (ent. E21) |
 
 ## Ehdotus
 
-| Nro | Ehdotus | Dokumentti |
-| --- | --- | --- |
-| E19 | Äänestysten raakavientiä (noin 240 Mt neljältä vuodelta) ei tallenneta repositorioon. Tallennetaan tiivis muoto, raakaviennin SHA-256-tiiviste ja jokaisen äänestyksen lähdeosoite. Poikkeus tuonnin sääntöön 3. | 03 |
-| E20 | Kuluvan vaalikauden ryhmälinjalaskentaan otetaan äänestykset 5.4.2023 alkaen. Mitätöidyt äänestykset jätetään pois. | 03 |
-| E21 | Vaalikauden aikana eduskunnasta poistuneet edustajat (19 henkilöä, jotka ovat äänestäneet vaalikaudella mutta eivät ole nykyisiä edustajia) tuodaan myös, koska he voivat olla ehdolla 2027. | 03 |
+Ei avoimia ehdotuksia.
 
 ## Avoin
 

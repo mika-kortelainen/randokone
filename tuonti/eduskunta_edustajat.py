@@ -16,7 +16,8 @@ Kuratoituihin ja itse ilmoitettuihin väitteisiin se ei koske.
 
 Käyttö:
 
-    python -m tuonti.eduskunta_edustajat            nykyiset edustajat
+    python -m tuonti.eduskunta_edustajat            nykyiset edustajat ja vaalikaudella
+                                                    äänestäneet (päätösloki P35)
     python -m tuonti.eduskunta_edustajat 1504 1109  nimetyt henkilönumerot
 """
 
@@ -31,6 +32,7 @@ from pathlib import Path
 
 import yaml
 
+from tuonti.eduskunta_aanestykset import vaalikaudella_aanestaneet
 from tuonti.eduskunta_api import PERUSOSOITE, EduskuntaApi
 from tyokalut.validoi import lataa_sanasto, lataa_skeema, lataa_yaml, validoi_henkilo
 
@@ -228,7 +230,9 @@ def main(argumentit: list[str] | None = None) -> int:
     argumentit = sys.argv[1:] if argumentit is None else argumentit
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
     with EduskuntaApi() as api:
-        numerot = argumentit or nykyiset(api)
+        numerot = argumentit or sorted(
+            set(nykyiset(api)) | set(vaalikaudella_aanestaneet()), key=int
+        )
         virheet = tuo(api, numerot)
     for numero, lista in virheet.items():
         for virhe in lista:

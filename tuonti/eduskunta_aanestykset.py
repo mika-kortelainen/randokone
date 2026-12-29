@@ -43,6 +43,11 @@ HAKEMISTO = JUURI / "data" / "tuotu" / "aanestykset"
 JARJESTYS = [{"property": "aanestysalkuaika", "ascending": True}]
 ENSIMMAINEN_VUOSI = 2008  # rajapinnassa ei ole äänestyksiä tätä aiemmilta vuosilta (29.12.2026)
 
+# Kuluvan vaalikauden laskenta alkaa päivästä, jolloin nykyisten edustajien
+# edustajantoimi alkoi (päätösloki P34).
+VAALIKAUDEN_VUODET = [2023, 2024, 2025, 2026, 2027]
+VAALIKAUDEN_ALKU = "2023-04-05"
+
 AANET = {"Jaa": "jaa", "Ei": "ei", "Tyhjää": "tyhjaa", "Poissa": "poissa"}
 
 
@@ -145,15 +150,38 @@ def lue_tiiviit(vuosi: int, hakemisto: Path = HAKEMISTO) -> Iterator[dict]:
 
 
 def lue_aanestykset(
-    vuodet: list[int], hakemisto: Path = HAKEMISTO, *, mitatoidyt: bool = False
+    vuodet: list[int],
+    hakemisto: Path = HAKEMISTO,
+    *,
+    mitatoidyt: bool = False,
+    alkaen: str | None = None,
 ) -> Iterator[Aanestys]:
-    """Lukee tuodut äänestykset ryhmälinjalaskennan muotoon. Mitätöidyt jätetään pois."""
+    """Lukee tuodut äänestykset ryhmälinjalaskennan muotoon.
+
+    Mitätöidyt jätetään pois. ``alkaen`` rajaa pois sitä aiemmat äänestykset (VVVV-KK-PP).
+    Vuodet, joita ei ole tuotu, ohitetaan.
+    """
     for vuosi in vuodet:
+        if not (hakemisto / f"{vuosi}.ndjson.gz").exists():
+            continue
         for t in lue_tiiviit(vuosi, hakemisto):
             if t["mitatoity"] and not mitatoidyt:
                 continue
+            if alkaen and (t["pvm"] or "") < alkaen:
+                continue
             aanet = tuple(Aani(nro, ryhma, aani) for nro, ryhma, aani in t["aanet"])
             yield Aanestys(t["tunnus"], aanet)
+
+
+def lue_vaalikausi(hakemisto: Path = HAKEMISTO) -> Iterator[Aanestys]:
+    """Kuluvan vaalikauden äänestykset ryhmälinjalaskentaa varten."""
+    return lue_aanestykset(VAALIKAUDEN_VUODET, hakemisto, alkaen=VAALIKAUDEN_ALKU)
+
+
+def vaalikaudella_aanestaneet(hakemisto: Path = HAKEMISTO) -> list[str]:
+    """Henkilönumerot, joilla on vähintään yksi äänestysrivi kuluvalla vaalikaudella."""
+    numerot = {aani.henkilonro for aanestys in lue_vaalikausi(hakemisto) for aani in aanestys.aanet}
+    return sorted(numerot, key=int)
 
 
 def main(argumentit: list[str] | None = None) -> int:
