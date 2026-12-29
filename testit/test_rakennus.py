@@ -86,7 +86,8 @@ def _ymparisto(tmp_path, henkilot):
     return {"henkilot_hakemisto": hakemisto, "aanestykset_hakemisto": tmp_path / "aanestykset",
             "listat": LISTAT, "tutkintotasot": tasot,
             "asiat_tiedosto": tmp_path / "asiat.json",
-            "kuvaukset_tiedosto": tmp_path / "lait.yaml"}
+            "kuvaukset_tiedosto": tmp_path / "lait.yaml",
+            "aiheet_tiedosto": tmp_path / "aiheet.yaml"}
 
 
 def _lue(polku):

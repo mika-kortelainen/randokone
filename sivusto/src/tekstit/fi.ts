@@ -224,8 +224,13 @@ export const t = {
       johdanto: (n: number, vuosi: string) =>
         `Kuluvalla vaalikaudella eduskunta on äänestänyt lopullisesti ${n} laista (${vuosi} alkaen). Valitse laki, katso miten äänestys meni ja rajaa oman vaalipiirisi ehdokkaita sen perusteella. Äänestyksiä on vain istuvilta kansanedustajilta.`,
       haku: "Hae sanalla",
-      aihe: "Aihe (valmistellut valiokunta)",
+      aihe: "Aihe",
       kaikkiAiheet: "Kaikki aiheet",
+      valiokunta: "Valiokunta",
+      kaikkiValiokunnat: "Kaikki valiokunnat",
+      toimitettu:
+        "Aiheet ja lakien kuvaukset ovat Randokoneen ylläpitäjien tekemiä. Valiokunta, asiasanat ja äänet tulevat eduskunnalta.",
+      toimitettuLinkki: "Miten ne on tehty ja miten niitä voi korjata",
       vainHajonneet: "Vain äänestykset, joissa jokin ryhmä ei ollut yhtenäinen",
       osumia: (n: number, kaikki: number) => `Näytetään ${n} / ${kaikki}`,
       eiOsumia: "Hakuun ei sovi yksikään laki.",
@@ -236,6 +241,7 @@ export const t = {
       takaisin: "Kaikki lait",
       virallinen: "Virallinen nimi",
       aihe: "Valmistellut valiokunta",
+      aiheet: "Aiheet (Randokoneen luokitus)",
       antaja: "Esityksen antaja",
       paatos: "Eduskunnan päätös",
       asiasanat: "Eduskunnan asiasanat",

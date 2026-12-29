@@ -177,3 +177,18 @@ def test_asian_tiivistys_ja_valiokunta_mietinnon_tunnuksesta():
     assert tiivis["lahde"].endswith("/valtiopaivaasiat/HE%201%2F2024%20vp")
     assert tiivis["ehdotukset"][0]["saadoskokoelma"] == "1/2025"
     assert mietintovaliokunta({"keskeisetAsiakirjat": {"fi": []}}) is None
+
+
+def test_aiheet_tarkistetaan_kun_luokitus_on_annettu():
+    aiheet = {"yksi", "kaksi", "kolme", "nelja"}
+    assert tarkista_kuvaukset([{**KUVAUS, "aiheet": ["yksi", "kaksi"]}], ASIAT, aiheet) == []
+    for huono in (None, [], ["yksi", "kaksi", "kolme", "nelja"], ["yksi", "yksi"], ["outo"]):
+        virheet = tarkista_kuvaukset([{**KUVAUS, "aiheet": huono}], ASIAT, aiheet)
+        assert any("aihe" in v for v in virheet), huono
+
+
+def test_aiheet_tulevat_aanestykseen():
+    tiiviit = [_tiivis("2024-1-1", "Hyväksyminen / hylkääminen", [["1", "x", "jaa"]])]
+    kuvaus = {**KUVAUS, "aiheet": ["yksi", "kaksi"]}
+    luettelo, _ = lopulliset_aanestykset(tiiviit, ASIAT, {kuvaus["asia"]: kuvaus})
+    assert luettelo[0]["aiheet"] == ["yksi", "kaksi"]

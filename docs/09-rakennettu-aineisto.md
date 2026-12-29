@@ -125,7 +125,10 @@ Lopulliset äänestykset laeista kuluvalla vaalikaudella (P55), uusin ensin. Val
 | `ryhmat` | jakauma eduskuntaryhmittäin: `{ryhmä: {jaa, ei, tyhjaa, poissa}}` |
 | `ryhmat_yhtenaiset` | `false`, jos jossakin ryhmässä äänestettiin sekä Jaa että Ei |
 | `kuvaus`, `kuvaus_tila`, `kuvaus_lahde` | selkokuvaus, sen tila (`luonnos` tai `hyvaksytty`) ja lähde, tai `null` (docs/10) |
+| `aiheet` | selkokielisten aiheiden tunnukset, enintään kolme (docs/10) |
 | `asiakirja` | linkki esityksen tekstiin tai `null` |
+
+Tiedoston juuressa on lisäksi `aiheet`: aiheluokitus järjestyksessä, `{tunnus, nimi, selite}`.
 
 `meta.json` kertoo kentässä `kattavuus.lopulliset_aanestykset` äänestysten, asioiden, kuvausten ja hyväksyttyjen kuvausten määrän.
 

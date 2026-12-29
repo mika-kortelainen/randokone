@@ -20,6 +20,18 @@ Kuvaukset ovat tiedostossa `data/kuvaukset/lait.yaml`. Tämä on sivuston ainoa 
 - Ei puolueita, ministereitä eikä hallituksen nimeä.
 - Ei tietoa, jota lähteessä ei ole.
 
+## Aiheet
+
+Laeilla on kaksi ryhmittelyä (P73). Eduskunnan oma on valiokunta, joka antoi asiasta mietinnön. Sen rinnalla on Randokoneen selkokielinen aiheluokitus: 15 aihetta tiedostossa `data/kuvaukset/aiheet.yaml` (P74).
+
+- Jokaisella lailla on yhdestä kolmeen aihetta, kentässä `aiheet`.
+- Aihe valitaan sen mukaan, keitä tai mitä laki koskee, ei sen mukaan, mikä ministeriö sen valmisteli.
+- Useampi aihe annetaan vain, kun lakia oikeasti etsittäisiin kummastakin: asumistuen muutos on sekä sosiaaliturvaa että asumista.
+- Aiheen nimi ja selite eivät saa arvottaa.
+- Uusi aihe tai aiheen nimen muutos on päätös, joka kirjataan päätöslokiin.
+
+Kuvauksen hyväksyntä kattaa myös lain aiheet.
+
 ## Tilat
 
 | Tila | Merkitys | Näkyy |

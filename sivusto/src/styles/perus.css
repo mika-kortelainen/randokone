@@ -216,6 +216,8 @@ main.lait > h1, main.lait > .johdanto { max-width: var(--lukuleveys); }
 .hakupalkki label.valinta { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.4rem; }
 input[type="search"] { font: 400 0.9375rem/1.2 var(--leipa); padding: 0.45rem 0.6rem; min-height: 2.4rem; width: 100%; border: 2px solid var(--muste); border-radius: 0; background: var(--paperi); color: var(--muste); }
 main.lait ul.rivit .luonnos { margin-left: 0.5rem; }
+.toimitettu { margin: 0.5rem 0 0; }
+main.luku li { margin-bottom: 0.4rem; }
 .laki-otsikko { font-size: 1.6rem; }
 .laki-otsikko .luonnos { font-size: 0.6875rem; vertical-align: 0.5em; }
 .piirivalinta { flex: 0 1 17rem; display: grid; gap: 0.25rem; }

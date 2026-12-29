@@ -83,10 +83,15 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P71 | 29.12.2026 | Vaalipiirin henkilöiden äänet ladataan erillisenä tiedostona vasta, kun rajauksessa on äänestysehto. (ent. E50) |
 | P72 | 29.12.2026 | Kapealla näytöllä lakien haku on kiinnitetty näytön alareunaan. (ent. E51) |
 | P73 | 29.12.2026 | Laeilla on kaksi ryhmittelyä rinnakkain. Ensimmäinen on eduskunnan oma: valiokunta, joka antoi asiasta mietinnön (päätellään mietinnön tunnuksesta), ja eduskunnan asiasanat hakua varten. Toinen on selkokielinen aiheluokitus: noin 12 - 15 aihetta, laki voi kuulua enintään kolmeen. Aiheet ja lakien luokittelu ovat toimituksellista aineistoa, joten ne kulkevat saman tarkistuksen läpi kuin lakien kuvaukset: luonnos ensin, hyväksyntä ennen julkaisua. (ent. E43, muutettuna) |
+| P74 | 29.12.2026 | Selkokielisiä aiheita on 15: sosiaaliturva ja etuudet; terveys ja hoiva; työelämä; verot ja julkinen talous; maahanmuutto ja kansalaisuus; koulutus ja tutkimus; lapset ja perheet; asuminen ja rakentaminen; ympäristö, ilmasto ja energia; maatalous, metsät, metsästys ja kalastus; liikenne ja autoilu; turvallisuus ja oikeus; hallinto ja digitalisaatio; yritykset ja markkinat; kulttuuri, liikunta ja kirkot. Lista on tiedostossa `data/kuvaukset/aiheet.yaml`. |
 
 ## Ehdotus
 
-Ei avoimia ehdotuksia.
+| Nro | Ehdotus | Perustelu |
+|---|---|---|
+| E52 | Yleistä "sisältö voi olla puolueellista" -varoitusta ei käytetä. Sen sijaan siellä, missä Randokoneen oma teksti näkyy (lakien luettelo ja lain sivu), on yksi lause: "Aiheet ja lakien kuvaukset ovat Randokoneen ylläpitäjien tekemiä. Valiokunta, asiasanat ja äänet tulevat eduskunnalta." Lause linkittää Tietoa-sivun kohtaan, joka kertoo, mitkä osat ovat ihmisen kirjoittamia, millä säännöillä, ja miten niistä voi ilmoittaa. | Yleinen varoitus ei kerro lukijalle mitään, ja se saa myös viranomaistiedon näyttämään epäluotettavalta. Täsmällinen lause kertoo, missä raja kulkee. |
+| E53 | Lain aiheet kulkevat kuvauksen hyväksynnän mukana: yksi hyväksyntä kattaa kuvauksen ja aiheet. Julkaistulla sivustolla hyväksymättömän lain aiheita ei näytetä, ja laki löytyy silloin vain valiokunnan ja haun kautta. | Yksi tarkistuskierros kahden sijaan. Sama sääntö kuin kuvauksilla (P58). |
+| E54 | Henkilön sivulla lait ryhmitellään edelleen valiokunnittain, ei aiheittain. | Aiheittain ryhmiteltynä sama laki toistuisi jopa kolmessa kohdassa ja kannan lukumäärät vääristyisivät. |
 
 ## Avoin
 
