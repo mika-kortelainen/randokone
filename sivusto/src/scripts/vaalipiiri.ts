@@ -11,6 +11,7 @@ import {
   sekoita,
   suodata,
   tietoPuuttuu,
+  type Aanestysehto,
   type Linjaluokka,
   type Satunnaislahde,
   type Suodatettava,
@@ -78,6 +79,21 @@ const arvoLevea = hae<HTMLButtonElement>("arvo-levea");
 const arvoLeveaTeksti = arvoLevea.lastChild as Text;
 const arvoTeksti = arvoLeveaTeksti.data;
 const kapea = matchMedia("(max-width: 760px)");
+const piiri = lista.dataset.piiri!;
+const ehtolohko = hae("aanestysehdot");
+const ehtolista = hae<HTMLUListElement>("ehtolista");
+const ehtotila = hae("ehtotila");
+
+// Äänestysehdot eivät ole lomakkeen kenttiä: ne valitaan lain sivulla ja tulevat osoitteessa.
+let aanestysehdot: Aanestysehto[] = [];
+let aanetLadattu = false;
+let aanestysnimet: Record<string, { o: string; l: string; osa: string | null }> = {};
+const KANTANIMI: Record<string, string> = {
+  p: t.lait.kanta.puolesta,
+  v: t.lait.kanta.vastaan,
+  t: t.lait.kanta.tyhjaa,
+  x: t.lait.kanta.poissa,
+};
 
 let nakyvat: Rivi[] = [];
 
@@ -111,6 +127,8 @@ function lueLomake(): Suodattimet {
     linja: valitut("linja") as Linjaluokka[],
     vainTiedossa: valitut("vain-tiedossa").length > 0,
     myosPoistuneet: valitut("poistuneet").length > 0,
+    // Ehdot tulevat voimaan vasta, kun äänestystiedot on ladattu.
+    aanet: aanetLadattu ? aanestysehdot : [],
   };
 }
 
@@ -160,10 +178,17 @@ function paivita(tallennaOsoite = true): void {
   const kaytossa = aktiivisia(s);
   avaa.textContent = kaytossa > 0 ? t.piiri.suodataKaytossa(kaytossa) : t.piiri.suodata;
 
+  piirraEhdot();
   if (tallennaOsoite) {
     // Rajaus muuttui: aiempi arvonnan tulos ei enää koske tätä joukkoa.
     tyhjennaArpa();
-    const kysely = osoitteeksi(s);
+    const kysely = osoitteeksi({ ...s, aanet: aanestysehdot });
+    try {
+      // Lain sivu lisää uuden äänestysehdon tämän rajauksen perään. Pysyy vain tässä välilehdessä.
+      sessionStorage.setItem(`randokone-rajaus:${piiri}`, kysely);
+    } catch {
+      // Ei käytettävissä: lain sivulta palatessa muu rajaus alkaa tyhjästä.
+    }
     history.replaceState(null, "", kysely ? `?${kysely}` : location.pathname);
   }
 }
@@ -243,11 +268,65 @@ function sijoita(): void {
   }
 }
 
+// -- äänestysehdot -----------------------------------------------------------------------------
+
+function piirraEhdot(): void {
+  ehtolohko.hidden = aanestysehdot.length === 0;
+  ehtolista.replaceChildren(
+    ...aanestysehdot.map((ehto) => {
+      const nimi = aanestysnimet[ehto.tunnus];
+      const kannat = ehto.kannat.map((k) => KANTANIMI[k].toLowerCase()).join(" tai ");
+      const li = document.createElement("li");
+      const tapa = document.createElement("strong");
+      tapa.textContent = ehto.tapa === "nayta" ? t.lait.ehto.nayta(kannat) : t.lait.ehto.piilota(kannat);
+      const laki = document.createElement(nimi ? "a" : "span");
+      laki.textContent = nimi ? nimi.o + (nimi.osa ? ` (${nimi.osa})` : "") : t.lait.ehto.tuntematon;
+      if (nimi) (laki as HTMLAnchorElement).href = `/laki/${nimi.l}/`;
+      const poista = document.createElement("button");
+      poista.type = "button";
+      poista.className = "linkkinappi";
+      poista.textContent = t.lait.ehto.poista;
+      poista.addEventListener("click", () => {
+        aanestysehdot = aanestysehdot.filter((e) => e !== ehto);
+        paivita();
+      });
+      li.append(tapa, ": ", laki, " ", poista);
+      return li;
+    }),
+  );
+}
+
+async function lataaAanet(): Promise<void> {
+  if (aanestysehdot.length === 0 || aanetLadattu) return;
+  ehtotila.textContent = t.lait.ehto.ladataan;
+  try {
+    const [aanet, nimet] = await Promise.all(
+      [`/aineisto/aanet/${piiri}.json`, "/aineisto/lait.json"].map(async (osoite) => {
+        const vastaus = await fetch(osoite);
+        if (!vastaus.ok) throw new Error(`${osoite}: ${vastaus.status}`);
+        return vastaus.json();
+      }),
+    );
+    for (const rivi of rivit) rivi.aanet = aanet[rivi.tunniste] ?? {};
+    aanestysnimet = nimet;
+    // Ehto tuntemattomasta äänestyksestä pudotetaan pois, ettei se tyhjennä luetteloa.
+    aanestysehdot = aanestysehdot.filter((ehto) => ehto.tunnus in nimet);
+    aanetLadattu = true;
+    ehtotila.textContent = "";
+  } catch {
+    aanestysehdot = [];
+    ehtolohko.hidden = false;
+    ehtotila.textContent = t.lait.ehto.virhe;
+  }
+  paivita(false);
+}
+
 // -- käsittelijät ------------------------------------------------------------------------------
 
 avaa.addEventListener("click", () => suodatin.showModal());
 lomake.addEventListener("input", () => paivita());
 hae("tyhjenna").addEventListener("click", () => {
+  aanestysehdot = [];
   taytaLomake(TYHJAT);
   paivita();
 });
@@ -282,7 +361,16 @@ katisyys.addEventListener("change", () => {
 sijoita();
 sivupalkki.hidden = false;
 hae("arvonta-lohko").hidden = false;
-taytaLomake(osoitteesta(location.search));
+const alkutila = osoitteesta(location.search);
+aanestysehdot = alkutila.aanet;
+try {
+  // Oma vaalipiiri muistetaan tällä laitteella lain sivua varten (P59).
+  localStorage.setItem("randokone-vaalipiiri", piiri);
+} catch {
+  // Ei käytettävissä: lain sivulla vaalipiiri valitaan käsin.
+}
+taytaLomake(alkutila);
 jarjesta();
 paivita(false);
 hae("toiminnot").hidden = false;
+void lataaAanet();

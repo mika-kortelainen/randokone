@@ -27,6 +27,10 @@ Aineiston sijainnin voi vaihtaa ympäristömuuttujalla `RANDOKONE_AINEISTO`.
 | `src/pages/index.astro` | vaalipiirin valinta |
 | `src/pages/vaalipiiri/[tunnus].astro` | vaalipiirin luettelo, rajaus ja arvonta |
 | `src/pages/henkilo/[tunniste].astro` | henkilön tiedot, lähde jokaisen tiedon vieressä |
+| `src/pages/lait/index.astro` | lakien luettelo ja haku |
+| `src/pages/laki/[tunnus].astro` | yhden lain sivu: tulos, ryhmät, nimet ja siirtyminen rajaukseen |
+| `src/pages/aineisto/` | selaimen tarvittaessa lataamat tiedostot: äänestysten nimet ja vaalipiirin äänet |
+| `src/lib/lait.ts` | lakien ja äänten kokoaminen rakennusaikana |
 | `src/pages/tietoa.astro` | periaatteet, lähteet, kattavuus ja laskentasäännöt |
 | `src/scripts/suodatus.ts` | rajauksen ja arvonnan logiikka ilman sivun rakennetta, testattu |
 | `src/scripts/vaalipiiri.ts` | logiikan kytkentä sivuun |

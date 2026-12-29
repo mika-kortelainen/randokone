@@ -1,0 +1,66 @@
+---
+import Pohja from "../../layouts/Pohja.astro";
+import { meta } from "../../lib/aineisto";
+import { kannoiksi, lait } from "../../lib/lait";
+import { paiva, t } from "../../tekstit/fi";
+
+const kaikki = lait();
+const alkaen = meta().kattavuus.aanestykset.alkaen;
+const valiokunnat = [...new Set(kaikki.map((l) => l.valiokunta))].sort((a, b) => a.localeCompare(b, "fi"));
+const s = t.lait.sivu;
+
+const rivit = kaikki.map((laki) => {
+  const tulos = kannoiksi(laki.aanestykset[0].tulos, laki.aanestykset[0].jaa);
+  return {
+    laki,
+    tulos: s.tulos(tulos.puolesta, tulos.vastaan),
+    haku: [laki.otsikko, laki.nimeke, laki.asia, ...laki.asiasanat].join(" ").toLowerCase(),
+  };
+});
+---
+
+<Pohja otsikko={s.otsikko} lomake={t.lomake.lait} nakyma="lait">
+  <h1>{s.otsikko}</h1>
+  <p class="johdanto">{s.johdanto(kaikki.length, alkaen ? paiva(alkaen) : "")}</p>
+
+  <form class="hakupalkki" id="haku" role="search" hidden>
+    <label class="leveä">
+      <span>{s.haku}</span>
+      <input type="search" id="sana" autocomplete="off" placeholder={s.haku} />
+    </label>
+    <label>
+      <span>{s.aihe}</span>
+      <select id="aihe">
+        <option value="">{s.kaikkiAiheet}</option>
+        {valiokunnat.map((v) => <option value={v}>{v}</option>)}
+      </select>
+    </label>
+    <label class="valinta"><input type="checkbox" id="hajonneet" /> {s.vainHajonneet}</label>
+  </form>
+
+  <p id="osumia" class="pieni himmea" aria-live="polite">{s.osumia(kaikki.length, kaikki.length)}</p>
+
+  <ul class="rivit" id="lait">
+    {
+      rivit.map(({ laki, tulos, haku }) => (
+        <li data-haku={haku} data-aihe={laki.valiokunta} data-hajosi={laki.hajosi ? "1" : ""}>
+          <a class="rivi" href={`/laki/${laki.tunnus}/`}>
+            <span class="keski">
+              <span class="nimi">{laki.otsikko}</span>
+              {laki.tarkistamaton && <span class="luonnos">{t.lait.tarkistamaton}</span>}
+              <span class="tiedot">
+                {paiva(laki.pvm)} · {laki.asia} · {laki.valiokunta} · {tulos}
+                {laki.hajosi && ` · ${s.hajosi}`}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p id="ei-osumia" class="huomio" hidden>{s.eiOsumia}</p>
+
+  <script>
+    import "../../scripts/lait";
+  </script>
+</Pohja>

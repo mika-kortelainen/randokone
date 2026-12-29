@@ -68,6 +68,8 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P56 | 29.12.2026 | Jokaiselle laille kirjoitetaan yhden virkkeen selkokuvaus siitä, mitä laki muuttaa. Säännöt ovat dokumentissa `docs/10-lakien-kuvaukset.md`. |
 | P57 | 29.12.2026 | Äänestysrajaus: ehto on yksi laki, tapa (näytä vain tai piilota) ja yksi tai useampi kanta (Jaa, Ei, Tyhjää, Poissa erikseen). "Näytä vain" vaatii äänen, joten henkilö ilman ääntä kyseisestä laista putoaa pois. "Piilota" poistaa vain ne, jotka äänestivät niin, joten uudet ehdokkaat pysyvät mukana. Äänestyshistorian puuttuminen voi suosia uusia ehdokkaita, ja se hyväksytään. Yhteensopivuuspisteitä ei lasketa. |
 | P58 | 29.12.2026 | Kuvausten luonnokset näkyvät keskeneräisellä sivustolla merkinnällä "tarkistamaton". Julkaistulla sivustolla (`KESKENERAINEN = false`) näkyvät vain kuvaukset, jotka ylläpitäjä on hyväksynyt. Laki ilman hyväksyttyä kuvausta näyttää virallisen nimensä. |
+| P59 | 29.12.2026 | Laeilla on oma näkymä: luettelo, josta voi hakea sanalla ja aiheella, ja sivu jokaisesta laista. Lain sivu näyttää äänestyksen tuloksen, jakauman eduskuntaryhmittäin ja sen, kuka äänesti miten, ja siltä voi siirtyä oman vaalipiirin luetteloon äänestysehdolla (P57). Yhteensopivuuspisteitä ei lasketa. |
+| P60 | 29.12.2026 | Käyttäjän valitsema vaalipiiri muistetaan laitteella (localStorage, avain `randokone-vaalipiiri`), jotta lain sivu näyttää oman vaalipiirin edustajat. Tieto ei lähde laitteelta. |
 
 ## Ehdotus
 
@@ -82,6 +84,12 @@ Ulkoasun toteutus sisältää nämä valinnat. Ne ovat ehdotuksia, kunnes Mika h
 | E43 | Lait ryhmitellään sen valiokunnan mukaan, joka antoi asiasta mietinnön. Valiokunta päätellään mietinnön tunnuksesta (esimerkiksi YmVM on ympäristövaliokunta). Eduskunnan asiasanat tuodaan mukaan hakua varten. | Ryhmittely on eduskunnan oma, ei toimituksellinen. Kaikille 184 asialle löytyi valiokunta. |
 | E44 | Kuvauksen muoto: yksi virke, enintään 200 merkkiä, alkaa verbillä, kertoo mitä laki muuttaa, ei arvottavia sanoja, lähteenä esityksen oma tiivistelmä. Rakennus pysähtyy, jos kuvaus rikkoo muotoa tai siltä puuttuu lähde. | Yhtenäinen muoto tekee tarkistamisesta nopeaa ja estää mielipiteet. |
 | E45 | Henkilön sivulla laeista näytetään kanta sanoina Puolesta, Vastaan, Tyhjää tai Poissa. Oman ryhmän enemmistön kanta näytetään vain, kun edustaja äänesti toisin. | Opposition edustaja äänestää useimpia esityksiä vastaan, ja se on tosiasia. Ryhmän kannan näyttäminen joka rivillä toistaisi saman tiedon 199 kertaa. |
+| E46 | Sivu on laista, ei äänestyksestä. Jos lakiehdotuksista äänestettiin erikseen, osat ovat saman sivun sisällä ja äänestysehto koskee yhtä osaa. | 184 lakia, 199 äänestystä. Ihminen etsii lakia, ei äänestyksen numeroa. |
+| E47 | Lakien luettelon järjestys on uusin ensin. Ainoa korostus on mekaaninen merkintä "ryhmät hajosivat" (äänestys, jossa jossakin ryhmässä äänestettiin sekä puolesta että vastaan). Tärkeysjärjestystä ei ole. | Tärkeys olisi toimituksellinen valinta. Hajonneet äänestykset kertovat eniten yksittäisestä edustajasta. |
+| E48 | Äänestysehto on osoitteessa muodossa `aan=<äänestys>:<n tai p>:<kannat>`, esimerkiksi `aan=2024-135-7:n:pv`. Ehtoja voi olla enintään kymmenen. Tuntematon tai virheellinen ehto ohitetaan. | Rajauksen voi jakaa linkkinä kuten muutkin rajaukset (P18). |
+| E49 | Vaalipiirisivun rajaus tallennetaan välilehden sessionStorageen, jotta lain sivulta palatessa aiemmat rajaukset säilyvät ja uusi äänestysehto lisätään niiden perään. | Ilman tätä lain valitseminen nollaisi muut rajaukset. Tieto pysyy välilehdessä eikä lähde laitteelta. |
+| E50 | Vaalipiirin henkilöiden äänet ladataan erillisenä tiedostona vasta, kun rajauksessa on äänestysehto. | Äänet veisivät jokaisella sivulatauksella noin 100 kilotavua, vaikka useimmat eivät käytä ehtoa. |
+| E51 | Kapealla näytöllä lakien haku on kiinnitetty näytön alareunaan. | P11: hallinta peukalon ulottuville, ei sivun yläosaan. |
 
 ## Avoin
 

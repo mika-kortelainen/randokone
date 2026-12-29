@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   TYHJAT,
+  ehtoTekstiksi,
+  ehtoTekstista,
+  type Aanestysehto,
   aktiivisia,
   arvo,
   linjaluokka,
@@ -212,5 +215,88 @@ describe("osoite", () => {
   it("laskee käytössä olevat suodattimet", () => {
     expect(aktiivisia(TYHJAT)).toBe(0);
     expect(aktiivisia(suodattimet({ listat: ["A"], ikaMin: 30, ikaMax: 40 }))).toBe(2);
+  });
+});
+
+describe("äänestysehdot (P57)", () => {
+  const perus = {
+    lista: "A",
+    ika: 40,
+    kotikunta: "Esimerkkilä",
+    kokemus: "istuva-kansanedustaja",
+    poistunut: false,
+    vaihtanut: false,
+    koulutustaso: null,
+    koulutusEpavarma: false,
+    poikkeamaosuus: 0,
+  };
+  const joukko: Suodatettava[] = [
+    { ...perus, tunniste: "puolesta", aanet: { "2024-1-1": "p" } },
+    { ...perus, tunniste: "vastaan", aanet: { "2024-1-1": "v" } },
+    { ...perus, tunniste: "tyhjaa", aanet: { "2024-1-1": "t" } },
+    { ...perus, tunniste: "poissa", aanet: { "2024-1-1": "x" } },
+    { ...perus, tunniste: "ei-aanta", aanet: {} },
+    { ...perus, tunniste: "uusi" },
+  ];
+  const tulos = (ehto: Aanestysehto, muut = {}) =>
+    suodata(joukko, { ...TYHJAT, ...muut, aanet: [ehto] }).map((h) => h.tunniste);
+
+  it("näytä vain: mukaan vain valitun kannan äänestäneet, ilman ääntä olevat putoavat", () => {
+    expect(tulos({ tunnus: "2024-1-1", tapa: "nayta", kannat: ["p"] })).toEqual(["puolesta"]);
+    expect(tulos({ tunnus: "2024-1-1", tapa: "nayta", kannat: ["p", "t"] })).toEqual([
+      "puolesta",
+      "tyhjaa",
+    ]);
+  });
+
+  it("piilota: pois vain valitun kannan äänestäneet, ilman ääntä olevat pysyvät", () => {
+    expect(tulos({ tunnus: "2024-1-1", tapa: "piilota", kannat: ["v"] })).toEqual([
+      "puolesta",
+      "tyhjaa",
+      "poissa",
+      "ei-aanta",
+      "uusi",
+    ]);
+  });
+
+  it("poissa on oma kantansa eikä kuulu puolesta- tai vastaan-ääniin", () => {
+    expect(tulos({ tunnus: "2024-1-1", tapa: "nayta", kannat: ["x"] })).toEqual(["poissa"]);
+    expect(tulos({ tunnus: "2024-1-1", tapa: "nayta", kannat: ["p", "v"] })).not.toContain("poissa");
+  });
+
+  it("valinta 'vain ne, joista tieto on' ei muuta äänestysehdon tulosta", () => {
+    const ehto: Aanestysehto = { tunnus: "2024-1-1", tapa: "piilota", kannat: ["v"] };
+    expect(tulos(ehto, { vainTiedossa: true })).toEqual(tulos(ehto));
+  });
+
+  it("useampi ehto: kaikkien on täytyttävä", () => {
+    const kaksi = [
+      { ...perus, tunniste: "a", aanet: { "2024-1-1": "p", "2024-1-2": "v" } },
+      { ...perus, tunniste: "b", aanet: { "2024-1-1": "p", "2024-1-2": "p" } },
+    ];
+    const s = {
+      ...TYHJAT,
+      aanet: [
+        { tunnus: "2024-1-1", tapa: "nayta", kannat: ["p"] },
+        { tunnus: "2024-1-2", tapa: "piilota", kannat: ["v"] },
+      ] as Aanestysehto[],
+    };
+    expect(suodata(kaksi, s).map((h) => h.tunniste)).toEqual(["b"]);
+    expect(aktiivisia(s)).toBe(2);
+  });
+
+  it("ehto säilyy osoitteessa ja virheellinen ohitetaan", () => {
+    const ehto: Aanestysehto = { tunnus: "2024-138-5", tapa: "nayta", kannat: ["p", "v"] };
+    expect(ehtoTekstiksi(ehto)).toBe("2024-138-5:n:pv");
+    expect(ehtoTekstista("2024-138-5:p:x")).toEqual({
+      tunnus: "2024-138-5",
+      tapa: "piilota",
+      kannat: ["x"],
+    });
+    expect(ehtoTekstista("2024-138-5:n:")).toBeNull();
+    expect(ehtoTekstista("<script>:n:p")).toBeNull();
+    const s = { ...TYHJAT, aanet: [ehto] };
+    expect(osoitteesta(osoitteeksi(s))).toEqual(s);
+    expect(osoitteesta("aan=roskaa&aan=2024-1-1:n:p").aanet).toHaveLength(1);
   });
 });
