@@ -2,7 +2,7 @@
   "vaali": "eduskuntavaalit-2015",
   "nimi": "Eduskuntavaalit 2015, ehdokasasettelu ja tulokset (oikeusministeriö)",
   "vaalipaiva": "2015-04-19",
-  "haettu": "2026-12-29T09:13:52Z",
+  "haettu": "2026-12-29T09:36:12Z",
   "ehdokkaat_url": "https://tulospalvelu.vaalit.fi/E-2015/fi/ehd_maa.csv",
   "ehdokkaat_sha256": "31956445c5382e95f50948197ce491275b4f441cf7ab370ff2d7bf3e9bd64f70",
   "tulokset_url": "https://tulospalvelu.vaalit.fi/E-2015/e-2015_ehd_maa.csv.zip",

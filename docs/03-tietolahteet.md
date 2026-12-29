@@ -47,8 +47,8 @@ Päätepisteet: `GET /kansanedustajat/{id}` ja `GET /reference-data/kansanedusta
 
 Huomiot:
 
-- Edustajantoimen keskeytykset ovat rajapinnassa omassa kentässään (`edustajatoimiKeskeytynyt`), ja keskeytyneen edustajan kausi näkyy silti avoimena. Kymmenen edustajan toimi on keskeytynyt Euroopan parlamentin jäsenyyden vuoksi 16.7.2024 alkaen. Tuonti vähentää keskeytykset kausista (P41). Keskeytyksen syy on rajapinnassa vakiomuotoisena tekstinä. Sen tuominen omana väitteenään on ehdotus E29.
-- Koulutus on rakenteista, mutta tutkinnon tasoa ei ole omana kenttänään. Tutkinnon nimi luokitellaan tasolle julkisella vastaavuustaulukolla (päätösloki P29).
+- Edustajantoimen keskeytykset ovat rajapinnassa omassa kentässään (`edustajatoimiKeskeytynyt`), ja keskeytyneen edustajan kausi näkyy silti avoimena. Kymmenen edustajan toimi on keskeytynyt Euroopan parlamentin jäsenyyden vuoksi 16.7.2024 alkaen. Tuonti vähentää keskeytykset kausista (P41). Keskeytys tuodaan myös omana väitteenään syineen (P43). 219 henkilön aineistossa on 17 keskeytystä, kaikki syyllä "Europarlamentin jäsenyys". Pysyvän poistumisen syytä rajapinta ei anna.
+- Koulutus on rakenteista, mutta tutkinnon tasoa ei ole omana kenttänään, ja tutkinnon nimi on vapaata tekstiä: 219 henkilöllä on 395 merkintää ja 217 eri nimeä, joukossa kursseja ja arvonimiä. Nimi luokitellaan tasolle julkisella vastaavuustaulukolla (P29). Tulos nykyisellä taulukolla: 125 henkilöllä varma taso, 39:llä taso muodossa "vähintään", 16:lla tutkintoja mutta ei yhtään luokiteltua, 39:llä ei tutkintotietoa.
 - Työuran ajanjakso on vapaamuotoinen merkkijono. Se näytetään sellaisenaan eikä sitä jäsennetä alku- ja loppuvuodeksi.
 - Päivämäärät ja vuodet ovat rajapinnassa merkkijonoja, joten tuonti tarkistaa niiden muodon.
 

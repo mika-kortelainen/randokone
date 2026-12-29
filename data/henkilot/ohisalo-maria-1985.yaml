@@ -50,6 +50,18 @@ vaitteet:
     nimi: Eduskunnan avoin data, kansanedustajat
     url: https://api.eduskunta.fi/api/v1/kansanedustajat/1387
     haettu: '2026-12-29'
+- ominaisuus: edustajantoimen_keskeytys
+  arvo:
+    toimielin: eduskunta
+    syy: Europarlamentin jäsenyys
+  alkaen: '2024-07-16'
+  paattyen: null
+  alkupera: tuotu
+  lahde:
+    tyyppi: eduskunta
+    nimi: Eduskunnan avoin data, kansanedustajat
+    url: https://api.eduskunta.fi/api/v1/kansanedustajat/1387
+    haettu: '2026-12-29'
 - ominaisuus: tutkinto
   arvo:
     nimi: valtiotieteiden kandidaatti

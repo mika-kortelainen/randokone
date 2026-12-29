@@ -3,7 +3,7 @@ import json
 import yaml
 
 from laskenta.puolueet import Listat
-from rakennus.rakenna import kokemus, koulutustaso, rakenna
+from rakennus.rakenna import Tutkintotasot, kokemus, koulutustaso, lataa_tutkintotasot, rakenna
 from testit.apu import ValeRajapinta, aanestystietue, vale_api
 from tuonti.eduskunta_aanestykset import tuo_vuosi
 
@@ -99,12 +99,59 @@ def test_kokemusluokat_perustuvat_vaalituloksiin():
     assert kokemus(UUSI) == "ensikertalainen"
 
 
-def test_koulutustaso_on_korkein_luokiteltu_tai_tuntematon():
-    tasot = ["toinen-aste", "ylempi-korkeakouluaste"]
-    vastaavuudet = TASOT["vastaavuudet"]
-    assert koulutustaso(ISTUVA, tasot, vastaavuudet) == "ylempi-korkeakouluaste"
-    assert koulutustaso(POISTUNUT, tasot, vastaavuudet) == "ei-luokiteltu"
-    assert koulutustaso(UUSI, tasot, vastaavuudet) is None
+TAULUKKO = Tutkintotasot(
+    tasot=["toinen-aste", "ylempi-korkeakouluaste"],
+    vastaavuudet={"filosofian maisteri": "ylempi-korkeakouluaste", "ylioppilas": "toinen-aste"},
+    ei_tutkintoja=frozenset({"keksitty kurssi"}),
+    ylarajat={"keksitty kandidaatti": "ylempi-korkeakouluaste"},
+)
+
+
+def _tutkinnot(*nimet):
+    return henkilo("x", "X", [vaite("tutkinto", {"nimi": nimi}) for nimi in nimet])
+
+
+def test_koulutustaso_on_korkein_luokiteltu():
+    assert koulutustaso(_tutkinnot("ylioppilas", "Filosofian  maisteri"), TAULUKKO) == (
+        "ylempi-korkeakouluaste", False)
+
+
+def test_luokittelematon_tutkinto_tekee_tasosta_epavarman():
+    assert koulutustaso(_tutkinnot("ylioppilas", "tuntematon tutkinto"), TAULUKKO) == (
+        "toinen-aste", True)
+    assert koulutustaso(_tutkinnot("tuntematon tutkinto"), TAULUKKO) == ("ei-luokiteltu", True)
+
+
+def test_ylaraja_ratkaisee_onko_taso_epavarma():
+    assert koulutustaso(_tutkinnot("filosofian maisteri", "keksitty kandidaatti"), TAULUKKO) == (
+        "ylempi-korkeakouluaste", False)
+    assert koulutustaso(_tutkinnot("ylioppilas", "keksitty kandidaatti"), TAULUKKO) == (
+        "toinen-aste", True)
+    assert koulutustaso(_tutkinnot("keksitty kandidaatti"), TAULUKKO) == ("ei-luokiteltu", True)
+
+
+def test_korkein_taso_ei_voi_olla_epavarma():
+    assert koulutustaso(_tutkinnot("filosofian maisteri", "tuntematon tutkinto"), TAULUKKO) == (
+        "ylempi-korkeakouluaste", False)
+
+
+def test_kurssit_ja_arvonimet_ohitetaan():
+    assert koulutustaso(_tutkinnot("ylioppilas", "Keksitty kurssi"), TAULUKKO) == (
+        "toinen-aste", False)
+    assert koulutustaso(_tutkinnot("keksitty kurssi"), TAULUKKO) == (None, False)
+
+
+def test_ilman_tutkintoja_taso_on_tuntematon():
+    assert koulutustaso(UUSI, TAULUKKO) == (None, False)
+
+
+def test_varsinainen_tutkintotaulukko_on_ehja():
+    taulukko = lataa_tutkintotasot()
+    assert set(taulukko.vastaavuudet.values()) <= set(taulukko.tasot)
+    assert not set(taulukko.vastaavuudet) & taulukko.ei_tutkintoja
+    assert not set(taulukko.ylarajat) & (set(taulukko.vastaavuudet) | taulukko.ei_tutkintoja)
+    assert set(taulukko.ylarajat.values()) <= set(taulukko.tasot)
+    assert taulukko.vastaavuudet["ylioppilas"] == "toinen-aste"
 
 
 def test_rakennus_tuottaa_vaalipiirit_ja_kortit(tmp_path):
@@ -136,6 +183,7 @@ def test_tiivistelma_sisaltaa_suodatustiedot(tmp_path):
     assert istuva["puoluetta_vaihtanut"] is True
     assert istuva["ehdokkuuksia"] == 2 and istuva["valittu_kertaa"] == 1
     assert istuva["koulutustaso"] == "ylempi-korkeakouluaste"
+    assert istuva["koulutustaso_epavarma"] is False
     assert istuva["ehdokasnumero"] is None  # numero näytetään vasta vuoden 2027 ehdokkuudesta
     linja = istuva["ryhmalinja"]
     assert (linja["aanestyksia"], linja["vertailtavia"], linja["poikkeamia"]) == (2, 2, 1)

@@ -78,6 +78,7 @@ Sanasto on suljettu. Uusi ominaisuus vaatii päätöksen ja kirjauksen päätös
 | `ehdokkuus` | vaali, vuosi, vaalipiiri tai kunta, puolue (listan lyhenne), pysyvä puoluetunniste, numero, tulos | ehdokasrekisterit ja vaalitulokset |
 | `edustajakausi` | toimielin, alkaen, päättyen | eduskunta, vaalitulokset |
 | `eduskuntaryhma` | ryhmä, voimassaoloaika | eduskunta |
+| `edustajantoimen_keskeytys` | toimielin, syy lähteen mukaan, voimassaoloaika | eduskunta |
 | `tutkinto` | vuosi, nimi, oppilaitos | eduskunta (vain edustajat) |
 | `tyohistoria` | työpaikka, ajanjakso lähteen muodossa | eduskunta (vain edustajat) |
 | `luottamustehtava` | toimielin, tehtävä, alkaen, päättyen | vaalitulokset, eduskunta |
@@ -107,7 +108,7 @@ Seuraavia ei tallenneta henkilötiedostoon. Ne lasketaan rakennusvaiheessa väit
 | Istuva kansanedustaja | Voimassa oleva `edustajakausi` eduskunnassa. |
 | Puoluetta vaihtanut | Peräkkäisten eduskuntavaalien ehdokkuudet eri listoilla. Saman liikkeen eri nimet ja yhteislistat käsitellään tiedoston `laskenta/listat.yaml` mukaan (P38). Kolme arvoa: kyllä, ei, ei laskettavissa. |
 | Ryhmälinjasta poikkeaminen | Katso tietolähteet, kohta äänestykset. |
-| Tutkinnon taso | Luokitellaan tutkinnon nimestä julkisella vastaavuustaulukolla `laskenta/tutkintotasot.yaml` (P29). Taulukon muutos on tarkistettava muutos kuten muutkin. Nimi, jota taulukossa ei ole, saa arvon "ei luokiteltu". Tasoluokat ovat Tilastokeskuksen koulutusasteluokituksen mukaiset: perusaste, toinen aste, alin korkea-aste, alempi korkeakouluaste, ylempi korkeakouluaste, tutkijakoulutusaste (P32). |
+| Tutkinnon taso | Luokitellaan tutkinnon nimestä julkisella taulukolla `laskenta/tutkintotasot.yaml` (P29). Taso on korkein luokiteltu. Jos henkilöllä on luokittelematon tutkinto, joka voisi olla korkeampi, taso merkitään epävarmaksi. Tasoluokat ovat Tilastokeskuksen Kansallisen koulutusluokituksen 2016 mukaiset (P32, tarkennus E30). |
 
 ## Äänestysaineisto
 

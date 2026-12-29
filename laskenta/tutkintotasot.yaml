@@ -1,17 +1,41 @@
 # Tutkinnon nimen luokittelu koulutusasteelle (päätösloki P29 ja P32).
 #
-# Tasot ovat Tilastokeskuksen koulutusasteluokituksen mukaiset.
-# Taulukon muutos on tarkistettava muutos kuten mikä tahansa tietomuutos.
-# Nimi, jota taulukossa ei ole, saa arvon "ei luokiteltu".
+# Lähde: Tilastokeskus, Kansallinen koulutusluokitus 2016, koulutusasteet
+# https://stat.fi/fi/luokitukset/koulutus/koulutus_1_20160101
 #
-# Vastaavuudet lisätään, kun eduskunnan rajapinnasta on haettu
-# todelliset tutkintonimet. Taulukkoa ei täytetä arvaamalla.
+# Eduskunnan rajapinta antaa tutkinnon nimen vapaana tekstinä. Tässä taulukossa nimi
+# luokitellaan koulutusasteelle. Taulukon muutos on tarkistettava muutos kuten mikä
+# tahansa tietomuutos.
+#
+# Kolme lopputulosta yhdelle nimelle:
+#
+#   vastaavuudet     Nimi vastaa yksiselitteisesti yhtä koulutusastetta.
+#   ei_tutkintoja    Merkintä ei ole tutkinto: kurssi, arvonimi, pätevyys tai
+#                    keskeneräiset opinnot. Sitä ei oteta huomioon.
+#   ylarajat         Aste riippuu suoritusajasta, mutta korkein mahdollinen aste
+#                    tiedetään. Nimi ei nosta henkilön tasoa, mutta jos henkilöllä on
+#                    jo vähintään ylärajan tasoinen luokiteltu tutkinto, taso on varma.
+#   (ei missään)     Luokittelematon. Henkilön koulutustaso merkitään epävarmaksi.
+#
+# Luokittelematta on jätetty tarkoituksella nimet, joiden aste riippuu suoritusajasta:
+#
+#   - kandidaatin tutkinnot (ennen tutkinnonuudistuksia moni kandidaatin tutkinto
+#     oli ylempi korkeakoulututkinto, nykyään alempi)
+#   - sairaanhoitaja, röntgenhoitaja, merkonomi, datanomi ja insinööri ilman
+#     amk-merkintää (aiemmin opistoaste, nykyään toinen aste tai ammattikorkeakoulu)
+#   - poliisin ja upseerin tutkinnot
+#   - erikoislääkäri (aiemmin tutkintoon johtava koulutus, vuodesta 2015 ei)
+#   - mba ja muut tutkinnot, jotka eivät kuulu kansalliseen luokitukseen
+#
+# Kaikki merkinnät: tekijä Claude (tekoälyavustaja), 29.12.2026, tarkistettava.
 
 tasot:
   - tunnus: perusaste
     nimi: Perusaste
   - tunnus: toinen-aste
     nimi: Toinen aste
+  - tunnus: erikoisammattikoulutusaste
+    nimi: Erikoisammattikoulutusaste
   - tunnus: alin-korkea-aste
     nimi: Alin korkea-aste
   - tunnus: alempi-korkeakouluaste
@@ -21,6 +45,199 @@ tasot:
   - tunnus: tutkijakoulutusaste
     nimi: Tutkijakoulutusaste
 
-# Muoto:
-#   "tutkinnon nimi pienin kirjaimin": tason-tunnus
-vastaavuudet: {}
+# Nimet pienin kirjaimin sellaisina kuin ne ovat lähteessä.
+vastaavuudet:
+  # Toinen aste: ylioppilastutkinto, ammatilliset perustutkinnot ja ammattitutkinnot
+  ylioppilas: toinen-aste
+  ylioppilastutkinto: toinen-aste
+  ylioppilas tutkinto: toinen-aste
+  lukio: toinen-aste
+  ib-lukio (laudatur): toinen-aste
+  lähihoitaja: toinen-aste
+  lähihoitajan perustutkinto: toinen-aste
+  logistiikan perustutkinto: toinen-aste
+  ravintola- ja cateringalan perustutkinto: toinen-aste
+  auto- ja kuljetusalan perustutkinto: toinen-aste
+  sähköasentaja: toinen-aste
+  pintakäsittelijä: toinen-aste
+  koje- ja kojeistoasentaja: toinen-aste
+  tuotantotekniikan mekaanikko, koneasentaja: toinen-aste
+  lastenohjaaja: toinen-aste
+  nuoriso- ja vapaa-ajan ohjaaja: toinen-aste
+  eläintenhoitaja: toinen-aste
+  perushoitaja: toinen-aste
+  apuhoitaja: toinen-aste
+  merkantti: toinen-aste
+  valmentajan ammattitutkinto vat: toinen-aste
+
+  # Erikoisammattikoulutusaste: erikoisammattitutkinnot
+  johtamisen erikoisammattitutkinto: erikoisammattikoulutusaste
+  johtamisen erikoisammattitutkinto, turvallisuusasiantuntija: erikoisammattikoulutusaste
+  yritysjohtamisen erikoisammattitutkinto: erikoisammattikoulutusaste
+  vanhustyön erikoisammattitutkinto: erikoisammattikoulutusaste
+  tuotekehittelyn erikoisammattitutkinto: erikoisammattikoulutusaste
+
+  # Alin korkea-aste: teknikon tutkinnot
+  metsäteknikko: alin-korkea-aste
+  metsätalousteknikko: alin-korkea-aste
+  autoteknikko: alin-korkea-aste
+  työteknikko: alin-korkea-aste
+
+  # Alempi korkeakouluaste: ammattikorkeakoulututkinnot ja alemmat korkeakoulututkinnot,
+  # joiden nimi on yksiselitteinen
+  sairaanhoitaja amk: alempi-korkeakouluaste
+  ensihoitaja amk, sairaanhoitaja amk: alempi-korkeakouluaste
+  yhteisöpedagogi (amk): alempi-korkeakouluaste
+  yhteisöpedagogi, kansalaistoiminnan ja nuorisotyön koulutusohjelma, amk: alempi-korkeakouluaste
+  sosionomi (amk): alempi-korkeakouluaste
+  fysioterapeutti (amk): alempi-korkeakouluaste
+  geronomi (amk): alempi-korkeakouluaste
+  liikunnanohjaaja amk: alempi-korkeakouluaste
+  agrologi amk: alempi-korkeakouluaste
+  metsätalousinsinööri amk: alempi-korkeakouluaste
+  metsätalousinsinööri (amk): alempi-korkeakouluaste
+  tradenomi: alempi-korkeakouluaste
+  tradenomi amk: alempi-korkeakouluaste
+  johdon assistenttityön ja kielten koulutusohjelma (tradenomi): alempi-korkeakouluaste
+  restonomi (matkailu): alempi-korkeakouluaste
+  bioanalyytikko: alempi-korkeakouluaste
+  oikeusnotaari: alempi-korkeakouluaste
+  farmaseutti: alempi-korkeakouluaste
+  bba: alempi-korkeakouluaste
+  bba - johtamiskoulutuslinja: alempi-korkeakouluaste
+  bachelor of arts: alempi-korkeakouluaste
+  ba hons: alempi-korkeakouluaste
+  ba leadership and management: alempi-korkeakouluaste
+  bsc (insinööri): alempi-korkeakouluaste
+
+  # Ylempi korkeakouluaste: maisterin tutkinnot, diplomi-insinööri, arkkitehti,
+  # lääketieteen ja eläinlääketieteen lisensiaatti sekä ylemmät amk-tutkinnot
+  filosofian maisteri: ylempi-korkeakouluaste
+  filosofian maisteri (mediatutkimus): ylempi-korkeakouluaste
+  valtiotieteiden maisteri: ylempi-korkeakouluaste
+  valtiotieteiden maisteri, julkishallinto: ylempi-korkeakouluaste
+  valtiotieteen maisteri: ylempi-korkeakouluaste
+  valtiotieteen maisteri ekonomisti: ylempi-korkeakouluaste
+  yhteiskuntatieteiden maisteri: ylempi-korkeakouluaste
+  yhteiskuntatieteiden maisteri (yhteiskuntapolitiikka): ylempi-korkeakouluaste
+  kauppatieteiden maisteri: ylempi-korkeakouluaste
+  kauppatieteiden maisteri (ktm): ylempi-korkeakouluaste
+  kauppatieteiden maisteri, laskentatoimi ja rahoitus, sivuaineena kansantaloustiede ja tietojärjestelmätiede: ylempi-korkeakouluaste
+  kauppatieteen maisteri: ylempi-korkeakouluaste
+  ktm: ylempi-korkeakouluaste
+  oikeustieteen maisteri: ylempi-korkeakouluaste
+  oikeustieteiden maisteri: ylempi-korkeakouluaste
+  otm: ylempi-korkeakouluaste
+  kasvatustieteen maisteri: ylempi-korkeakouluaste
+  kasvatustieteiden maisteri: ylempi-korkeakouluaste
+  hallintotieteiden maisteri: ylempi-korkeakouluaste
+  hallintotieteiden maisteri (htm): ylempi-korkeakouluaste
+  teologian maisteri: ylempi-korkeakouluaste
+  teatteritaiteen maisteri: ylempi-korkeakouluaste
+  sotatieteiden maisteri: ylempi-korkeakouluaste
+  liikuntatieteiden maisteri: ylempi-korkeakouluaste
+  maatalous- ja metsätieteiden maisteri: ylempi-korkeakouluaste
+  maa- ja metsätaloustieteiden maisteri: ylempi-korkeakouluaste
+  terveydenhuollon maisteri: ylempi-korkeakouluaste
+  lääketieteellisen pedagogiikan maisteri: ylempi-korkeakouluaste
+  aineenopettaja, taiteen maisteri: ylempi-korkeakouluaste
+  diplomi-insinööri: ylempi-korkeakouluaste
+  diplomi-insinööri (tuotantotalous): ylempi-korkeakouluaste
+  ympäristötekniikan diplomi-insinööri: ylempi-korkeakouluaste
+  di: ylempi-korkeakouluaste
+  di rakennustekniikka: ylempi-korkeakouluaste
+  arkkitehti: ylempi-korkeakouluaste
+  lääketieteen lisensiaatti: ylempi-korkeakouluaste
+  lääketieteen lisenssiaatti: ylempi-korkeakouluaste
+  eläinlääketieteen lisensiaatti: ylempi-korkeakouluaste
+  geronomi (yamk): ylempi-korkeakouluaste
+  kulttuurituottaja yamk: ylempi-korkeakouluaste
+  master of health care, management of health and social care: ylempi-korkeakouluaste
+  master of philosophy: ylempi-korkeakouluaste
+  master of laws (llm): ylempi-korkeakouluaste
+  master in environment and development (with distinction): ylempi-korkeakouluaste
+  master of engineering - civil engineering: ylempi-korkeakouluaste
+  msc kansainvälisestä johtamisesta: ylempi-korkeakouluaste
+  litm - master in sports science and management: ylempi-korkeakouluaste
+
+  # Tutkijakoulutusaste: tohtorin tutkinnot
+  filosofian tohtori: tutkijakoulutusaste
+  lääketieteen tohtori: tutkijakoulutusaste
+  terveystieteiden tohtori: tutkijakoulutusaste
+  valtiotieteiden tohtori: tutkijakoulutusaste
+  doctor of philosophy (valtiotieteen tohtori): tutkijakoulutusaste
+  yhteiskuntatieteiden tohtori: tutkijakoulutusaste
+  yhteiskuntatieteiden tohtori (sosiaalipolitiikka): tutkijakoulutusaste
+  sotatieteiden tohtori: tutkijakoulutusaste
+  musiikin tohtori: tutkijakoulutusaste
+
+# Nimet, joiden aste riippuu suoritusajasta. Arvo on korkein mahdollinen aste.
+ylarajat:
+  # Kandidaatin tutkinto: nykyään alempi, ennen tutkinnonuudistuksia usein ylempi
+  oikeustieteen kandidaatti: ylempi-korkeakouluaste
+  valtiotieteiden kandidaatti: ylempi-korkeakouluaste
+  valtiotieteen kandidaatti: ylempi-korkeakouluaste
+  hallintotieteiden kandidaatti: ylempi-korkeakouluaste
+  kasvatustieteen kandidaatti: ylempi-korkeakouluaste
+  yhteiskuntatieteiden kandidaatti: ylempi-korkeakouluaste
+  filosofie kandidat på beteendevetenskapliga linjen: ylempi-korkeakouluaste
+  # Hoitoalan tutkinnot: aiemmin opistoaste, nykyään ammattikorkeakoulu
+  sairaanhoitaja: alempi-korkeakouluaste
+  röntgenhoitaja: alempi-korkeakouluaste
+  erikoissairaanhoitaja: alempi-korkeakouluaste
+  # Insinööri ilman amk-merkintää: ennen vuotta 1990 opistoaste, sen jälkeen amk
+  metsätalousinsinööri: alempi-korkeakouluaste
+  talotekniikan insinööri: alempi-korkeakouluaste
+  tuotekehitysinsinööri: alempi-korkeakouluaste
+  # Merkonomi ja datanomi: aiemmin opistoaste, nykyään toinen aste
+  merkonomi: alin-korkea-aste
+  ylioppilasmerkonomi: alin-korkea-aste
+  yo-merkonomi: alin-korkea-aste
+  yo-markkinointimerkonomi: alin-korkea-aste
+  ulkomaankaupan merkonomi: alin-korkea-aste
+  datanomi: alin-korkea-aste
+
+# Merkinnät, jotka eivät ole tutkintoja: kurssit, arvonimet, pätevyydet ja
+# keskeneräiset opinnot.
+ei_tutkintoja:
+  - maanpuolustuskurssi
+  - valtakunnallinen maanpuolustuskurssi
+  - valtakunnallinen maanpuolustuskurssi (200.)
+  - valtakunnallinen maanpuolustuskurssi nro 220
+  - valtakunnallisen maanpuolustuskurssin jatkokurssi nro 109
+  - 199. maanpuolustuskurssi
+  - nordplus-stipendi, opintoja oslon yliopistossa
+  - oikeustieteen opintoja
+  - sosionomin opinnot kesken
+  - tietojenkäsittely, 15 p
+  - opettajankoulutuksen pedagogiset opinnot
+  - ensihoitolääketieteen dosentti
+  - sosiologian dosentti
+  - varatuomari
+  - hyväksytty hallituksen jäsen (kauppakamari)
+  - hyvä hallitusjäsen hhj-tutkinto
+  - hhj eli hyväksytty hallituksen jäsen -koulutus
+  - hyväksytty hallituksen jäsen (hhj) -tutkinto
+  - yleisradion toimittajakurssi
+  - vientimarkkinoijakoulutus
+  - poliisikokelaskurssi
+  - vanginvartijan peruskurssi
+  - kersantti
+  - aliupseeri- ja johtajakoulutus
+  - jalkaväen kapteenikurssi 63
+  - nato combined joint task force hq-kurssi, brunssum, hollanti
+  - nato steadfast pyramid-kurssi, riika, latvia
+  - upseerien sotilaselektroniikkakurssi 12
+  - ylemmän johdon kurssi 19
+  - ylemmän päällystö kurssi 35
+  - työnohjaajakoulutus
+  - ulkoasiainministeriön kansainvälisten asiain valmennuskurssi
+  - mjd eli markkinoinnin johtamiskoulutusohjelma
+  - työeläkevakuuttajien hallinnon koulutusohjelma
+  - teknologiaosaamisen johtamisen koulutusohjelma
+  - hoivalinja, perhepävähoitajan peruskurssi, vanhustenhoidon laitosapulaisen jatkokoulutuskurssi
+  - kansainvälisen koripalloliiton johtamistutkinto
+  - nuoren urheilijan tukihenkilö -tutkinto
+  - hallinnon erityispätevyys
+  - päivystyslääketieteen erityispätevyys
+  - työväen akatemian yhteiskuntatieteiden linja

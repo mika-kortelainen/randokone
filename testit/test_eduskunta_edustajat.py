@@ -135,3 +135,25 @@ def test_keskeytynyt_edustaja_ei_saa_avointa_kautta():
     keskeytynyt = edustajatietue(edustajatoimiKeskeytynyt=[_toimi("2024-07-16")])
     kaudet = _ominaisuudet(vaitteet(keskeytynyt, "2027-01-15"), "edustajakausi")
     assert [(k["alkaen"], k["paattyen"]) for k in kaudet] == [("2019-04-17", "2024-07-16")]
+
+
+def test_keskeytys_tuodaan_syineen_ilman_tilalle_tulleen_nimea():
+    keskeytys = {"alkupvm": "2024-07-16", "loppupvm": None,
+                 "selite": {"fi": "Europarlamentin jäsenyys", "sv": "x", "en": "y"},
+                 "tilallaHenkilo": {"fi": "Keksitty Sijainen /esim"}}
+    lista = vaitteet(edustajatietue(edustajatoimiKeskeytynyt=[keskeytys]), "2027-01-15")
+    keskeytykset = _ominaisuudet(lista, "edustajantoimen_keskeytys")
+    assert len(keskeytykset) == 1
+    assert keskeytykset[0]["arvo"] == {"toimielin": "eduskunta", "syy": "Europarlamentin jäsenyys"}
+    assert (keskeytykset[0]["alkaen"], keskeytykset[0]["paattyen"]) == ("2024-07-16", None)
+    assert "Sijainen" not in str(lista)
+
+
+def test_keskeytys_ilman_syyta_tuodaan_ilman_syykenttaa(tmp_path):
+    keskeytys = {"alkupvm": "2020-01-01", "loppupvm": "2020-06-01", "selite": None}
+    with vale_api(ValeRajapinta(edustajat=[edustajatietue(edustajatoimiKeskeytynyt=[keskeytys])])) \
+            as api:
+        assert tuo(api, ["99999"], tmp_path, "2027-01-15") == {}
+    lista = lataa_yaml(tmp_path / "esimerkki-erkki-1970.yaml")["vaitteet"]
+    arvo = _ominaisuudet(lista, "edustajantoimen_keskeytys")[0]["arvo"]
+    assert arvo == {"toimielin": "eduskunta"}
