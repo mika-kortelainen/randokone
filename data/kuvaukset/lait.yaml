@@ -76,10 +76,11 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27992/html
 
 - asia: HE 60/2023 vp
-  kuvaus: "Laskee nuoren kuntoutusrahan ja ammatillisen kuntoutuksen ajan kuntoutusrahan vähimmäismäärää; jatkossa kuntoutusrahassa on yksi vähimmäismäärä ja yksi laskukaava."
+  kuvaus: "Laskee nuoren kuntoutusrahan ja ammatillisen kuntoutuksen ajan kuntoutusrahan vähimmäismäärän 36,91 eurosta sairauspäivärahan vähimmäismäärään 31,91 euroon arkipäivältä (vuoden 2023 tasossa)."
   tila: luonnos
   aiheet: [sosiaaliturva]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-27998/html
+  huomio: "Kuvauksen tiedot ovat esityksen perusteluista, koska tiivistelmäjakso ei kerro muutoksen sisältöä. Tarkista väitteet lähteestä."
 
 - asia: HE 64/2023 vp
   kuvaus: "Alentaa varainsiirtoveron kiinteistöistä 4,0:sta 3,0 prosenttiin ja osakkeista 1,5 prosenttiin sekä poistaa ensiasunnon ostajan verovapauden."
@@ -119,7 +120,7 @@
   huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 2/2024 vp
-  kuvaus: "Yhtenäistää valtion ja hyvinvointialueiden neuvottelut ja valtakunnalliset tavoitteet ja täsmentää valtiovarainministeriön tehtävät alueiden ohjauksessa."
+  kuvaus: "Siirtää valtion ja hyvinvointialueiden neuvotteluja ja valtakunnallisia tavoitteita koskevat säännökset yhteen lakiin ja kirjaa lakiin valtiovarainministeriön tehtävät alueiden ohjauksessa."
   tila: luonnos
   aiheet: [terveys, hallinto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-3418/html
@@ -149,10 +150,11 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-6706/html
 
 - asia: HE 21/2024 vp
-  kuvaus: "Lyhentää aikaa, jolta kunnille ja hyvinvointialueille korvataan suojelua saavien kotoutumispalveluja, ja laskee yksin tulleiden nuorten aikuistumisen tuen yläikärajan 25:stä 23 vuoteen."
+  kuvaus: "Lyhentää suojelua saavien kotoutumispalveluista kunnille maksettavan korvauksen kolmesta vuodesta kahteen ja laskee yksin tulleiden nuorten aikuistumisen tuen yläikärajan 25:stä 23 vuoteen."
   tila: luonnos
   aiheet: [maahanmuutto, hallinto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-13035/html
+  huomio: "Kuvauksen tiedot ovat esityksen perusteluista, koska tiivistelmäjakso ei kerro muutoksen sisältöä. Tarkista väitteet lähteestä."
 
 - asia: HE 22/2024 vp
   kuvaus: "Rajaa kuntien velvollisuutta järjestää seura- ja harrastuseläinten muita kuin kiireellisiä eläinlääkäripalveluja alueellisen tarpeen mukaan."
@@ -379,7 +381,7 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-36880/html
 
 - asia: HE 143/2024 vp
-  kuvaus: "Pidentää ulkomaalaisen säilöönoton enimmäiskeston maasta poistamisessa 12 kuukaudesta 18 kuukauteen, laajentaa säilöönoton perusteita ja tiukentaa maahantulokieltoja."
+  kuvaus: "Pidentää säilöönoton enimmäiskeston maasta poistamisessa 12 kuukaudesta 18:aan, sallii säilöönoton yleisen järjestyksen vaarantamisen vuoksi ja pysyvän luvan peruuttamisen ulkomailla olevalta."
   tila: luonnos
   aiheet: [maahanmuutto, turvallisuus-ja-oikeus]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-39484/html
@@ -415,7 +417,7 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-42130/html
 
 - asia: HE 161/2024 vp
-  kuvaus: "Käynnistää kahdeksanvuotisen kokeilun, jossa enintään 40 ammatillisen koulutuksen järjestäjää saa järjestää kaikkia tutkintoja kokeiluluvalla, ja yksinkertaistaa koulutuksen rahoitusmallia."
+  kuvaus: "Käynnistää kahdeksanvuotisen kokeilun, jossa enintään 40 ammatillisen koulutuksen järjestäjää saa järjestää kaikkia tutkintoja kokeiluluvalla, ja karsii rahoituksen painotus- ja korotustekijöitä."
   tila: luonnos
   aiheet: [koulutus]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-42104/html
@@ -524,11 +526,11 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-9975/html
 
 - asia: HE 16/2025 vp
-  kuvaus: "Avaa osan rahapeleistä toimiluvilla kilpailulle ja säilyttää osan yksinoikeudella; säätää pelaajan tunnistautumisesta, markkinoinnin rajoista ja valvonnasta."
+  kuvaus: "Avaa vedonlyönnin sekä verkon kasino- ja raha-automaattipelit toimiluvilla kilpailulle; muut rahapelit ja fyysiset peliautomaatit jäävät yksinoikeudelle. Arpajaisvero on 22 prosenttia."
   tila: luonnos
   aiheet: [yritykset]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-11692/html
-  huomio: "Kuvauksessa voi olla tietoa, jota esityksen tiivistelmässä ei ole. Tarkista jokainen väite lähteestä."
+  huomio: "Kuvauksen tiedot ovat esityksen perusteluista, koska tiivistelmäjakso ei kerro muutoksen sisältöä. Tarkista väitteet lähteestä."
 
 - asia: HE 18/2025 vp
   kuvaus: "Jatkaa 31.12.2026 asti väliaikaista lakia, jolla turvapaikkahakemusten vastaanottamista voidaan rajoittaa osalla rajaa."
@@ -562,7 +564,7 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-17558/html
 
 - asia: HE 38/2025 vp
-  kuvaus: "Nostaa hyvinvoinnin ja terveyden edistämisen osuuden hyvinvointialueiden sote-rahoituksesta 1,5 prosenttiin, päivittää palvelutarpeen painotukset ja leikkaa siirtymätasauksia kertaluonteisesti."
+  kuvaus: "Nostaa hyvinvoinnin ja terveyden edistämisen osuuden hyvinvointialueiden sote-rahoituksesta 1,5 prosenttiin ja leikkaa siirtymätasauslisää 24 eurolla asukasta kohden vuonna 2026 ja 30 eurolla 2027."
   tila: luonnos
   aiheet: [terveys, hallinto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-19901/html
@@ -618,7 +620,7 @@
   huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 98/2025 vp
-  kuvaus: "Säätää vuoden 2026 tuloveroasteikon: työn verotus kevenee ja ansiotulojen korkeimmat marginaaliveroasteet alenevat."
+  kuvaus: "Alentaa ansiotulojen korkeimmat marginaaliveroasteet noin 52 prosenttiin, poistaa ay-jäsenmaksujen verovähennyksen ja työsuhdepolkupyörän verovapauden ja korottaa perusvähennystä."
   tila: luonnos
   aiheet: [verot]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37514/html
@@ -644,10 +646,11 @@
   huomio: "Asiakirjassa ei ole jaksoa Esityksen pääasiallinen sisältö. Kuvaus on kirjoitettu muusta tekstistä, joten vertaa sitä lähteeseen tavallista tarkemmin."
 
 - asia: HE 108/2025 vp
-  kuvaus: "Pidentää työnhakijan alkuhaastattelun määräaikaa, velvoittaa julkaisemaan työnhakuprofiilin ja muuttaa seuraamuksia: ensimmäisestä laiminlyönnistä seuraa seitsemän päivän korvaukseton aika."
+  kuvaus: "Pidentää työnhakijan alkuhaastattelun määräajan viidestä kymmeneen arkipäivään, velvoittaa julkaisemaan työnhakuprofiilin ja määrää ensimmäisestä laiminlyönnistä seitsemän päivän korvauksettoman ajan."
   tila: luonnos
   aiheet: [tyoelama, sosiaaliturva]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-37530/html
+  huomio: "Kuvauksen tiedot ovat esityksen perusteluista, koska tiivistelmäjakso ei kerro muutoksen sisältöä. Tarkista väitteet lähteestä."
 
 - asia: HE 109/2025 vp
   kuvaus: "Rajaa aktivointisuunnitelmat työttömiin, joiden pääasiallinen tulo on toimeentulotuki; muut työttömät ohjataan kuntouttavaan työtoimintaan monialaisella työllistymissuunnitelmalla."
@@ -699,14 +702,14 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-39231/html
 
 - asia: HE 129/2025 vp
-  kuvaus: "Keventää yksityisten sote-palveluntuottajien alihankinnan sääntelyä, sallii alihankinnan ketjutuksen rajatusti ja antaa ministeriölle oikeuden hylätä tavoitteiden vastainen investointisuunnitelma."
+  kuvaus: "Sallii yksityisten sote-palveluntuottajien alihankinnan ketjutuksen rajatuissa tilanteissa ja antaa ministeriölle oikeuden hylätä valtakunnallisten tavoitteiden vastainen investointisuunnitelma."
   tila: luonnos
   aiheet: [terveys, hallinto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-39242/html
   huomio: "Kuvauksen tiedot ovat esityksen perusteluista, koska tiivistelmäjakso ei kerro muutoksen sisältöä. Tarkista väitteet lähteestä."
 
 - asia: HE 131/2025 vp
-  kuvaus: "Sallii alkoholijuomien verkkokaupan ja kotiinkuljetuksen Alkolle ja vähittäismyyntiluvan haltijoille sekä säätää rajat ylittävästä etämyynnistä."
+  kuvaus: "Sallii alkoholin verkkokaupan ja kotiinkuljetuksen Alkolle ja vähittäismyyntiluvan haltijoille, vahvistaa oikeuden ostaa alkoholia ulkomaisesta etämyynnistä ja sallii väkevien verkkomarkkinoinnin."
   tila: luonnos
   aiheet: [yritykset]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-39243/html
@@ -847,7 +850,7 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-12657/html
 
 - asia: HE 25/2026 vp
-  kuvaus: "Uudistaa rikosseuraamuskeskusten johtamisen ja vankiloiden sisäiset rakenteet ja sallii vartijan määräaikaisessa virassa työskentelevän suorittaa rikosseuraamusalan tutkinnon työn ohessa."
+  kuvaus: "Sallii vartijan määräaikaisessa virassa työskentelevän suorittaa rikosseuraamusalan tutkinnon työn ohessa ja järjestää rikosseuraamuskeskusten johtamisen ja vankiloiden sisäiset rakenteet uudelleen."
   tila: luonnos
   aiheet: [turvallisuus-ja-oikeus, hallinto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-14575/html
@@ -860,7 +863,7 @@
   huomio: "Kuvauksen tiedot ovat esityksen perusteluista, koska tiivistelmäjakso ei kerro muutoksen sisältöä. Tarkista väitteet lähteestä."
 
 - asia: HE 32/2026 vp
-  kuvaus: "Kumoaa vuodelle 2035 säädetyn sikojen kirurgisen kastraation kiellon ja täsmentää kunnille maksettavaa korvausta."
+  kuvaus: "Kumoaa vuodelle 2035 säädetyn sikojen kirurgisen kastraation kiellon ja sallii eläinlääkärin luovuttaa puudutusainetta porsaiden kastraatioon myös terveydenhuolto-ohjelmaan kuulumattomille tiloille."
   tila: luonnos
   aiheet: [maatalous-ja-metsat]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-14582/html
@@ -896,16 +899,17 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20564/html
 
 - asia: HE 56/2026 vp
-  kuvaus: "Ottaa hyvinvointialueiden rahoituksessa huomioon vain 60 prosenttia sote-palvelutarpeen vuosittaisesta kasvusta vuodesta 2027 ja päivittää alueiden rahoituksen tarvetekijät."
+  kuvaus: "Ottaa hyvinvointialueiden rahoituksessa huomioon vain 60 prosenttia sote-palvelutarpeen vuosittaisesta kasvusta vuodesta 2027 ja luopuu 0,2 prosenttiyksikön määräaikaisesta korotuksesta vuodesta 2028."
   tila: luonnos
   aiheet: [terveys, hallinto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20571/html
 
 - asia: HE 57/2026 vp
-  kuvaus: "Täsmentää, milloin ulkomainen rahasto katsotaan Suomessa yleisesti verovelvolliseksi tosiasiallisen johtopaikan perusteella."
+  kuvaus: "Säätää kriteerit, joiden täyttyessä suomalaisen rahastoyhtiön hoitamaa EU- tai ETA-maan rahastoa ei katsota Suomessa yleisesti verovelvolliseksi."
   tila: luonnos
   aiheet: [verot, yritykset]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20591/html
+  huomio: "Kuvauksen tiedot ovat esityksen perusteluista, koska tiivistelmäjakso ei kerro muutoksen sisältöä. Tarkista väitteet lähteestä."
 
 - asia: HE 58/2026 vp
   kuvaus: "Sallii viranomaisten Suomi.fi-viestien näyttämisen myös yksityisen toimijan digitaalisessa palvelussa."
@@ -926,7 +930,7 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20573/html
 
 - asia: HE 70/2026 vp
-  kuvaus: "Rajaa maakuntakaavan valtakunnallisesti ja maakunnallisesti merkittäviin asioihin, antaa maanomistajalle aloiteoikeuden kaavaan, säätää tuulivoimalan vähimmäisetäisyydestä ja rajaa kaavavalituksia."
+  kuvaus: "Rajaa maakuntakaavan valtakunnallisesti ja maakunnallisesti merkittäviin asioihin, antaa maanomistajalle aloiteoikeuden kaavaan ja rajaa asemakaavasta valittamisen eräissä tilanteissa asianosaisiin."
   tila: luonnos
   aiheet: [asuminen, ymparisto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-20583/html
@@ -968,7 +972,7 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-26118/html
 
 - asia: HE 108/2026 vp
-  kuvaus: "Lisää valkoposkihanhen ja merimetson riistalajeihin rauhoitettuina ja säätää tilanteista, joissa rauhoituksesta voidaan poiketa vahinkojen estämiseksi."
+  kuvaus: "Lisää valkoposkihanhen ja merimetson rauhoitettuihin riistalajeihin ja sallii niiden metsästyksen ilman poikkeuslupaa lentoasemilla, korjaamattomilla pelloilla ja kalanpyydysten lähellä."
   tila: luonnos
   aiheet: [maatalous-ja-metsat, ymparisto]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-33594/html
@@ -1052,10 +1056,11 @@
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-45823/html
 
 - asia: HE 182/2026 vp
-  kuvaus: "Muuttaa lastensuojelun asiakkuuden alkamisen ja huostaanoton sääntöjä, siirtää osan avohuollon tukitoimista lapsiperheiden tuen palveluun ja sallii turvahenkilöt lastensuojelulaitoksissa."
+  kuvaus: "Nostaa lastensuojelun asiakkuuden kynnystä lähemmäs huostaanoton kriteeriä, siirtää osan avohuollon tukitoimista lapsiperheiden tuen palveluun ja sallii turvahenkilöt lastensuojelulaitoksissa."
   tila: luonnos
   aiheet: [lapset-ja-perheet]
   lahde: https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2026-AK-45826/html
+  huomio: "Kuvauksen tiedot ovat esityksen perusteluista, koska tiivistelmäjakso ei kerro muutoksen sisältöä. Tarkista väitteet lähteestä."
 
 - asia: HE 184/2026 vp
   kuvaus: "Poistaa eräitä sote-palvelujen hankintakieltoja, antaa hyvinvointialueille lisää liikkumavaraa ostaa palveluja ja vaatii johtoon lääketieteen, sosiaalitieteiden ja hoitotieteen asiantuntemusta."
