@@ -1,0 +1,22 @@
+{
+  "vaali": "eduskuntavaalit-2015",
+  "nimi": "Eduskuntavaalit 2015, ehdokasasettelu ja tulokset (oikeusministeriö)",
+  "vaalipaiva": "2015-04-19",
+  "haettu": "2026-12-29T08:48:48Z",
+  "ehdokkaat_url": "https://tulospalvelu.vaalit.fi/E-2015/fi/ehd_maa.csv",
+  "ehdokkaat_sha256": "31956445c5382e95f50948197ce491275b4f441cf7ab370ff2d7bf3e9bd64f70",
+  "tulokset_url": "https://tulospalvelu.vaalit.fi/E-2015/e-2015_ehd_maa.csv.zip",
+  "tulokset_sha256": "70c6f56ba398181999044146c1d158c89770c365af06e8c7658ba034cff474cb",
+  "ehdokkaita": 2146,
+  "tulosjakauma": {
+    "ei-valittu": 1873,
+    "valittu": 200,
+    "varasijalla": 73
+  },
+  "henkilotiedostoja": 219,
+  "yhdistetty": 140,
+  "epaselvat": [],
+  "valittu_ilman_ehdokkuutta": [],
+  "kasin_yhdistettyjen_virheet": [],
+  "virheet": {}
+}

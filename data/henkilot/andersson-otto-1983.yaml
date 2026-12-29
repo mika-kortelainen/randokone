@@ -290,3 +290,45 @@ vaitteet:
     nimi: Eduskunnan avoin data, kansanedustajat
     url: https://api.eduskunta.fi/api/v1/kansanedustajat/1189
     haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2015
+    alue: Uudenmaan vaalipiiri
+    puolue: RKP
+    numero: 194
+    tulos: ei-valittu
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2015, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/E-2015/fi/ehd_maa.csv
+    haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2019
+    alue: Uudenmaan vaalipiiri
+    puolue: RKP
+    numero: 255
+    tulos: ei-valittu
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2019, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/EKV-2019/fi/ehd_maa.csv
+    haettu: '2026-12-29'
+- ominaisuus: ehdokkuus
+  arvo:
+    vaali: eduskuntavaalit
+    vuosi: 2023
+    alue: Uudenmaan vaalipiiri
+    puolue: RKP
+    numero: 400
+    tulos: valittu
+  alkupera: tuotu
+  lahde:
+    tyyppi: virallinen-rekisteri
+    nimi: Eduskuntavaalit 2023, ehdokasasettelu ja tulokset (oikeusministeriö)
+    url: https://tulospalvelu.vaalit.fi/EKV-2023/fi/ehd_maa.csv
+    haettu: '2026-12-29'
