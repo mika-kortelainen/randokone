@@ -17,9 +17,26 @@ export interface Suodatettava {
   koulutustaso: string | null; // tason tunnus, "ei-luokiteltu" tai null
   koulutusEpavarma: boolean;
   poikkeamaosuus: number | null;
+  /** Kannat lopullisissa äänestyksissä: äänestyksen tunnus -> kannan kirjain. Ladataan tarvittaessa. */
+  aanet?: Record<string, string>;
 }
 
 export type Linjaluokka = "ei-koskaan" | "harvoin" | "usein";
+
+/** Kanta lakiin yhden kirjaimen koodina: puolesta, vastaan, tyhjää, poissa. */
+export const KANNAT = ["p", "v", "t", "x"] as const;
+export type Kantakoodi = (typeof KANNAT)[number];
+
+/**
+ * Äänestysehto (P57). "nayta": mukaan vain ne, joiden kanta on valittujen joukossa, joten
+ * henkilö ilman ääntä putoaa pois. "piilota": pois vain ne, joiden kanta on valittujen
+ * joukossa, joten henkilö ilman ääntä pysyy mukana.
+ */
+export interface Aanestysehto {
+  tunnus: string;
+  tapa: "nayta" | "piilota";
+  kannat: Kantakoodi[];
+}
 
 export interface Suodattimet {
   listat: string[]; // tyhjä = kaikki
@@ -32,6 +49,7 @@ export interface Suodattimet {
   linja: Linjaluokka[];
   vainTiedossa: boolean;
   myosPoistuneet: boolean;
+  aanet: Aanestysehto[];
 }
 
 export const TYHJAT: Suodattimet = {
@@ -45,6 +63,7 @@ export const TYHJAT: Suodattimet = {
   linja: [],
   vainTiedossa: false,
   myosPoistuneet: false,
+  aanet: [],
 };
 
 // Koulutusasteet järjestyksessä (Tilastokeskus, Kansallinen koulutusluokitus 2016; P44).
@@ -100,8 +119,16 @@ function linjaEhto(osuus: number | null, valitut: Linjaluokka[]): Tulos {
   return osuus === null ? null : valitut.includes(linjaluokka(osuus));
 }
 
+export function aanestysehto(h: Suodatettava, ehto: Aanestysehto): boolean {
+  const kanta = h.aanet?.[ehto.tunnus] as Kantakoodi | undefined;
+  const osuu = kanta !== undefined && ehto.kannat.includes(kanta);
+  return ehto.tapa === "nayta" ? osuu : !osuu;
+}
+
 export function tayttaa(h: Suodatettava, s: Suodattimet): boolean {
   if (h.poistunut && !s.myosPoistuneet) return false;
+  // Äänestysehdot eivät noudata sääntöä "tieto puuttuu, pysyy mukana" (P57).
+  if (!s.aanet.every((ehto) => aanestysehto(h, ehto))) return false;
   const ehdot: Tulos[] = [
     valinnassa(h.lista, s.listat),
     ikaEhto(h.ika, s.ikaMin, s.ikaMax),
@@ -133,7 +160,8 @@ export function aktiivisia(s: Suodattimet): number {
     Number(s.kokemukset.length > 0) +
     Number(s.vaihtanut !== null) +
     Number(s.koulutusVahintaan !== null) +
-    Number(s.linja.length > 0)
+    Number(s.linja.length > 0) +
+    s.aanet.length
   );
 }
 
@@ -181,7 +209,20 @@ export function osoitteeksi(s: Suodattimet): string {
   if (s.linja.length) p.set("linja", s.linja.join(","));
   if (s.vainTiedossa) p.set("vain-tiedossa", "1");
   if (s.myosPoistuneet) p.set("poistuneet", "1");
+  for (const ehto of s.aanet) p.append("aan", ehtoTekstiksi(ehto));
   return p.toString();
+}
+
+/** Ehto osoitteessa: `<tunnus>:<n|p>:<kannat>`, esimerkiksi `2024-138-5:n:pv`. */
+export function ehtoTekstiksi(ehto: Aanestysehto): string {
+  return `${ehto.tunnus}:${ehto.tapa === "nayta" ? "n" : "p"}:${ehto.kannat.join("")}`;
+}
+
+export function ehtoTekstista(teksti: string): Aanestysehto | null {
+  const osuma = /^(\d{4}-\d{1,3}-\d{1,3}):([np]):([pvtx]{1,4})$/.exec(teksti);
+  if (!osuma) return null;
+  const kannat = KANNAT.filter((k) => osuma[3].includes(k));
+  return { tunnus: osuma[1], tapa: osuma[2] === "n" ? "nayta" : "piilota", kannat };
 }
 
 function luku(arvo: string | null): number | null {
@@ -210,5 +251,10 @@ export function osoitteesta(kysely: string): Suodattimet {
     linja: lista(p.get("linja")).filter((l): l is Linjaluokka => luokat.includes(l as Linjaluokka)),
     vainTiedossa: p.get("vain-tiedossa") === "1",
     myosPoistuneet: p.get("poistuneet") === "1",
+    aanet: p
+      .getAll("aan")
+      .map(ehtoTekstista)
+      .filter((e): e is Aanestysehto => e !== null)
+      .slice(0, 10),
   };
 }

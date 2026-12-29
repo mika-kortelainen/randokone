@@ -81,6 +81,12 @@ function rivinTiedot(h: (typeof henkilot)[number]): string {
         )}
 
         <fieldset>
+          <legend>{t.lait.ehto.otsikko}</legend>
+          <p class="selite">{t.lait.ehto.selite}</p>
+          <div class="valinnat"><a href="/lait/" id="valitse-laki">{t.lait.ehto.lisaa}</a></div>
+        </fieldset>
+
+        <fieldset>
           <legend>{t.suodatin.linja}</legend>
           <p class="selite">{t.suodatin.linjaSelite}</p>
           <div class="valinnat">
@@ -168,7 +174,14 @@ function rivinTiedot(h: (typeof henkilot)[number]): string {
       <span class="himmea">{t.piiri.jarjestysSelite}</span>
     </p>
 
-    <ul class="rivit" id="lista">
+    <div id="aanestysehdot" class="ehdot" hidden>
+      <p class="merkinta">{t.lait.ehto.otsikko}</p>
+      <ul id="ehtolista"></ul>
+      <p class="pieni"><a href="/lait/">{t.lait.ehto.lisaaToinen}</a></p>
+      <p class="pieni himmea" id="ehtotila" role="status"></p>
+    </div>
+
+    <ul class="rivit" id="lista" data-piiri={piiri.tunnus}>
       {
         henkilot.map((h, i) => (
           <li

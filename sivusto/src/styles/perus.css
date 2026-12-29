@@ -208,6 +208,39 @@ ul.lait > li { display: flex; align-items: flex-start; gap: 0.75rem; }
 .iso-luku { font: 700 1.4rem/1.2 var(--mono); margin: 0; }
 .linkit { display: grid; gap: 0.35rem; margin-top: 1.6rem; padding-top: 0.9rem; border-top: 1px solid var(--muste); font-size: 0.875rem; }
 
+/* Lait: luettelo ja lain sivu */
+main.lait > h1, main.lait > .johdanto { max-width: var(--lukuleveys); }
+.hakupalkki { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1rem; padding: 0.9rem 0; margin: 0.8rem 0 0.4rem; border-top: 2px solid var(--muste); border-bottom: 1px solid var(--muste); background: var(--paperi); }
+.hakupalkki label { display: grid; gap: 0.2rem; font-size: 0.8125rem; }
+.hakupalkki label.leveä { flex: 1 1 14rem; }
+.hakupalkki label.valinta { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.4rem; }
+input[type="search"] { font: 400 0.9375rem/1.2 var(--leipa); padding: 0.45rem 0.6rem; min-height: 2.4rem; width: 100%; border: 2px solid var(--muste); border-radius: 0; background: var(--paperi); color: var(--muste); }
+main.lait ul.rivit .luonnos { margin-left: 0.5rem; }
+.laki-otsikko { font-size: 1.6rem; }
+.laki-otsikko .luonnos { font-size: 0.6875rem; vertical-align: 0.5em; }
+.piirivalinta { flex: 0 1 17rem; display: grid; gap: 0.25rem; }
+.piirivalinta select { width: 100%; }
+.ruudukko > .koko { grid-column: 1 / -1; }
+.ruudukko dd.ohut { font-size: 0.9375rem; font-weight: 400; }
+.ylavali { margin-top: 0.5rem; }
+th.luku, td.luku { text-align: right; }
+tr.hajosi > * { background: #f2f2ef; }
+.kannat { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 1.25rem; align-items: start; }
+.kannat h4 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.4rem; font: 700 0.9375rem/1 var(--mono); }
+.kannat h4 .kanta { margin: 0; }
+ul.nimet { list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+ul.nimet li { padding: 0.15rem 0; }
+ul.nimet .mono { font-size: 0.75rem; color: var(--himmea); text-transform: uppercase; }
+.aanestys tbody th { text-transform: uppercase; }
+.piilossa { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.poikkesi { font-size: 0.75rem; font-weight: 600; }
+form.rajaus { margin-top: 1.25rem; padding: 0.9rem; border: 2px solid var(--muste); display: grid; gap: 0.8rem; justify-items: start; }
+form.rajaus h3 { margin: 0; }
+form.rajaus p { margin: 0; }
+.ehdot { margin: 0.8rem 0 0; padding: 0.7rem 0.9rem; border: 2px solid var(--muste); }
+.ehdot ul { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.35rem; }
+.ehdot p { margin: 0; }
+
 .vain-kapea { display: none; }
 
 /* Hover vain laitteilla, joissa on osoitin: kosketusnäytöllä se jäisi päälle napautuksen jälkeen. */
@@ -253,6 +286,15 @@ ul.lait > li { display: flex; align-items: flex-start; gap: 0.75rem; }
   dialog .alapalkki button, dialog .alapalkki .nappi { font-size: 0.875rem; padding: 0 0.8rem; }
   .jakauma.nelja { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kanta { flex-basis: 4.6rem; font-size: 0.6875rem; }
+  /* Haku pysyy näytön alareunassa peukalon ulottuvilla (P11). */
+  .hakupalkki { position: sticky; bottom: 0; z-index: 4; order: 99; margin: 0 -1rem; padding: 0.6rem 1rem max(0.6rem, env(safe-area-inset-bottom)); border-bottom: 0; gap: 0.4rem 0.5rem; }
+  .hakupalkki label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hakupalkki label, .hakupalkki label.leveä { flex: 1 1 9rem; min-width: 0; }
+  .hakupalkki label.valinta { flex-basis: 100%; min-height: 0; font-size: 0.75rem; }
+  .hakupalkki select { width: 100%; }
+  main.lait { display: flex; flex-direction: column; padding-bottom: 0; }
+  .laki-otsikko { font-size: 1.3rem; }
+  .piirivalinta { flex-basis: 100%; }
   .henkilo-paa { padding: 1rem; }
   .henkilo .osat { padding: 1rem; }
   .henkilo .sivu-osa { max-width: none; border-left: 0; border-top: 1px dashed var(--muste); padding: 1rem 1rem 6rem; }

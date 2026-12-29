@@ -2,6 +2,7 @@
 import Lahde from "../../components/Lahde.astro";
 import Pohja from "../../layouts/Pohja.astro";
 import { henkilotunnisteet, kortti, lakiaanestys, meta, vaalipiirit } from "../../lib/aineisto";
+import { lakitunnus } from "../../lib/lait";
 import type { Kanta, Lakiaanestys, OmaAani, Vaite } from "../../lib/tyypit";
 import { KESKENERAINEN, REPO, jakso, paiva, t } from "../../tekstit/fi";
 
@@ -303,21 +304,16 @@ const historia = `${REPO}/commits/main/data/henkilot/${tunniste}.yaml`;
                   <li>
                     <span class={`kanta ${oma.kanta}`}>{t.lait.kanta[oma.kanta]}</span>
                     <span class="laki">
-                      <strong>
-                        {kuvaus(laki) ?? t.lait.lyhenne(laki.nimeke)}
-                        {kuvaus(laki) && laki.kuvaus_tila !== "hyvaksytty" && (
-                          <span class="luonnos">{t.lait.tarkistamaton}</span>
-                        )}
-                      </strong>
+                      <a href={`/laki/${lakitunnus(laki.asia)}/`}>{kuvaus(laki) ?? t.lait.lyhenne(laki.nimeke)}</a>
+                      {kuvaus(laki) && laki.kuvaus_tila !== "hyvaksytty" && (
+                        <span class="luonnos">{t.lait.tarkistamaton}</span>
+                      )}
                       <span class="lahde">
                         {paiva(laki.pvm)} · {laki.asia}
-                        {kuvaus(laki) && `: ${t.lait.lyhenne(laki.nimeke)}`}
-                        {laki.osa && ` (${t.lait.osa(laki.osa)}${laki.osan_nimeke ? `: ${laki.osan_nimeke}` : ""})`}
+                        {laki.osa && ` · ${t.lait.osa(laki.osa)}`}
                         {poikkesi(oma) && oma.ryhma && (
                           <> · <strong>{t.lait.eriKuinRyhma(oma.ryhma, ryhmanKanta(oma, laki))}</strong></>
                         )}
-                        {" · "}<a href={laki.lahde} rel="noopener">{t.lait.aanestys}</a>
-                        {laki.asiakirja && <>{" · "}<a href={laki.asiakirja} rel="noopener">{t.lait.esitys}</a></>}
                       </span>
                     </span>
                   </li>

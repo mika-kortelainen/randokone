@@ -82,3 +82,23 @@ Suodatinvalinnat tallentuvat sivun osoitteeseen, jotta rajauksen voi jakaa linkk
 ## Sävy
 
 Asiasisältö on kuivan täsmällistä. Satiiri näkyy vain kehyksessä: nimessä, arvonnassa ja muutamassa tekstissä. Yksittäisestä ehdokkaasta tai puolueesta ei vitsailla koskaan.
+
+## Äänestysehdot ja lakien näkymä
+
+Lisätty 29.12.2026 (päätösloki P55–P60).
+
+Lait, joista eduskunta on äänestänyt lopullisesti, ovat omassa näkymässään:
+
+- `/lait/`: luettelo, haku sanalla ja aiheella (mietinnön antanut valiokunta), valinta "vain äänestykset, joissa jokin ryhmä ei ollut yhtenäinen".
+- `/laki/<tunnus>/`: lain sivu. Selkokuvaus ja sen tila, virallinen nimi, eduskunnan päätös, linkit esitykseen ja äänestykseen, tulos, jakauma eduskuntaryhmittäin ja nimet kannoittain. Oman ryhmän enemmistöstä poikenneet on merkitty.
+
+Lain sivulta siirrytään vaalipiirin luetteloon äänestysehdolla:
+
+| Tapa | Mukaan jäävät | Henkilö ilman ääntä tästä laista |
+| --- | --- | --- |
+| Näytä vain | ne, joiden kanta on valittujen joukossa | putoaa pois |
+| Piilota | kaikki paitsi ne, joiden kanta on valittujen joukossa | pysyy mukana |
+
+Kannat ovat Puolesta, Vastaan, Tyhjää ja Poissa. Ne valitaan erikseen, eikä Poissa kuulu kumpaankaan äänestyskantaan. Useampi ehto yhdistetään ja-ehdolla. Äänestysehto ei noudata sääntöä P16 (puuttuva tieto pitää mukana), koska "näytä vain" on nimenomaan rajaus äänestäneisiin. Valinta "vain ne, joista tieto on" ei vaikuta äänestysehtoihin.
+
+Voimassa olevat ehdot näkyvät vaalipiirisivulla luettelon yläpuolella lauseina, esimerkiksi "Äänesti vastaan: (lain kuvaus)", ja jokaisen voi poistaa.

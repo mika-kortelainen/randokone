@@ -1,0 +1,159 @@
+---
+import Pohja from "../../layouts/Pohja.astro";
+import { vaalipiirit } from "../../lib/aineisto";
+import { KANNAT, KANTAKOODI, aanetAanestyksittain, kannoiksi, lait, osanNimi } from "../../lib/lait";
+import { vaalipiirinumero } from "../../lib/vaalipiirinumerot";
+import { paiva, t } from "../../tekstit/fi";
+
+export function getStaticPaths() {
+  return lait().map((laki) => ({ params: { tunnus: laki.tunnus }, props: { laki } }));
+}
+
+const { laki } = Astro.props;
+const k = t.lait.kortti;
+const aanet = aanetAanestyksittain();
+const piirit = vaalipiirit()
+  .map((p) => ({ ...p, numero: vaalipiirinumero(p.tunnus) ?? "99" }))
+  .sort((a, b) => a.numero.localeCompare(b.numero));
+const useita = laki.aanestykset.length > 1;
+---
+
+<Pohja otsikko={laki.otsikko} kuvaus={`${laki.asia}: ${laki.otsikko}`} lomake={t.lomake.laki} nakyma="henkilo">
+  <div slot="ylaosa" class="henkilo-paa">
+    <div class="otsikot">
+      <p class="pieni"><a href="/lait/">← {k.takaisin}</a></p>
+      <h1 class="laki-otsikko">
+        {laki.otsikko}
+        {laki.tarkistamaton && <span class="luonnos">{t.lait.tarkistamaton}</span>}
+      </h1>
+      <p class="mono pieni">{laki.asia} · {paiva(laki.pvm)}{laki.paatos && ` · ${laki.paatos}`}</p>
+    </div>
+    <div class="piirivalinta" id="piirivalinta" hidden>
+      <label for="piiri" class="kentta-nimi">{k.omaPiiri}</label>
+      <select id="piiri">
+        <option value="">{k.kaikkiPiirit}</option>
+        {piirit.map((p) => <option value={p.tunnus}>{p.numero} {p.nimi}</option>)}
+      </select>
+      <p class="pieni himmea">{k.piiriSelite}</p>
+    </div>
+  </div>
+
+  <div class="osat">
+    <section aria-labelledby="laki">
+      <h2 id="laki">{laki.asia}</h2>
+      <dl class="ruudukko">
+        <div class="koko"><dt>{k.virallinen}</dt><dd class="ohut">{laki.nimeke}</dd></div>
+        <div><dt>{k.aihe}</dt><dd class="ohut">{laki.valiokunta}</dd></div>
+        {laki.antaja && <div><dt>{k.antaja}</dt><dd class="ohut">{laki.antaja}</dd></div>}
+        {laki.paatos && <div><dt>{k.paatos}</dt><dd class="ohut">{laki.paatos}</dd></div>}
+      </dl>
+      {laki.tarkistamaton && <p class="pieni himmea ylavali">{t.lait.tarkistamatonSelite}</p>}
+      <p class="pieni himmea ylavali">
+        {laki.asiakirja && <a href={laki.asiakirja} rel="noopener">{t.lait.esitys} ({laki.asia})</a>}
+        {laki.kuvaus && laki.kuvausLahde && laki.kuvausLahde !== laki.asiakirja && (
+          <> · <a href={laki.kuvausLahde} rel="noopener">{k.kuvauksenLahde}</a></>
+        )}
+        {laki.asiasanat.length > 0 && <><br />{k.asiasanat}: {laki.asiasanat.join(", ")}</>}
+      </p>
+    </section>
+
+    {
+      laki.aanestykset.map((a) => {
+        const tulos = kannoiksi(a.tulos, a.jaa);
+        const rivit = aanet.get(a.tunnus) ?? [];
+        const osa = osanNimi(a);
+        return (
+          <section aria-labelledby={`a-${a.tunnus}`} class="aanestys" data-aanestys={a.tunnus}>
+            <h2 id={`a-${a.tunnus}`}>
+              {k.tulos}{useita && osa && `: ${osa}`}
+            </h2>
+            <p class="pieni himmea">
+              {paiva(a.pvm)} · {k.jaaTarkoitti(a.jaa)}
+              {" "}<a href={a.lahde} rel="noopener">{t.kortti.lahde}: {t.lait.aanestys} {a.tunnus}</a>
+            </p>
+            <div class="jakauma nelja" role="group" aria-label={k.tulos}>
+              {KANNAT.map((kanta) => (
+                <div><strong>{tulos[kanta]}</strong><span>{t.lait.kanta[kanta]}</span></div>
+              ))}
+            </div>
+
+            <h3>{k.ryhmittain}</h3>
+            <div class="taulukko">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{k.ryhma}</th>
+                    {KANNAT.map((kanta) => <th scope="col" class="luku">{t.lait.kanta[kanta]}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(a.ryhmat).map(([ryhma, jakauma]) => {
+                    const r = kannoiksi(jakauma, a.jaa);
+                    return (
+                      <tr class={r.puolesta > 0 && r.vastaan > 0 ? "hajosi" : undefined}>
+                        <th scope="row">{ryhma}</th>
+                        {KANNAT.map((kanta) => <td class="luku mono">{r[kanta]}</td>)}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <h3>{k.ketka}</h3>
+            <div class="kannat">
+              {KANNAT.map((kanta) => {
+                const nimet = rivit.filter((r) => r.kanta === kanta);
+                return (
+                  <div>
+                    <h4>
+                      <span class={`kanta ${kanta}`}>{t.lait.kanta[kanta]}</span>
+                      <span class="maara" data-kaikki={nimet.length}>{nimet.length}</span>
+                    </h4>
+                    <ul class="nimet">
+                      {nimet.map((r) => (
+                        <li data-piiri={r.piiri ?? ""}>
+                          <a href={`/henkilo/${r.tunniste}/`}>{r.nimi}</a>
+                          {r.ryhma && <span class="mono"> {r.ryhma}</span>}
+                          {r.poikkesi && <span class="poikkesi"> · {k.poikkesi}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                    <p class="pieni himmea tyhja" hidden={nimet.length > 0}>{k.eiAania}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <form class="rajaus" data-tunnus={a.tunnus} hidden>
+              <h3>{k.rajaa}</h3>
+              <fieldset>
+                <legend>{k.tapa}</legend>
+                <div class="valinnat">
+                  <label><input type="radio" name="tapa" value="n" checked /> {k.nayta}</label>
+                  <label><input type="radio" name="tapa" value="p" /> {k.piilota}</label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>{k.kannat}</legend>
+                <div class="valinnat">
+                  {KANNAT.map((kanta) => (
+                    <label><input type="checkbox" name="kanta" value={KANTAKOODI[kanta]} /> {t.lait.kanta[kanta]}</label>
+                  ))}
+                </div>
+              </fieldset>
+              <p class="pieni himmea">{k.rajaaSelite}</p>
+              <button type="submit" class="paa" disabled>{k.siirry}</button>
+              <p class="pieni himmea vihje">{k.valitsePiiri}</p>
+            </form>
+          </section>
+        );
+      })
+    }
+    <noscript><p class="huomio">{k.ilmanJs}</p></noscript>
+  </div>
+
+  <script>
+    import "../../scripts/laki";
+  </script>
+</Pohja>
