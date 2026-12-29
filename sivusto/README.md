@@ -32,7 +32,9 @@ Aineiston sijainnin voi vaihtaa ympäristömuuttujalla `RANDOKONE_AINEISTO`.
 | `src/scripts/vaalipiiri.ts` | logiikan kytkentä sivuun |
 | `src/lib/` | aineiston lukeminen rakennusvaiheessa ja tyypit |
 | `src/tekstit/fi.ts` | kaikki käyttöliittymän tekstit (P9) |
-| `src/styles/perus.css` | tyyli, toistaiseksi pelkistetty |
+| `src/styles/perus.css` | tyyli: "Vaalilippu" (P53) |
+| `src/components/Noppa.astro` | sivuston merkki, sama kuvio kuin `public/favicon.svg` |
+| `src/lib/vaalipiirinumerot.ts` | vaalipiirien viralliset numerot |
 | `vercel.json` | rakennuskomennot ja suojausotsakkeet |
 
 ## Periaatteet
@@ -43,9 +45,10 @@ Aineiston sijainnin voi vaihtaa ympäristömuuttujalla `RANDOKONE_AINEISTO`.
 - arvonta käyttää selaimen `crypto.getRandomValues`-lähdettä ja hylkäysotantaa, jotta jokaisella on sama todennäköisyys
 - rajaus on osoitteessa ja sen voi jakaa, arvonnan tulos ei ole (P18)
 - ei evästeitä, analytiikkaa tai kolmannen osapuolen skriptejä (P24)
+- fontit (Space Mono, Inter, lisenssi SIL OFL 1.1) tarjoillaan omalta palvelimelta
 - ei rivinsisäistä koodia tai tyyliä, jotta Content-Security-Policy voi olla tiukka
 - luettelo ja henkilöiden sivut toimivat ilman JavaScriptiä, rajaus ja arvonta tarvitsevat sen
-- toimintopainikkeet oikeassa alakulmassa, peilattavissa vasemmalle (P11)
+- leveällä näytöllä rajaus on sivupalkissa; kapealla toimintopainikkeet ovat oikeassa alakulmassa, peilattavissa vasemmalle (P11)
 - puuttuva tieto pitää henkilön mukana rajauksessa, ellei käyttäjä valitse toisin (P16)
 
 ## Keskeneräinen-tila

@@ -62,10 +62,18 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 | P50 | 29.12.2026 | Vercel rakentaa aineiston itse: asentaa Python-paketin, ajaa `python -m rakennus.rakenna` ja sen jälkeen `astro build`. Asetukset ovat tiedostossa `sivusto/vercel.json`, projektin juurihakemisto on `sivusto`. (ent. E35) |
 | P51 | 29.12.2026 | Sivusto lähettää tiukat suojausotsakkeet (`sivusto/vercel.json`): Content-Security-Policy sallii vain sivuston omat tiedostot, ei rivinsisäistä koodia, ei kehyksiä, ei lomakkeiden lähetystä. (ent. E36) |
 | P52 | 29.12.2026 | Järjestyksen voi vaihtaa: satunnainen (oletus, P17) tai sukunimen mukaan. (ent. E37) |
+| P53 | 29.12.2026 | Ulkoasun suunta on "Vaalilippu": sivu on kuin virallinen lomake, musta muste valkoisella paperilla. Satiiri on muodossa: lomakkeen nimi (RK-1), leima "EI VIRALLINEN", laskuri "Vaalilupauksia tällä sivulla: 0", rajauksen mukana elävä toteamus ja noppa merkkinä. Arvonnan tulos näkyy äänestyslipun ympyrässä. Pilkka kohdistuu vaalikoneisiin ja sattumaan, ei ehdokkaisiin: luettelon rivit ja henkilön sivu ovat asiallisia. Leveällä näytöllä rajaus on aina näkyvissä sivupalkissa, kapealla alhaalta nousevassa paneelissa (P11). |
 
 ## Ehdotus
 
-Ei avoimia ehdotuksia.
+Ulkoasun toteutus sisältää nämä valinnat. Ne ovat ehdotuksia, kunnes Mika hyväksyy ne.
+
+| Nro | Ehdotus | Perustelu |
+|---|---|---|
+| E38 | Fontit ovat Space Mono ja Inter, ja ne tarjoillaan sivuston omalta palvelimelta (npm-paketit `@fontsource/space-mono` ja `@fontsource/inter`, lisenssi SIL OFL 1.1). | P24 kieltää kolmannen osapuolen resurssit, joten fontteja ei haeta Googlelta. Vain latin-merkistö ja neljä leikkausta, yhteensä noin 70 kt. |
+| E39 | Sivustolla on toistaiseksi vain vaalea teema. | Lomakkeen idea on musta muste valkoisella paperilla. Tumma teema vaatisi oman suunnittelun. |
+| E40 | Kun rajausta muutetaan, aiempi arvonnan tulos tyhjennetään ympyrästä. | Tulos koski eri joukkoa, eikä arvottu henkilö välttämättä ole enää mukana. |
+| E41 | Ennen ehdokasnumeroiden vahvistamista (18.3.2027) ympyrässä näkyy arvonnan jälkeen viiva, ja nimi kerrotaan sen vieressä. Luettelon riveillä ja henkilön sivulla ei näytetä numeroruutua eikä vanhojen vaalien numeroa isona. | Vanha numero isolla näyttäisi voimassa olevalta. |
 
 ## Avoin
 

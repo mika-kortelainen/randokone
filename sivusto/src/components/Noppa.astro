@@ -1,0 +1,32 @@
+---
+// Randokoneen merkki: noppa, viisi silmää. Sama kuvio on tiedostossa public/favicon.svg.
+interface Props {
+  koko?: number;
+  kaanteinen?: boolean;
+  nimi?: string;
+}
+
+const { koko = 30, kaanteinen = false, nimi } = Astro.props;
+const pohja = kaanteinen ? "#ffffff" : "#111111";
+const silma = kaanteinen ? "#111111" : "#ffffff";
+const silmat = [
+  [10, 10],
+  [22, 10],
+  [16, 16],
+  [10, 22],
+  [22, 22],
+];
+---
+
+<svg
+  class="noppa"
+  width={koko}
+  height={koko}
+  viewBox="0 0 32 32"
+  role={nimi ? "img" : undefined}
+  aria-label={nimi}
+  aria-hidden={nimi ? undefined : "true"}
+>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="6" fill={pohja}></rect>
+  {silmat.map(([x, y]) => <circle cx={x} cy={y} r="2.7" fill={silma} />)}
+</svg>

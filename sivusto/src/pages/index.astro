@@ -1,9 +1,12 @@
 ---
 import Pohja from "../layouts/Pohja.astro";
 import { meta, vaalipiirit } from "../lib/aineisto";
+import { vaalipiirinumero } from "../lib/vaalipiirinumerot";
 import { t } from "../tekstit/fi";
 
-const piirit = vaalipiirit();
+const piirit = vaalipiirit()
+  .map((piiri) => ({ ...piiri, numero: vaalipiirinumero(piiri.tunnus) }))
+  .sort((a, b) => (a.numero ?? "99").localeCompare(b.numero ?? "99"));
 const tiedot = meta();
 ---
 
@@ -14,13 +17,16 @@ const tiedot = meta();
   {!tiedot.kattavuus.ehdokkaat_2027 && <p class="huomio">{t.etusivu.ennenEhdokkaita}</p>}
 
   <h2>{t.etusivu.otsikko}</h2>
-  <ul class="rivit">
+  <ul class="piirit">
     {
       piirit.map((piiri) => (
         <li>
-          <a class="rivi" href={`/vaalipiiri/${piiri.tunnus}/`}>
-            <span class="nimi">{piiri.nimi}</span>
-            <span class="tiedot">{t.etusivu.henkiloa(piiri.istuvia)}</span>
+          <a href={`/vaalipiiri/${piiri.tunnus}/`}>
+            {piiri.numero && <span class="numero">{piiri.numero}</span>}
+            <span>
+              <span class="nimi">{piiri.nimi}</span>
+              <span class="tiedot">{t.etusivu.henkiloa(piiri.istuvia)}</span>
+            </span>
           </a>
         </li>
       ))
