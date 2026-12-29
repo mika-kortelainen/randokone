@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "installCommand": "npm ci && pip3 install --disable-pip-version-check ..",
-  "buildCommand": "(cd .. && python3 -m rakennus.rakenna) && npm run build",
+  "installCommand": "npm ci && python3 -m venv ../.venv && ../.venv/bin/pip install --disable-pip-version-check ..",
+  "buildCommand": "(cd .. && .venv/bin/python -m rakennus.rakenna) && npm run build",
   "outputDirectory": "dist",
   "cleanUrls": false,
   "trailingSlash": true,
