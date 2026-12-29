@@ -45,13 +45,17 @@ Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
 
 ## Ehdotus
 
-Ei avoimia ehdotuksia.
+| Nro | Ehdotus | Dokumentti |
+| --- | --- | --- |
+| E19 | Äänestysten raakavientiä (noin 240 Mt neljältä vuodelta) ei tallenneta repositorioon. Tallennetaan tiivis muoto, raakaviennin SHA-256-tiiviste ja jokaisen äänestyksen lähdeosoite. Poikkeus tuonnin sääntöön 3. | 03 |
+| E20 | Kuluvan vaalikauden ryhmälinjalaskentaan otetaan äänestykset 5.4.2023 alkaen. Mitätöidyt äänestykset jätetään pois. | 03 |
+| E21 | Vaalikauden aikana eduskunnasta poistuneet edustajat (19 henkilöä, jotka ovat äänestäneet vaalikaudella mutta eivät ole nykyisiä edustajia) tuodaan myös, koska he voivat olla ehdolla 2027. | 03 |
 
 ## Avoin
 
 | Nro | Kysymys | Tarvitaan viimeistään |
 | --- | --- | --- |
-| A1 | SELVITETTY 29.12.2026 pääosin. Uusi rajapinta sisältää edustajien rakenteiset koulutus- ja työuratiedot sekä äänestykset edustajittain. Jäljellä: varhaisin äänestysvuosi (varmasti 2015 alkaen) ja lisenssin vahvistus eduskunnalta. | tammikuun viikko 1 |
+| A1 | SELVITETTY 29.12.2026. Äänestykset ovat rajapinnassa vuodesta 2008 alkaen (15 949 kpl). Edustajien koulutus on 162:lla ja työura 136:lla 200 nykyisestä edustajasta. Jäljellä: lisenssin vahvistus eduskunnalta. | ennen hiljaista julkaisua |
 | A2 | SELVITETTY 29.12.2026 pääosin. Vuonna 2023 ehdokkaat julkaistiin pakattuna CSV-tiedostona, julkisina ja maksutta. Sama järjestelmä on käytössä 2027. Jäljellä: tiedoston kentät (ikä, luottamustehtävämerkinnät) ohjetiedostosta. | tammikuun viikko 1 |
 | A3 | SELVITETTY 29.12.2026 osittain. Eduskuntavaalit 2011 - 2023 ovat tulospalvelussa CSV-tiedostoina. Kunta- ja aluevaalit 2025 ovat siellä. Jäljellä: kuntavaalit 2012 - 2021, aluevaalit 2022, europarlamenttivaalit. | tammikuun viikko 2 |
 | A4 | SELVITETTY 29.12.2026. trotor/vaalikone on MIT-lisensoitu ja Python-pohjainen. Paremmin sopiva lapanti/eduskuntapaatokset on AGPL-3.0. Molempia voi käyttää. Katso E17. | valmis |
