@@ -1,0 +1,292 @@
+---
+import Lahde from "../../components/Lahde.astro";
+import Pohja from "../../layouts/Pohja.astro";
+import { henkilotunnisteet, kortti, meta, vaalipiirit } from "../../lib/aineisto";
+import type { Vaite } from "../../lib/tyypit";
+import { REPO, jakso, paiva, t } from "../../tekstit/fi";
+
+export function getStaticPaths() {
+  return henkilotunnisteet().map((tunniste) => ({ params: { tunniste } }));
+}
+
+const tunniste = Astro.params.tunniste!;
+const tiedot = kortti(tunniste);
+const y = tiedot.yhteenveto;
+const kattavuus = meta().kattavuus;
+const vaalivuosi = meta().vaali.vuosi;
+const nimi = `${y.etunimi} ${y.sukunimi}`;
+
+const vaitteet = (ominaisuus: string): Vaite[] =>
+  tiedot.vaitteet.filter((v) => v.ominaisuus === ominaisuus);
+const ensimmainen = (ominaisuus: string): Vaite | undefined => vaitteet(ominaisuus)[0];
+const tietue = (v: Vaite) => v.arvo as Record<string, string | number>;
+const uusinEnsin = (a: Vaite, b: Vaite) => (b.alkaen ?? "").localeCompare(a.alkaen ?? "");
+
+const ehdokkuudet = vaitteet("ehdokkuus")
+  .filter((v) => tietue(v).vaali === "eduskuntavaalit")
+  .sort((a, b) => Number(tietue(b).vuosi) - Number(tietue(a).vuosi));
+const piirinNimi = ehdokkuudet[0] ? String(tietue(ehdokkuudet[0]).alue) : null;
+const piiri = vaalipiirit().find((p) => p.nimi === piirinNimi);
+
+const kaudet = vaitteet("edustajakausi").sort(uusinEnsin);
+const ryhmat = vaitteet("eduskuntaryhma").sort(uusinEnsin);
+const keskeytykset = vaitteet("edustajantoimen_keskeytys").sort(uusinEnsin);
+const tehtavat = vaitteet("luottamustehtava").sort(uusinEnsin);
+const tutkinnot = vaitteet("tutkinto");
+const tyot = vaitteet("tyohistoria");
+const linja = y.ryhmalinja;
+const eiTietoa = y.ollut_kansanedustaja ? t.kortti.eiTietoaLahteessa : t.kortti.eiTietoaUusi;
+
+const tasonNimi = y.koulutustaso ? (t.koulutustaso[y.koulutustaso] ?? y.koulutustaso) : null;
+const tasoTeksti =
+  tasonNimi && y.koulutustaso !== "ei-luokiteltu" && y.koulutustaso_epavarma
+    ? t.kortti.vahintaan(tasonNimi)
+    : tasonNimi;
+
+const virheilmoitus = `${REPO}/issues/new?${new URLSearchParams({
+  template: "virheilmoitus.yml",
+  title: `Virhe: ${nimi}`,
+  henkilo: `${nimi}, ${new URL(`henkilo/${tunniste}/`, Astro.site)}`,
+})}`;
+const historia = `${REPO}/commits/main/data/henkilot/${tunniste}.yaml`;
+---
+
+<Pohja otsikko={nimi} kuvaus={`${nimi}: julkisista lähteistä tiedossa olevat tiedot.`}>
+  {piiri && (
+    <p class="pieni"><a href={`/vaalipiiri/${piiri.tunnus}/`}>← {piiri.nimi}</a></p>
+  )}
+  <h1>{y.ehdokasnumero !== null && `${y.ehdokasnumero} `}{nimi}</h1>
+  <p>
+    {y.lista && y.listan_vuosi && <span class="merkki">{t.kortti.lista(y.lista, y.listan_vuosi)}</span>}
+    <span class="merkki">{t.kokemus[y.kokemus]}</span>
+    {!y.istuva && y.ollut_kansanedustaja && <span class="merkki">{t.kortti.poistunut}</span>}
+  </p>
+
+  <section aria-labelledby="perustiedot">
+    <h2 id="perustiedot">{t.kortti.perustiedot}</h2>
+    <dl class="tiedot">
+      <div>
+        <dt>{t.kortti.syntymavuosi}</dt>
+        {ensimmainen("syntymavuosi") && y.syntymavuosi !== null && y.ika_vaalivuonna !== null ? (
+          <dd>
+            {y.syntymavuosi}, {t.kortti.ika(vaalivuosi, y.ika_vaalivuonna)}
+            <Lahde vaite={ensimmainen("syntymavuosi")!} />
+          </dd>
+        ) : (
+          <dd class="himmea">{t.kortti.eiTietoa}</dd>
+        )}
+      </div>
+      <div>
+        <dt>{t.kortti.kotikunta}</dt>
+        {ensimmainen("kotikunta") ? (
+          <dd>{y.kotikunta}<Lahde vaite={ensimmainen("kotikunta")!} /></dd>
+        ) : (
+          <dd class="himmea">{t.kortti.eiTietoa}</dd>
+        )}
+      </div>
+      <div>
+        <dt>{t.kortti.ammatti}</dt>
+        {ensimmainen("ammattinimike") ? (
+          <dd>{y.ammattinimike}<Lahde vaite={ensimmainen("ammattinimike")!} /></dd>
+        ) : (
+          <dd class="himmea">{t.kortti.eiTietoa}</dd>
+        )}
+      </div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="vaalihistoria">
+    <h2 id="vaalihistoria">{t.kortti.vaalihistoria}</h2>
+    <p class="pieni himmea">{t.kortti.vaalihistoriaSelite(kattavuus.eduskuntavaalit[0])}</p>
+    {ehdokkuudet.length > 0 ? (
+      <div class="taulukko">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t.kortti.sarake.vuosi}</th>
+              <th scope="col">{t.kortti.sarake.alue}</th>
+              <th scope="col">{t.kortti.sarake.lista}</th>
+              <th scope="col">{t.kortti.sarake.numero}</th>
+              <th scope="col">{t.kortti.sarake.tulos}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ehdokkuudet.map((v) => (
+              <tr>
+                <th scope="row">
+                  <a href={v.lahde.url} rel="noopener" title={`${v.lahde.nimi}, ${t.kortti.haettu} ${paiva(v.lahde.haettu)}`}>
+                    {tietue(v).vuosi}
+                  </a>
+                </th>
+                <td>{tietue(v).alue}</td>
+                <td>{tietue(v).puolue}</td>
+                <td>{tietue(v).numero ?? ""}</td>
+                <td>{t.tulos[String(tietue(v).tulos)] ?? tietue(v).tulos}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <p class="himmea">{t.kortti.eiTietoa}</p>
+    )}
+    {ehdokkuudet[0] && <Lahde vaite={ehdokkuudet[0]} />}
+
+    <h3>{t.kortti.vaihdot}</h3>
+    {y.puoluetta_vaihtanut === null ? (
+      <p class="himmea">{t.kortti.vaihtoEiLaskettavissa}</p>
+    ) : tiedot.puolueen_vaihdot.length === 0 ? (
+      <p>{t.kortti.eiVaihtoja}</p>
+    ) : (
+      <ul>
+        {tiedot.puolueen_vaihdot.map((v) => <li>{t.kortti.vaihto(v)}</li>)}
+      </ul>
+    )}
+  </section>
+
+  {(kaudet.length > 0 || ryhmat.length > 0) && (
+    <section aria-labelledby="eduskunta">
+      <h2 id="eduskunta">{t.kortti.eduskunta}</h2>
+
+      <h3>{t.kortti.kaudet}</h3>
+      <ul class="vaitteet">
+        {kaudet.map((v) => <li>{jakso(v.alkaen, v.paattyen)}<Lahde vaite={v} /></li>)}
+      </ul>
+
+      {keskeytykset.length > 0 && (
+        <>
+          <h3>{t.kortti.keskeytykset}</h3>
+          <ul class="vaitteet">
+            {keskeytykset.map((v) => (
+              <li>
+                {jakso(v.alkaen, v.paattyen)}{tietue(v).syy && `: ${tietue(v).syy}`}
+                <Lahde vaite={v} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      <h3>{t.kortti.ryhmat}</h3>
+      <ul class="vaitteet">
+        {ryhmat.map((v) => (
+          <li>{String(v.arvo)}, {jakso(v.alkaen, v.paattyen)}<Lahde vaite={v} /></li>
+        ))}
+      </ul>
+
+      {tehtavat.length > 0 && (
+        <details>
+          <summary>{t.kortti.tehtavat} ({tehtavat.length})</summary>
+          <ul class="vaitteet">
+            {tehtavat.map((v) => (
+              <li>
+                {tietue(v).toimielin}{tietue(v).tehtava && `, ${String(tietue(v).tehtava).toLowerCase()}`},
+                {jakso(v.alkaen, v.paattyen)}
+                <Lahde vaite={v} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  )}
+
+  <section aria-labelledby="koulutus">
+    <h2 id="koulutus">{t.kortti.koulutus}</h2>
+    {tutkinnot.length === 0 ? (
+      <p class="himmea">{eiTietoa}</p>
+    ) : (
+      <>
+        <dl class="tiedot">
+          <div>
+            <dt>{t.kortti.koulutustaso}</dt>
+            <dd>
+              {tasoTeksti ?? t.kortti.eiTietoa}
+              {y.koulutustaso_epavarma && y.koulutustaso !== "ei-luokiteltu" && (
+                <span class="lahde">{t.kortti.koulutusEpavarmaSelite}</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+        <h3>{t.kortti.tutkinnot}</h3>
+        <ul class="vaitteet">
+          {tutkinnot.map((v) => (
+            <li>
+              {tietue(v).nimi}
+              {tietue(v).oppilaitos && `, ${tietue(v).oppilaitos}`}
+              {tietue(v).vuosi && ` (${tietue(v).vuosi})`}
+              <Lahde vaite={v} />
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    <h3>{t.kortti.tyo}</h3>
+    {tyot.length === 0 ? (
+      <p class="himmea">{eiTietoa}</p>
+    ) : (
+      <ul class="vaitteet">
+        {tyot.map((v) => (
+          <li>
+            {tietue(v).tyopaikka}{tietue(v).ajanjakso && `, ${tietue(v).ajanjakso}`}
+            <Lahde vaite={v} />
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  {linja && (
+    <section aria-labelledby="aanestykset">
+      <h2 id="aanestykset">{t.kortti.aanestykset}</h2>
+      {kattavuus.aanestykset.alkaen && kattavuus.aanestykset.asti && (
+        <p class="pieni himmea">
+          {t.kortti.aanestyksetSelite(paiva(kattavuus.aanestykset.alkaen), paiva(kattavuus.aanestykset.asti))}
+        </p>
+      )}
+      <div class="jakauma" role="group" aria-label={t.kortti.jakauma}>
+        <div><strong>{linja.jaa}</strong><span>{t.aani.jaa}</span></div>
+        <div><strong>{linja.ei}</strong><span>{t.aani.ei}</span></div>
+        <div><strong>{linja.tyhjaa}</strong><span>{t.aani.tyhjaa}</span></div>
+        <div><strong>{linja.poissa}</strong><span>{t.aani.poissa}</span></div>
+      </div>
+
+      <h3>{t.kortti.poikkeamat}</h3>
+      <p class="pieni himmea">{t.kortti.poikkeamatSelite}</p>
+      {linja.poikkeamia === null ? (
+        <p class="himmea">{t.kortti.eiVertailtavia}</p>
+      ) : (
+        <>
+          <p>{t.kortti.poikkeamatYhteenveto(linja.poikkeamia, linja.vertailtavia)}</p>
+          {tiedot.ryhmalinjan_poikkeamat.length > 0 && (
+            <details>
+              <summary>{t.kortti.poikkeamat} ({tiedot.ryhmalinjan_poikkeamat.length})</summary>
+              <ul class="vaitteet">
+                {tiedot.ryhmalinjan_poikkeamat.map((p) => (
+                  <li>
+                    <strong>{paiva(p.pvm)}</strong>
+                    {p.asia && ` ${p.asia}`}
+                    {p.asian_otsikko && <span>: {p.asian_otsikko}</span>}
+                    <span class="lahde">
+                      {p.aanestysotsikko && `${p.aanestysotsikko}. `}
+                      {t.kortti.omaAani}: {t.aani[p.oma_aani] ?? p.oma_aani}.
+                      {p.ryhman_enemmisto && ` ${t.kortti.ryhmanEnemmisto} (${p.ryhma}): ${t.aani[p.ryhman_enemmisto]}.`}
+                      {" "}<a href={p.lahde} rel="noopener">{t.kortti.lahde}: äänestys {p.tunnus}</a>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </>
+      )}
+    </section>
+  )}
+
+  <p class="linkit">
+    <a href={historia} rel="noopener">{t.kortti.historia}</a>
+    <a href={virheilmoitus} rel="noopener">{t.kortti.virhe}</a>
+    <span class="himmea pieni">{t.kortti.virheSelite}</span>
+  </p>
+</Pohja>

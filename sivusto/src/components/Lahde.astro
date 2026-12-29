@@ -1,0 +1,15 @@
+---
+// Yhden väitteen lähde: nimi, linkki, hakupäivä ja alkuperä (docs/04, ehdokaskortti).
+import type { Vaite } from "../lib/tyypit";
+import { paiva, t } from "../tekstit/fi";
+
+interface Props {
+  vaite: Vaite;
+}
+
+const { vaite } = Astro.props;
+---
+
+<span class="lahde">
+  {t.kortti.lahde}: <a href={vaite.lahde.url} rel="noopener">{vaite.lahde.nimi}</a>{`, ${t.kortti.haettu} ${paiva(vaite.lahde.haettu)} · ${t.alkupera[vaite.alkupera] ?? vaite.alkupera}`}
+</span>

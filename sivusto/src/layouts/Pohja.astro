@@ -1,0 +1,51 @@
+---
+import "../styles/perus.css";
+import { meta } from "../lib/aineisto";
+import { REPO, paiva, t } from "../tekstit/fi";
+
+interface Props {
+  otsikko?: string;
+  kuvaus?: string;
+}
+
+const { otsikko, kuvaus = t.kuvaus } = Astro.props;
+const koko = otsikko ? `${otsikko} | ${t.nimi}` : `${t.nimi}: ${t.iskulause}`;
+const rakennettu = meta().rakennettu;
+---
+
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{koko}</title>
+    <meta name="description" content={kuvaus} />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/katisyys.js"></script>
+  </head>
+  <body>
+    <a class="hyppaa" href="#sisalto">{t.hyppaa}</a>
+    <header class="sivu">
+      <div class="kehys">
+        <a class="logo" href="/">{t.nimi}</a>
+        <nav aria-label="Päävalikko">
+          <a href="/">{t.valikko.etusivu}</a>
+          <a href="/tietoa/">{t.valikko.tietoa}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="sisalto" class="kehys">
+      <slot />
+    </main>
+    <footer class="sivu">
+      <div class="kehys">
+        <p>{t.alatunniste.riippumaton}</p>
+        <p>
+          <a href={REPO}>{t.alatunniste.lahdekoodi}</a>
+          · {t.alatunniste.rakennettu} {paiva(rakennettu)}
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

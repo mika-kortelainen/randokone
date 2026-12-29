@@ -1,14 +1,49 @@
 # Sivusto
 
-Käyttöliittymän lähdekoodi tulee tähän hakemistoon. Määrittely on dokumentissa `docs/04-suodattimet-ja-arvonta.md`.
+Randokoneen käyttöliittymä. Määrittely on dokumentissa `docs/04-suodattimet-ja-arvonta.md`.
 
-Sivusto rakennetaan Astrolla (päätösloki P46). Se lukee rakennusvaiheen tulostetta hakemistosta `rakennettu/`, jonka muoto on kuvattu dokumentissa `docs/09-rakennettu-aineisto.md`.
+Sivusto on rakennettu Astrolla (päätösloki P46) ja se on kokonaan staattinen. Se lukee vain rakennusvaiheen tulostetta hakemistosta `rakennettu/`, jonka muoto on kuvattu dokumentissa `docs/09-rakennettu-aineisto.md`.
 
-Päätetty on:
+## Käyttö
+
+Aineisto rakennetaan ensin repon juuressa, sen jälkeen sivusto tässä hakemistossa. Node 22 tai uudempi.
+
+```sh
+python -m rakennus.rakenna      # repon juuressa, tuottaa hakemiston rakennettu/
+cd sivusto
+npm ci
+npm run dev                     # kehityspalvelin
+npm run check                   # tyyppitarkistus
+npm test                        # suodatuksen ja arvonnan testit
+npm run build                   # valmis sivusto hakemistoon dist/
+```
+
+Aineiston sijainnin voi vaihtaa ympäristömuuttujalla `RANDOKONE_AINEISTO`.
+
+## Rakenne
+
+| Polku | Sisältö |
+|---|---|
+| `src/pages/index.astro` | vaalipiirin valinta |
+| `src/pages/vaalipiiri/[tunnus].astro` | vaalipiirin luettelo, rajaus ja arvonta |
+| `src/pages/henkilo/[tunniste].astro` | henkilön tiedot, lähde jokaisen tiedon vieressä |
+| `src/pages/tietoa.astro` | periaatteet, lähteet, kattavuus ja laskentasäännöt |
+| `src/scripts/suodatus.ts` | rajauksen ja arvonnan logiikka ilman sivun rakennetta, testattu |
+| `src/scripts/vaalipiiri.ts` | logiikan kytkentä sivuun |
+| `src/lib/` | aineiston lukeminen rakennusvaiheessa ja tyypit |
+| `src/tekstit/fi.ts` | kaikki käyttöliittymän tekstit (P9) |
+| `src/styles/perus.css` | tyyli, toistaiseksi pelkistetty |
+| `vercel.json` | rakennuskomennot ja suojausotsakkeet |
+
+## Periaatteet
 
 - staattinen sivusto, ei palvelinta (P26)
 - isännöinti Vercelissä, siirrettävissä muualle (P27)
-- suodatus ja arvonta tapahtuvat selaimessa (P18)
+- rajaus ja arvonta tapahtuvat selaimessa, valintoja ei lähetetä minnekään (P18)
+- arvonta käyttää selaimen `crypto.getRandomValues`-lähdettä ja hylkäysotantaa, jotta jokaisella on sama todennäköisyys
+- rajaus on osoitteessa ja sen voi jakaa, arvonnan tulos ei ole (P18)
 - ei evästeitä, analytiikkaa tai kolmannen osapuolen skriptejä (P24)
+- ei rivinsisäistä koodia tai tyyliä, jotta Content-Security-Policy voi olla tiukka
+- luettelo ja henkilöiden sivut toimivat ilman JavaScriptiä, rajaus ja arvonta tarvitsevat sen
 - toimintopainikkeet oikeassa alakulmassa, peilattavissa vasemmalle (P11)
-- tekstit erillisessä kielitiedostossa (P9)
+- puuttuva tieto pitää henkilön mukana rajauksessa, ellei käyttäjä valitse toisin (P16)

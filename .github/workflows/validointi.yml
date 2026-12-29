@@ -33,3 +33,25 @@ jobs:
 
       - name: Aineiston rakennus
         run: python -m rakennus.rakenna
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: sivusto/package-lock.json
+
+      - name: Sivuston riippuvuudet
+        working-directory: sivusto
+        run: npm ci
+
+      - name: Sivuston tyyppitarkistus
+        working-directory: sivusto
+        run: npm run check
+
+      - name: Sivuston testit
+        working-directory: sivusto
+        run: npm test
+
+      - name: Sivuston rakennus
+        working-directory: sivusto
+        run: npm run build

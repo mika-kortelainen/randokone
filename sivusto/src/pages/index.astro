@@ -1,0 +1,29 @@
+---
+import Pohja from "../layouts/Pohja.astro";
+import { meta, vaalipiirit } from "../lib/aineisto";
+import { t } from "../tekstit/fi";
+
+const piirit = vaalipiirit();
+const tiedot = meta();
+---
+
+<Pohja>
+  <h1>{t.iskulause}</h1>
+  {t.etusivu.johdanto.map((kappale) => <p>{kappale}</p>)}
+
+  {!tiedot.kattavuus.ehdokkaat_2027 && <p class="huomio">{t.etusivu.ennenEhdokkaita}</p>}
+
+  <h2>{t.etusivu.otsikko}</h2>
+  <ul class="rivit">
+    {
+      piirit.map((piiri) => (
+        <li>
+          <a class="rivi" href={`/vaalipiiri/${piiri.tunnus}/`}>
+            <span class="nimi">{piiri.nimi}</span>
+            <span class="tiedot">{t.etusivu.henkiloa(piiri.istuvia)}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Pohja>
