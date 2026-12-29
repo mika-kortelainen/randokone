@@ -1,0 +1,63 @@
+# Päätösloki
+
+Tähän kirjataan kaikki päätökset, jotka vaikuttavat siihen, mitä Randokone näyttää ja miten. Uusi päätös lisätään loppuun. Vanhaa ei muokata, vaan se korvataan uudella kirjauksella.
+
+Tilat: **päätetty**, **ehdotus** (odottaa vastuuhenkilön hyväksyntää), **avoin** (ei vielä kantaa).
+
+Uusi ehdotus kirjataan kohtaan Ehdotus seuraavalla vapaalla E-numerolla.
+
+## Päätetty
+
+| Nro | Päivä | Päätös |
+| --- | --- | --- |
+| P1 | 29.12.2026 | Randokone toteutetaan kevään 2027 eduskuntavaaleihin. |
+| P2 | 29.12.2026 | Tuote on suodatus ja arvonta. Aineisto lainataan avoimista lähteistä. Omaa kattavaa kansanedustajaseurantaa ei rakenneta. |
+| P3 | 29.12.2026 | Palvelu perustuu vain tarkistettaviin tietoihin, ei ehdokkaiden lupauksiin. Arvonta säilyy osana palvelua. |
+| P4 | 29.12.2026 | Aineisto ja koodi ovat julkisessa Git-repositoriossa. Jokaisella tiedolla on lähde. Korjaus vaatii näytön ja tarkistuksen. |
+| P5 | 29.12.2026 | Tietoihin vaikuttava osallistuminen edellyttää myöhemmässä vaiheessa vahvaa tunnistautumista. Nimetöntä tietojen muokkausta ei sallita. |
+| P6 | 29.12.2026 | Hanke käynnistetään yksityishenkilönä ja omalla nimellä. Oikeushenkilö perustetaan tai otetaan mukaan vasta tarvittaessa. |
+| P7 | 29.12.2026 | Rikostuomiot jätetään pois ensimmäisestä julkaisusta, kunnes oikeudellinen arvio on tehty. |
+| P8 | 29.12.2026 | Dokumentaatio on suomeksi, README englanniksi. |
+| P9 | 29.12.2026 | Sivusto on avattaessa vain suomeksi. Rakenne sallii kielten lisäämisen. |
+| P10 | 29.12.2026 | Koodin lisenssi on AGPL-3.0. Kuratoidun aineiston lisenssi on CC BY 4.0. |
+| P11 | 29.12.2026 | Mobiilikäyttöliittymässä toimintopainikkeet ovat oikeassa alakulmassa, peilattavissa vasemmalle. |
+| P12 | 29.12.2026 | Yksi YAML-tiedosto per henkilö, suljettu ominaisuuksien sanasto, ei vapaata tekstiä. (ent. E1) |
+| P13 | 29.12.2026 | Henkilötunnusta ei käsitellä. Henkilöt yhdistetään nimellä, syntymävuodella ja kotikunnalla. Epävarmat jätetään yhdistämättä. (ent. E2) |
+| P14 | 29.12.2026 | Ryhmälinjasta poikkeaminen: Jaa- tai Ei-ääni vastoin oman ryhmän Jaa- ja Ei-äänten enemmistöä. Tyhjää ja Poissa näytetään erikseen eivätkä ole poikkeamia. Tasatilanne jää laskennasta pois. (ent. E3) |
+| P15 | 29.12.2026 | Ammattinimike näytetään kortissa, mutta sillä ei suodateta. (ent. E4) |
+| P16 | 29.12.2026 | Ehdokas, jolta tieto puuttuu, pysyy oletuksena mukana suodatuksessa ja saa merkinnän. (ent. E5) |
+| P17 | 29.12.2026 | Tuloslistan oletusjärjestys on satunnainen ja arvotaan joka käyntikerralla. Käyttäjä voi järjestää itse. (ent. E6) |
+| P18 | 29.12.2026 | Arvonta on tasajakautunut ja tapahtuu selaimessa. Suodattimet voi jakaa linkkinä, arvonnan tulosta ei. (ent. E7) |
+| P19 | 29.12.2026 | Luettelo tiedoista, joita ei julkaista koskaan, hyväksytty sellaisenaan. (ent. E8) |
+| P20 | 29.12.2026 | Rikostuomioiden lisäämisen seitsemän ehtoa hyväksytty sellaisenaan, mukaan lukien ehdokkaan mahdollisuus kommentoida ennen julkaisua. (ent. E9) |
+| P21 | 29.12.2026 | Ominaisuudet ja suodattimet jäädytetään 7.4.–18.4.2027. Korjaukset jatkuvat ja merkitään näkyvästi. (ent. E10) |
+| P22 | 29.12.2026 | Vaiheessa 1 virheilmoitukset tehdään GitHubissa tai sähköpostilla, aina lähteen kanssa, ja jokainen saa julkisen ratkaisun. (ent. E11) |
+| P23 | 29.12.2026 | Kolme ylläpitäjää ennen avausta on tavoite, ei avauksen ehto. Ylläpitäjät toimivat omalla nimellään ja ilmoittavat sidonnaisuutensa. (ent. E12, muutettu) |
+| P24 | 29.12.2026 | Ei evästeitä, analytiikkaa tai kolmannen osapuolen skriptejä. (ent. E14) |
+| P25 | 29.12.2026 | Aiemmat vaalit tuodaan vuodesta 2011 alkaen, jos aineisto on koneluettavana. Kattavuus sanotaan palvelussa. (ent. E15) |
+| P26 | 29.12.2026 | Sivusto on staattinen. Isännöinnin on torjuttava hyökkäykset, ja sivuston on oltava siirrettävissä toiselle tarjoajalle. |
+| P27 | 29.12.2026 | Pääasiallinen isännöinti on toistaiseksi Vercel. Toinen paikka pidetään valmiina peilinä ja nimipalvelu erillään isännöinnistä. (ent. A11) |
+| P28 | 29.12.2026 | Tuonnit ja laskenta kirjoitetaan Pythonilla ja ajastetaan GitHub Actionsilla. (ent. E13) |
+| P29 | 29.12.2026 | Koulutustiedot haetaan eduskunnan rajapinnasta. Tutkinnon nimi luokitellaan tasolle julkisella vastaavuustaulukolla, ja tasolla voi suodattaa. Luokittelematon nimi näytetään merkinnällä "ei luokiteltu". (ent. E16) |
+| P30 | 29.12.2026 | Eduskunnan aineiston tuonti rakennetaan projektin lapanti/eduskuntapaatokset (AGPL-3.0) latausosan pohjalta tai mallin mukaan. Ehdokasrekisterin tuonti kirjoitetaan itse. (ent. E17) |
+| P31 | 29.12.2026 | LinkedIn ei ole tietolähde eikä sieltä haeta tietoja. Vaiheessa 2 tunnistautunut ehdokas voi liittää oman LinkedIn-profiilinsa linkin itse ilmoittamansa koulutuksen ja työhistorian viitteeksi. Tieto näytetään merkinnällä "ehdokkaan oma ilmoitus". |
+| P32 | 29.12.2026 | Tutkintojen tasoluokkina käytetään Tilastokeskuksen koulutusasteluokitusta: perusaste, toinen aste, alin korkea-aste, alempi korkeakouluaste, ylempi korkeakouluaste, tutkijakoulutusaste. (ent. E18) |
+
+## Ehdotus
+
+Ei avoimia ehdotuksia.
+
+## Avoin
+
+| Nro | Kysymys | Tarvitaan viimeistään |
+| --- | --- | --- |
+| A1 | SELVITETTY 29.12.2026 pääosin. Uusi rajapinta sisältää edustajien rakenteiset koulutus- ja työuratiedot sekä äänestykset edustajittain. Jäljellä: varhaisin äänestysvuosi (varmasti 2015 alkaen) ja lisenssin vahvistus eduskunnalta. | tammikuun viikko 1 |
+| A2 | SELVITETTY 29.12.2026 pääosin. Vuonna 2023 ehdokkaat julkaistiin pakattuna CSV-tiedostona, julkisina ja maksutta. Sama järjestelmä on käytössä 2027. Jäljellä: tiedoston kentät (ikä, luottamustehtävämerkinnät) ohjetiedostosta. | tammikuun viikko 1 |
+| A3 | SELVITETTY 29.12.2026 osittain. Eduskuntavaalit 2011 - 2023 ovat tulospalvelussa CSV-tiedostoina. Kunta- ja aluevaalit 2025 ovat siellä. Jäljellä: kuntavaalit 2012 - 2021, aluevaalit 2022, europarlamenttivaalit. | tammikuun viikko 2 |
+| A4 | SELVITETTY 29.12.2026. trotor/vaalikone on MIT-lisensoitu ja Python-pohjainen. Paremmin sopiva lapanti/eduskuntapaatokset on AGPL-3.0. Molempia voi käyttää. Katso E17. | valmis |
+| A5 | Sivuston tarkka toteutustyökalu. | tammikuun viikko 4 |
+| A6 | Juristin arvio: henkilötietojen käsittelyn peruste, julkaisijan velvoitteet, ylläpitäjän vastuu. | ennen avausta 18.3. |
+| A7 | Hankkeen julkinen yhteysosoite ja vastuuhenkilön esittely sivustolla. | ennen hiljaista julkaisua |
+| A8 | Näytetäänkö edustajien läsnäolo äänestyksissä omana tietonaan tai suodattimena? | helmikuu |
+| A9 | Miten Ahvenanmaan vaalipiiri käsitellään, kun sen ehdokasasettelu poikkeaa muista? | helmikuu |
+| A10 | Tietojen säilytys vaalien jälkeen niistä, jotka eivät tulleet valituiksi. | vaalien jälkeen |

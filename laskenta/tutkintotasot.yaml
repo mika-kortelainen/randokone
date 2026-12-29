@@ -1,0 +1,26 @@
+# Tutkinnon nimen luokittelu koulutusasteelle (päätösloki P29 ja P32).
+#
+# Tasot ovat Tilastokeskuksen koulutusasteluokituksen mukaiset.
+# Taulukon muutos on tarkistettava muutos kuten mikä tahansa tietomuutos.
+# Nimi, jota taulukossa ei ole, saa arvon "ei luokiteltu".
+#
+# Vastaavuudet lisätään, kun eduskunnan rajapinnasta on haettu
+# todelliset tutkintonimet. Taulukkoa ei täytetä arvaamalla.
+
+tasot:
+  - tunnus: perusaste
+    nimi: Perusaste
+  - tunnus: toinen-aste
+    nimi: Toinen aste
+  - tunnus: alin-korkea-aste
+    nimi: Alin korkea-aste
+  - tunnus: alempi-korkeakouluaste
+    nimi: Alempi korkeakouluaste
+  - tunnus: ylempi-korkeakouluaste
+    nimi: Ylempi korkeakouluaste
+  - tunnus: tutkijakoulutusaste
+    nimi: Tutkijakoulutusaste
+
+# Muoto:
+#   "tutkinnon nimi pienin kirjaimin": tason-tunnus
+vastaavuudet: {}

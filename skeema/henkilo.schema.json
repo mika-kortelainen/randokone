@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://randokone.fi/skeema/henkilo.schema.json",
+  "title": "Randokoneen henkilötiedosto",
+  "description": "Yksi henkilö ja häntä koskevat lähteistetyt väitteet. Katso docs/02-tietomalli.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tunniste", "nimi", "vaitteet"],
+  "properties": {
+    "tunniste": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Sama kuin tiedoston nimi ilman päätettä."
+    },
+    "nimi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["etunimi", "sukunimi"],
+      "properties": {
+        "etunimi": {"type": "string", "minLength": 1},
+        "sukunimi": {"type": "string", "minLength": 1}
+      }
+    },
+    "ulkoiset_tunnisteet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eduskunta": {"type": "string", "pattern": "^[0-9]+$"}
+      }
+    },
+    "vaitteet": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/vaite"}
+    }
+  },
+  "$defs": {
+    "paiva": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "vaite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ominaisuus", "arvo", "alkupera", "lahde"],
+      "properties": {
+        "ominaisuus": {"type": "string"},
+        "arvo": {"type": ["string", "integer", "object"]},
+        "alkaen": {"oneOf": [{"$ref": "#/$defs/paiva"}, {"type": "null"}]},
+        "paattyen": {"oneOf": [{"$ref": "#/$defs/paiva"}, {"type": "null"}]},
+        "alkupera": {"enum": ["tuotu", "kuratoitu", "itse-ilmoitettu"]},
+        "lahde": {"$ref": "#/$defs/lahde"}
+      }
+    },
+    "lahde": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tyyppi", "nimi", "url", "haettu"],
+      "properties": {
+        "tyyppi": {"type": "string"},
+        "nimi": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "pattern": "^https://"},
+        "haettu": {"$ref": "#/$defs/paiva"},
+        "arkistoitu_url": {"type": "string", "pattern": "^https://"}
+      }
+    }
+  }
+}

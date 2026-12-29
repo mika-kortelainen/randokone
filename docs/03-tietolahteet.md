@@ -1,0 +1,168 @@
+# 3. Tietolähteet
+
+Tämä dokumentti kertoo, mistä tiedot tulevat ja miten ne tuodaan. Lähteet on selvitetty 29.12.2026 julkisista dokumenteista ja muiden avointen projektien kuvauksista. Kohdat, joita ei saatu varmistettua, on merkitty sanalla TARKISTETTAVA.
+
+## Yhteenveto
+
+| Tieto | Lähde | Kattavuus | Tila |
+| --- | --- | --- | --- |
+| Kansanedustajien perustiedot | api.eduskunta.fi | kaikki edustajat vuodesta 1907 | selvitetty |
+| Koulutus, työura, luottamustehtävät | api.eduskunta.fi | vain edustajat | selvitetty, rakenne alla |
+| Täysistuntoäänestykset | api.eduskunta.fi | varmasti 2015 alkaen, mahdollisesti aiemmin | varhaisin vuosi TARKISTETTAVA |
+| Ehdokkaat 2027 | tulospalvelu.vaalit.fi, CSV | kaikki ehdokkaat | muoto tunnetaan vuodesta 2023, kentät TARKISTETTAVA |
+| Aiemmat eduskuntavaalit | tulospalvelu.vaalit.fi, CSV | 2011, 2015, 2019, 2023 | tiedostot olemassa |
+| Kunta-, alue- ja europarlamenttivaalit | tulospalvelu.vaalit.fi ja Tilastokeskus | osittain varmistettu | TARKISTETTAVA vuosittain |
+
+## Eduskunnan avoin data
+
+### Rajapinta
+
+Eduskunnan uusi rajapinta on osoitteessa `https://api.eduskunta.fi/api/v1`, ja sen OpenAPI-kuvaus on osoitteessa `https://api.eduskunta.fi/openapi.json`.
+
+- Julkinen, ei vaadi tunnistautumista, palauttaa JSON-muotoa.
+- Pyyntörajat: 180 GET-pyyntöä ja 90 POST-pyyntöä minuutissa osoitetta kohden.
+- Haku palauttaa enintään 10 000 tietuetta kerralla.
+- Suuret aineistot haetaan vientityönä: `POST /search/dataset` käynnistää työn, `GET /search/dataset/status/{jobId}` kertoo tilan, ja valmis aineisto ladataan NDJSON-tiedostona. Samanaikaisia töitä on rajoitettu.
+
+Vanha palvelu avoindata.eduskunta.fi on poistumassa. Palvelun oma ilmoitus kertoo sen poistuvan käytöstä vuoden 2026 lopussa, ja eduskunnan avoimen datan sivu puhuu vuodesta 2027. Erään avoimen projektin mukaan vanhan palvelun äänestystaulussa oli 26.11.2026 enää 166 riviä. Vanhaa palvelua ei käytetä.
+
+### Kansanedustajan tiedot
+
+Päätepisteet: `GET /kansanedustajat/{id}` ja `GET /reference-data/kansanedustajat`.
+
+| Kenttä rajapinnassa | Sisältö | Käyttö Randokoneessa |
+| --- | --- | --- |
+| `henkilonro` | eduskunnan henkilönumero | ulkoinen tunniste, yhdistää äänestyksiin |
+| `syntymavuosi` | vuosi | `syntymavuosi` |
+| `kotikunta` | kunta | `kotikunta` |
+| `ammatti` | nimike | `ammattinimike` |
+| `eduskuntaryhmat` | ryhmät alku- ja loppupäivineen | `eduskuntaryhma`, puolueenvaihdot |
+| `edustajatoimet` | edustajakaudet päivineen | `edustajakausi` |
+| `vaalipiirit` | vaalipiirit | `ehdokkuus`-tietojen tarkistus |
+| `koulutukset` | `vuosi`, `nimi`, `oppilaitos` | `tutkinto` |
+| `tyoura` | `tyopaikka`, `aikajakso` (yksi tekstikenttä) | `tyohistoria` |
+| `toimielinjasenyydet` | `nimi`, `rooli`, `alkupvm`, `loppupvm` | `luottamustehtava` |
+| `valiokuntajasenyydet` | valiokunta, rooli, päivät | näytetään kortissa |
+| `sidonnaisuudet` | ilmoitetut sidonnaisuudet | ei käytössä ensimmäisessä julkaisussa |
+
+Huomiot:
+
+- Koulutus on rakenteista, mutta tutkinnon tasoa ei ole omana kenttänään. Tutkinnon nimi luokitellaan tasolle julkisella vastaavuustaulukolla (päätösloki P29).
+- Työuran ajanjakso on vapaamuotoinen merkkijono. Se näytetään sellaisenaan eikä sitä jäsennetä alku- ja loppuvuodeksi.
+- Päivämäärät ja vuodet ovat rajapinnassa merkkijonoja, joten tuonti tarkistaa niiden muodon.
+
+### Äänestykset
+
+Päätepisteet: `GET /taysistunnot/aanestykset/{aanestystunnus}`, `GET /taysistunnot/istunnon-aanestykset/{istuntotunnus}` ja vientityö hakutyypillä `Aanestys`.
+
+Jokainen äänestys sisältää kentän `aanestystapahtumat`, jossa on jokaisesta edustajasta nimi, henkilönumero, vaalipiiri, eduskuntaryhmä äänestyshetkellä ja äänestyskäyttäytyminen. Yhteenveto on kentässä `aanestystulos` (jaa, ei, tyhjiä, poissa).
+
+Tämä riittää ryhmälinjasta poikkeamisen laskentaan sellaisenaan: ryhmä äänestyshetkellä tulee suoraan äänestystiedosta.
+
+Kattavuus:
+
+- Rajapinnan kuvaus ei kerro, mistä vuodesta äänestykset alkavat.
+- Avoin projekti lapanti/eduskuntapaatokset lataa äänestykset rajapinnasta vuodesta 2015 alkaen ja on täsmäyttänyt ne vanhaan palveluun: 10 273 yhteisestä äänestyksestä 10 271 täsmää edustaja edustajalta.
+- Avoin projekti trotor/vaalikone lataa äänestykset vuodesta 2019 alkaen.
+- Kuluva vaalikausi 2023 alkaen on siis varmasti saatavilla. Tämä riittää ensimmäiseen julkaisuun.
+
+TARKISTETTAVA: varhaisin vuosi, jolta äänestykset ovat rajapinnassa. Selviää yhdellä laskentakyselyllä (`POST /search/count`) vuosittain.
+
+Tunnetut puutteet toisen projektin täsmäytyksen mukaan:
+
+- ryhmäkoodi puuttuu osasta rajapinnan äänestysrivejä
+- pienten ryhmien koodit eivät aina vastaa ryhmäjäsenyyksien koodeja
+- kaksi vanhan palvelun äänestystä puuttuu uudesta rajapinnasta
+
+Varautuminen: jos ryhmäkoodi puuttuu äänestysriviltä, ryhmä haetaan edustajan `eduskuntaryhmat`-tiedoista äänestyspäivän mukaan. Jos sekään ei anna yksiselitteistä tulosta, rivi jätetään poikkeamalaskennasta pois ja määrä raportoidaan.
+
+### Lisenssi
+
+Muut palvelut ilmoittavat eduskunnan avoimen datan lisenssiksi CC BY 4.0. TARKISTETTAVA eduskunnan omalta sivulta tai osoitteesta avoindata@eduskunta.fi ennen julkaisua. Lähdemerkintä tehdään joka tapauksessa.
+
+### Ryhmälinjasta poikkeamisen laskenta
+
+Määritelmä on päätetty (P14) ja julkinen, jotta kuka tahansa voi toistaa laskennan.
+
+1. Jokaisessa äänestyksessä lasketaan edustajan sen hetkisen eduskuntaryhmän enemmistökanta niiden jäsenten Jaa- ja Ei-äänistä, jotka äänestivät.
+2. Edustaja on poikennut linjasta, jos hän äänesti Jaa tai Ei ja ääni oli ryhmän enemmistön vastainen.
+3. Tyhjää ja Poissa eivät ole poikkeamia. Ne raportoidaan erikseen.
+4. Jos ryhmän Jaa- ja Ei-äänet menivät tasan, äänestys jätetään laskennasta pois.
+5. Yhden hengen ryhmän edustajalle tietoa ei lasketa. Näytetään "ei laskettavissa".
+
+Näyttäminen: prosenttiluvun rinnalla näytetään aina luettelo niistä äänestyksistä, joissa edustaja poikkesi, linkkeineen eduskunnan sivulle.
+
+## Ehdokasrekisteri
+
+### Vuoden 2023 malli
+
+Oikeusministeriön tieto- ja tulospalvelu julkaisi vuoden 2023 ehdokkaat ja puolueet ladattavina CSV-tiedostoina, joissa ovat koko maan kaikkien vaalipiirien ehdokkaat. Palvelun mukaan tiedot ovat julkisia ja maksutta hyödynnettävissä.
+
+- Sivu: `https://tulospalvelu.vaalit.fi/EKV-2023/fi/ladattavat_tiedostot_ehd.html`
+- Ehdokastiedosto: `https://tulospalvelu.vaalit.fi/EKV-2023/ekv-2023_ehd_maa.csv.zip`
+- Tiedostot ovat puolipisteellä eroteltuja, ilman otsikkoriviä. Otsikkorivit ja kenttäkuvaus ovat erillisissä ohjetiedostoissa samalla sivulla.
+- Verkkosivun ehdokaslista näyttää ehdokasnumeron, nimen, ammatin ja kotikunnan.
+
+TARKISTETTAVA ohjetiedostosta "Ohje ehdokkaat":
+
+- onko tiedostossa ikä vaalipäivänä tai syntymävuosi
+- onko tiedostossa merkintä siitä, onko ehdokas kansanedustaja, kunnanvaltuutettu, aluevaltuutettu tai europarlamentaarikko. Jos on, luottamustehtävät saadaan suoraan virallisesta rekisteristä.
+
+Jos tiedostossa on ikä eikä syntymävuotta, syntymävuosi tunnetaan vain vuoden tarkkuudella. Henkilöiden yhdistämisessä hyväksytään silloin yhden vuoden ero, ja kortissa näytetään ikä sellaisena kuin rekisteri sen antaa.
+
+### Vuosi 2027
+
+Oikeusministeriö on päättänyt, että vuoden 2027 eduskuntavaalit toimitetaan nykyisellä vaalitietojärjestelmällä. On siis todennäköistä, että tiedostot julkaistaan samassa muodossa kuin 2023.
+
+- Ehdokashakemukset jätetään 9.3.2027.
+- Ehdokasasettelu vahvistetaan 18.3.2027.
+
+Tuontiskripti kirjoitetaan ja testataan vuoden 2023 tiedostolla. 18.3. jää tarkistettavaksi vain se, onko muoto muuttunut.
+
+## Aiemmat vaalit
+
+Puolueenvaihdot, ensikertalaisuus ja aiemmat valinnat lasketaan aiempien vaalien ehdokaslistoista ja tuloksista. Tavoitekattavuus on päätetty (P25): vuodesta 2011 alkaen.
+
+| Vaalit | Vuodet | Tila |
+| --- | --- | --- |
+| Eduskuntavaalit | 2011, 2015, 2019, 2023 | Tulospalvelussa pakatut CSV-tiedostot kaikilta neljältä vuodelta. Hakemistot: `EKV-2011`, `E-2015`, `EKV-2019`, `EKV-2023`. Tiedostonimet vaihtelevat vuosittain. |
+| Kuntavaalit | 2012, 2017, 2021, 2025 | 2025 on tulospalvelussa (`KV-2025`). Muut vuodet TARKISTETTAVA. |
+| Aluevaalit | 2022, 2025 | 2025 on tulospalvelussa (`AV-2025`). 2022 TARKISTETTAVA. |
+| Europarlamenttivaalit | 2014, 2019, 2024 | TARKISTETTAVA. |
+
+Vaihtoehtoinen lähde: Tilastokeskuksen StatFin-tietokanta (pxdata.stat.fi, taulut `evaa` ja `kvaa`) sisältää ehdokkaat ja äänimäärät. Projekti trotor/vaalikone tuo ehdokkaat sieltä.
+
+Ensisijainen lähde on oikeusministeriön tulospalvelu, koska se on alkuperäinen rekisteri. Tilastokeskusta käytetään, jos jonkin vuoden tiedostoja ei tulospalvelusta löydy.
+
+Kattavuus kirjataan palveluun näkyviin. "Ensikertalainen" tarkoittaa "ei ehdolla eduskuntavaaleissa vuodesta 2011 alkaen", ja se sanotaan juuri niin.
+
+## Uudelleenkäytettävät avoimet projektit
+
+| Projekti | Lisenssi | Kieli | Mitä tuo | Sopivuus |
+| --- | --- | --- | --- | --- |
+| lapanti/eduskuntapaatokset | AGPL-3.0 tai uudempi, johdettu data CC BY 4.0 | Python | edustajat, äänestykset 2015 alkaen edustajittain, puheenvuorot, kysymykset, täsmäytys vanhaan palveluun | Hyvä. Sama lisenssi kuin Randokoneella, ja äänestysrivillä on ryhmä äänestyshetkellä. |
+| trotor/vaalikone | MIT | Python 3.12 tai uudempi | äänestykset 2019 alkaen, ehdokkaat Tilastokeskuksesta, vaalirahoitus, puolueohjelmat | Osittain. Ehdokastuonti on käyttökelpoinen varalähteenä. Pääosa projektista on tekoälyhakua varten. |
+
+Molempien lisenssit sallivat koodin käytön AGPL-lisensoidussa projektissa, kun alkuperäiset tekijänoikeus- ja lisenssimerkinnät säilytetään. Tämä on yleinen käsitys lisenssien yhteensopivuudesta, ei oikeudellinen arvio.
+
+Päätetty (päätösloki P30): eduskunnan aineiston tuonti rakennetaan lapanti/eduskuntapaatokset-projektin latausosan pohjalta tai sen mallin mukaan. Ehdokasrekisterin tuonti oikeusministeriön CSV-tiedostoista kirjoitetaan itse, koska kumpikaan projekti ei käytä sitä lähdettä.
+
+Ennen käyttöä projektien koodi luetaan läpi. Tässä esitetty perustuu niiden README-kuvauksiin.
+
+## Tuonnin säännöt
+
+1. Jokainen tuonti on skripti repositoriossa. Käsin kopioitua dataa ei ole.
+2. Jokainen tuotu väite saa lähteen osoitteen ja hakupäivän.
+3. Raaka-aineisto tallennetaan sellaisenaan hakemistoon `data/raaka/`, jotta tuonnin voi toistaa ja tarkistaa.
+4. Tuonti ei koskaan ylikirjoita `kuratoitu`- tai `itse-ilmoitettu`-väitteitä.
+5. Jos lähde ja aiempi tuonti eroavat, ero näkyy muutoksena Git-historiassa. Sitä ei peitetä.
+6. Tuonnit ajetaan ajastetusti. Vaalien alla äänestysaineisto päivitetään päivittäin.
+7. Tuonti noudattaa lähteen pyyntörajoja ja käyttää vientitöitä suurille aineistoille.
+
+## Lähteet, joita ei käytetä
+
+- sosiaalinen media ja ehdokkaiden omat sivut tietojen lähteenä (poikkeus: tunnistettu oma ilmoitus myöhemmässä vaiheessa)
+- nimettömät sivustot ja keskustelupalstat
+- muiden palvelujen johdetut luvut. Randokone laskee omansa alkuperäisestä aineistosta.
+- vaalikoneiden vastausaineistot. Ne ovat lupauksia ja mielipiteitä.
+- LinkedIn tietojen hakulähteenä. Profiileja ei haeta eikä kerätä. Ehdokas voi vaiheessa 2 itse liittää oman profiilinsa viitteeksi (P31).

@@ -1,0 +1,54 @@
+# Keksitty testihenkilö. Ei vastaa ketään todellista henkilöä.
+tunniste: esimerkki-erkki-1970
+nimi:
+  etunimi: Erkki
+  sukunimi: Esimerkki
+ulkoiset_tunnisteet:
+  eduskunta: "99999"
+vaitteet:
+  - ominaisuus: syntymavuosi
+    arvo: 1970
+    alkupera: tuotu
+    lahde:
+      tyyppi: eduskunta
+      nimi: Eduskunnan avoin data, kansanedustajat
+      url: https://example.invalid/kansanedustajat/99999
+      haettu: 2027-01-15
+
+  - ominaisuus: puolue
+    arvo: ESIM
+    alkaen: 2019-04-14
+    paattyen: null
+    alkupera: tuotu
+    lahde:
+      tyyppi: virallinen-rekisteri
+      nimi: Eduskuntavaalien 2019 ehdokasrekisteri
+      url: https://example.invalid/ekv-2019
+      haettu: 2027-01-15
+
+  - ominaisuus: ehdokkuus
+    arvo:
+      vaali: eduskuntavaalit
+      vuosi: 2019
+      alue: Esimerkkilän vaalipiiri
+      puolue: ESIM
+      numero: 42
+      tulos: valittu
+    alkupera: tuotu
+    lahde:
+      tyyppi: virallinen-rekisteri
+      nimi: Eduskuntavaalien 2019 tulokset
+      url: https://example.invalid/ekv-2019/tulokset
+      haettu: 2027-01-15
+
+  - ominaisuus: tutkinto
+    arvo:
+      nimi: filosofian maisteri
+      oppilaitos: Esimerkkilän yliopisto
+      vuosi: 1996
+    alkupera: tuotu
+    lahde:
+      tyyppi: eduskunta
+      nimi: Eduskunnan avoin data, kansanedustajat
+      url: https://example.invalid/kansanedustajat/99999
+      haettu: 2027-01-15

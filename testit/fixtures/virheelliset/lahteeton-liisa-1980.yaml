@@ -1,0 +1,10 @@
+# Keksitty testihenkilö. Tiedosto on tarkoituksella virheellinen:
+# väitteeltä puuttuu lähde.
+tunniste: lahteeton-liisa-1980
+nimi:
+  etunimi: Liisa
+  sukunimi: Lähteetön
+vaitteet:
+  - ominaisuus: syntymavuosi
+    arvo: 1980
+    alkupera: kuratoitu

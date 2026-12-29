@@ -1,0 +1,40 @@
+# Keksitty testihenkilö. Tiedosto on tarkoituksella virheellinen:
+# ominaisuus ei kuulu sanastoon, tulosarvo ei ole sallittu,
+# ja itse ilmoitetulla väitteellä on väärä lähdetyyppi.
+tunniste: sanaston-ulkopuolinen-1975
+nimi:
+  etunimi: Ulla
+  sukunimi: Ulkopuolinen
+vaitteet:
+  - ominaisuus: mielipide
+    arvo: jotain mieltä
+    alkupera: kuratoitu
+    lahde:
+      tyyppi: media
+      nimi: Esimerkkilehti
+      url: https://example.invalid/juttu
+      haettu: 2027-02-01
+
+  - ominaisuus: ehdokkuus
+    arvo:
+      vaali: eduskuntavaalit
+      vuosi: 2023
+      alue: Esimerkkilän vaalipiiri
+      puolue: ESIM
+      tulos: melkein
+    alkupera: tuotu
+    lahde:
+      tyyppi: virallinen-rekisteri
+      nimi: Eduskuntavaalien 2023 tulokset
+      url: https://example.invalid/ekv-2023
+      haettu: 2027-02-01
+
+  - ominaisuus: tyohistoria
+    arvo:
+      tyopaikka: Esimerkki Oy
+    alkupera: itse-ilmoitettu
+    lahde:
+      tyyppi: media
+      nimi: Esimerkkilehti
+      url: https://example.invalid/juttu2
+      haettu: 2027-02-01

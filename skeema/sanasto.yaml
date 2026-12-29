@@ -1,0 +1,65 @@
+# Randokoneen suljettu sanasto.
+#
+# Uuden ominaisuuden tai lähdetyypin lisääminen vaatii kirjatun päätöksen
+# (docs/PAATOKSET.md). Katso docs/02-tietomalli.md.
+
+alkuperat:
+  - tuotu            # haettu koneellisesti virallisesta lähteestä, ei muokata käsin
+  - kuratoitu        # ihmisen lisäämä, lähteellä todennettu
+  - itse-ilmoitettu  # ehdokkaan tunnistettu oma ilmoitus (vaihe 2)
+
+lahdetyypit:
+  - virallinen-rekisteri
+  - eduskunta
+  - viranomaisasiakirja
+  - oppilaitos
+  - media
+  - oma-ilmoitus
+
+# Jokaiselle ominaisuudelle: arvon muoto.
+#   tyyppi: kokonaisluku | merkkijono | tietue
+#   kentat: tietueen kentät, pakolliset merkitty
+ominaisuudet:
+  syntymavuosi:
+    tyyppi: kokonaisluku
+  kotikunta:
+    tyyppi: merkkijono        # kunnan nimi tai kuntakoodi lähteen mukaan
+  ammattinimike:
+    tyyppi: merkkijono        # lähteen nimike sellaisenaan
+  puolue:
+    tyyppi: merkkijono        # puolueen lyhenne
+    ajallinen: true
+  eduskuntaryhma:
+    tyyppi: merkkijono
+    ajallinen: true
+  ehdokkuus:
+    tyyppi: tietue
+    kentat:
+      vaali: {pakollinen: true, arvot: [eduskuntavaalit, kuntavaalit, aluevaalit, europarlamenttivaalit]}
+      vuosi: {pakollinen: true}
+      alue: {pakollinen: true}   # vaalipiiri, kunta tai hyvinvointialue
+      puolue: {pakollinen: true}
+      numero: {pakollinen: false}
+      tulos: {pakollinen: true, arvot: [valittu, varasijalla, ei-valittu, ei-tiedossa]}
+  edustajakausi:
+    tyyppi: tietue
+    ajallinen: true
+    kentat:
+      toimielin: {pakollinen: true}
+  tutkinto:
+    tyyppi: tietue
+    kentat:
+      nimi: {pakollinen: true}
+      oppilaitos: {pakollinen: false}
+      vuosi: {pakollinen: false}
+  tyohistoria:
+    tyyppi: tietue
+    kentat:
+      tyopaikka: {pakollinen: true}
+      ajanjakso: {pakollinen: false}   # lähteen muodossa, ei jäsennetä
+  luottamustehtava:
+    tyyppi: tietue
+    ajallinen: true
+    kentat:
+      toimielin: {pakollinen: true}
+      tehtava: {pakollinen: false}

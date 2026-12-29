@@ -1,0 +1,17 @@
+# Käsin tehdyt henkilöiden yhdistämiset eri vaalien välillä.
+#
+# Automaattinen yhdistäminen tehdään vain, kun nimi ja syntymävuosi täsmäävät
+# (docs/02-tietomalli.md). Kaikki muut yhdistämiset kirjataan tähän perusteluineen.
+# Epävarma tapaus jätetään yhdistämättä.
+#
+# Muoto:
+#   - tunniste: sukunimi-etunimi-1975
+#     yhdistetty:
+#       - lahde: eduskuntavaalit-2015
+#         nimi_lahteessa: Entinen-Sukunimi Etunimi
+#     perustelu: Nimenmuutos, sama syntymävuosi ja kotikunta.
+#     lahde_url: https://...
+#     tekija: github-tunnus
+#     paiva: 2027-02-01
+
+yhdistamiset: []

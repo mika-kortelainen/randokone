@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Sivuston rakennustulos
+sivusto/dist/
+sivusto/node_modules/
+.vercel/
+
+# Paikalliset asetukset ja salaisuudet
+.env
+.env.*
+
+# Käyttöjärjestelmä ja editorit
+.DS_Store
+.idea/
+.vscode/

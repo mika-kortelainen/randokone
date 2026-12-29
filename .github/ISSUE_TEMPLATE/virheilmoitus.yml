@@ -1,0 +1,56 @@
+name: Ilmoita virheestä tiedoissa
+description: Ehdokasta tai edustajaa koskeva tieto on väärin tai vanhentunut.
+title: "Virhe: "
+labels: ["tietovirhe"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kiitos ilmoituksesta. Ilmoitus on julkinen, ja se saa julkisen ratkaisun perusteluineen.
+
+        Ilmoitusta ei käsitellä ilman lähdettä. Hyväksyttävät lähteet on kuvattu
+        dokumentissa docs/06-osallistuminen.md.
+
+        Älä kirjoita ilmoitukseen kenenkään osoitetta, puhelinnumeroa tai muita yksityisiä tietoja.
+  - type: input
+    id: henkilo
+    attributes:
+      label: Ketä tieto koskee?
+      description: Nimi ja vaalipiiri, tai linkki ehdokkaan korttiin.
+    validations:
+      required: true
+  - type: input
+    id: tieto
+    attributes:
+      label: Mikä tieto on väärin?
+      description: Esimerkiksi puolue, syntymävuosi tai aiempi ehdokkuus.
+    validations:
+      required: true
+  - type: textarea
+    id: nykyinen
+    attributes:
+      label: Mitä Randokone näyttää nyt?
+    validations:
+      required: true
+  - type: textarea
+    id: oikea
+    attributes:
+      label: Mikä on oikea tieto?
+    validations:
+      required: true
+  - type: input
+    id: lahde
+    attributes:
+      label: Lähde
+      description: Suora linkki viranomaisen rekisteriin, asiakirjaan tai muuhun hyväksyttävään lähteeseen.
+      placeholder: https://
+    validations:
+      required: true
+  - type: checkboxes
+    id: suhde
+    attributes:
+      label: Suhteesi asiaan
+      description: Ei vaikuta käsittelyyn, mutta kuuluu avoimuuteen.
+      options:
+        - label: Olen itse henkilö, jota tieto koskee.
+        - label: Toimin kyseisen henkilön tai hänen puolueensa kampanjassa.
