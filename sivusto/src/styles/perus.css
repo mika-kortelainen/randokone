@@ -173,3 +173,6 @@ th { font-size: 0.8rem; color: var(--himmea); font-weight: 600; }
 
 .jarjestys label { display: inline-flex; align-items: center; gap: 0.5rem; margin-right: 0.5rem; }
 .jarjestys .himmea { display: block; margin-top: 0.35rem; }
+
+.keskenerainen { margin: 0; padding: 0.5rem 0; background: var(--huomio); border-bottom: 1px solid var(--viiva); font-size: 0.9rem; }
+.keskenerainen .kehys { display: block; }

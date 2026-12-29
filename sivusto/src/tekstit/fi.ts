@@ -2,11 +2,17 @@
 
 export const REPO = "https://github.com/mika-kortelainen/randokone";
 
+// Keskeneräinen-tila: sivulla on näkyvä huomautus ja hakukoneita pyydetään olemaan indeksoimatta.
+// Kun sivusto julkaistaan, aseta arvoksi false ja poista X-Robots-Tag tiedostosta vercel.json.
+export const KESKENERAINEN = true;
+
 export const t = {
   nimi: "Randokone",
   iskulause: "Vaalikone, joka ei kysy ehdokkailta mitään.",
   kuvaus:
     "Randokone näyttää, mitä eduskuntavaalien ehdokkaista tiedetään julkisten lähteiden perusteella. Rajaa tosiasioilla ja arvo lopuista.",
+  keskenerainen:
+    "Keskeneräinen. Sivusto on rakenteilla, eikä sitä ole vielä julkaistu. Tiedoissa voi olla virheitä ja puutteita.",
   hyppaa: "Siirry sisältöön",
   valikko: { etusivu: "Vaalipiirit", tietoa: "Tietoa ja lähteet" },
 
