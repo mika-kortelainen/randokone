@@ -21,3 +21,6 @@ sivusto/node_modules/
 .DS_Store
 .idea/
 .vscode/
+
+# Tulospalvelusta ladatut vaalitiedostot (haetaan lähteestä, ei tallenneta)
+data/raaka/vaalit/
